@@ -716,6 +716,23 @@ def update_margem_dia_lojas(content, margem_dia_por_loja):
     content = content[:block_start] + block + content[block_end:]
     return content
 
+def update_bf_total_lojas(content, bf_totais):
+    """Atualiza bf_total por loja — acumulado BF (27-28/11)."""
+    for lk, val in bf_totais.items():
+        s, e = find_section(content, lk)
+        if s is None:
+            print(f"  AVISO: seção {lk} não encontrada para bf_total")
+            continue
+        sec = content[s:e]
+        new_val = round(val, 2)
+        sec_new = re.sub(r'\bbf_total:\d+(?:\.\d+)?', f'bf_total:{new_val}', sec, count=1)
+        if sec_new == sec:
+            print(f"  AVISO: bf_total não encontrado na seção {lk}")
+        else:
+            content = content[:s] + sec_new + content[e:]
+            print(f"  bf_total {lk} → R${new_val:,.2f}")
+    return content
+
 def update_cautelar_dia_lojas(content, cautelar_dia_por_loja):
     """Atualiza cautelar_dia_lojas por loja (cautelar vendido hoje)."""
     block_m = re.search(r'cautelar_dia_lojas\s*:\s*\{([^}]+)\}', content, re.DOTALL)
@@ -2117,6 +2134,15 @@ def main():
     today_data = _sales_com_relogin(token_ref, today, today)
     token = token_ref[0]
 
+    # Black Friday: acumulado 27-28/11
+    BF_START = '2026-11-27'
+    _is_bf_day = (_now_brt.year == 2026 and _now_brt.month == 11 and _now_brt.day in (27, 28))
+    bf_sales_data = None
+    if _is_bf_day:
+        print(f"⚡ BLACK FRIDAY! Buscando vendas acumuladas {BF_START} → {today}...")
+        bf_sales_data = _sales_com_relogin(token_ref, BF_START, today)
+        token = token_ref[0]
+
     print("Buscando Central de Agendamentos (canal 6)...")
     agend_data = _sales_com_relogin(token_ref, start, today, channel_id=6)
     token = token_ref[0]
@@ -2498,6 +2524,13 @@ def main():
             agend_fat_dia  = max(0.0, round(agend.get(sk, {}).get('total', 0) - _agend_bl['stores'].get(sk, 0.0), 2)),
         )
         print(f"  {sk}: atualizado")
+
+    # Black Friday: atualiza bf_total acumulado por loja (27-28/11)
+    if _is_bf_day and bf_sales_data:
+        bf_sales = process(bf_sales_data, lambda c: c.get('total_sold', 0))
+        bf_totais = {sk: round(bf_sales.get(sk, {}).get('total', 0), 2) for sk in STORE_KEYS_ORDER}
+        print(f"\n⚡ BF totais por loja: { {k:v for k,v in bf_totais.items() if v > 0} }")
+        content = update_bf_total_lojas(content, bf_totais)
 
     # Atualiza diasDecorridos e diasMes no HTML (garante projeção correta)
     import calendar as _cal_main
