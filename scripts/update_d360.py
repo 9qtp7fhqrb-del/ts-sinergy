@@ -1086,6 +1086,90 @@ def fetch_cautelar_dia(token, today, retries=3, wait=10):
     return result_out
 
 
+def fetch_cautelar_periodo(token, start, end, retries=3, wait=10):
+    """Cautelar acumulado de um período via product_sales. Mesmo formato que fetch_cautelar_dia."""
+    import subprocess, json as _json, time as _t
+    _CAUT_GRUPOS = {'PROTEÇÃO', 'GARANTIA ESTENDIDA'}
+    url = (f'{ERP_BASE}/reports/sales/product_sales'
+           f'?min={start}&max={end}')
+    items = []
+    for attempt in range(1, retries + 1):
+        try:
+            result = subprocess.run(
+                ['curl', '-s', '--http1.1', url,
+                 '-H', f'Authorization: Bearer {token}',
+                 '-H', 'Accept: application/json',
+                 '--max-time', '90'],
+                capture_output=True, timeout=95
+            )
+            if result.returncode != 0 or not result.stdout:
+                raise RuntimeError(f'curl exit {result.returncode}')
+            items = _json.loads(result.stdout).get('data', {}).get('detailed_items', [])
+            break
+        except Exception as e:
+            if attempt < retries:
+                _t.sleep(wait)
+            else:
+                print(f'  AVISO: fetch_cautelar_periodo falhou: {e}')
+                return {}
+
+    stores = {}
+    for item in items:
+        if item.get('item_status') == 'returned':
+            continue
+        if item.get('group_name', '') not in _CAUT_GRUPOS:
+            continue
+        val = float(item.get('net_value') or 0)
+        if val <= 0:
+            continue
+        sk = STORE_MAP.get(item.get('store_name', ''))
+        if not sk:
+            continue
+        name = (item.get('seller_name') or '').strip()
+        if sk not in stores:
+            stores[sk] = {'total': 0.0, 'sellers': {}}
+        stores[sk]['total'] += val
+        stores[sk]['sellers'][name] = stores[sk]['sellers'].get(name, 0) + val
+
+    result_out = {}
+    for sk, data in stores.items():
+        top = []
+        for name, t in sorted(data['sellers'].items(), key=lambda x: x[1], reverse=True):
+            if not name:
+                continue
+            parts = name.split()
+            ini = (parts[0][0] + parts[1][0]).upper() if len(parts) >= 2 else name[:2].upper()
+            top.append({'n': name, 'i': ini, 't': round(t, 2)})
+        result_out[sk] = {'total': round(data['total'], 2), 'top': top}
+    return result_out
+
+
+def update_bf_vendor_data(content, bf_top_by_store, bf_acess_by_store, bf_caut_by_store):
+    """Atualiza bf_top, bf_acess_top, bf_cautelar_top por loja (acumulado BF 27-28/11)."""
+    for lk in STORE_KEYS_ORDER:
+        s, e = find_section(content, lk)
+        if s is None:
+            continue
+        sec = content[s:e]
+
+        top_list   = (bf_top_by_store.get(lk) or {}).get('top', [])
+        acess_list = (bf_acess_by_store.get(lk) or {}).get('top', [])
+        caut_list  = (bf_caut_by_store.get(lk) or {}).get('top', [])
+
+        top_str   = fmt_top(top_list[:15])
+        acess_str = fmt_top(acess_list[:15])
+        caut_str  = fmt_top(caut_list[:10])
+
+        sec = re.sub(r'bf_top:\[[^\]]*\]',         f'bf_top:{top_str}',   sec, count=1)
+        sec = re.sub(r'bf_acess_top:\[[^\]]*\]',   f'bf_acess_top:{acess_str}', sec, count=1)
+        sec = re.sub(r'bf_cautelar_top:\[[^\]]*\]', f'bf_cautelar_top:{caut_str}', sec, count=1)
+
+        content = content[:s] + sec + content[e:]
+        if top_list:
+            print(f"  bf_vendor {lk}: {len(top_list)} vendedores")
+    return content
+
+
 def process_cautelar_dia(today_data):
     """Legado — group_totals é acumulado do mês, não do dia. Use fetch_cautelar_dia."""
     stores = {}
@@ -2525,12 +2609,17 @@ def main():
         )
         print(f"  {sk}: atualizado")
 
-    # Black Friday: atualiza bf_total acumulado por loja (27-28/11)
+    # Black Friday: atualiza bf_total e dados de vendedores acumulados (27-28/11)
     if _is_bf_day and bf_sales_data:
-        bf_sales = process(bf_sales_data, lambda c: c.get('total_sold', 0))
-        bf_totais = {sk: round(bf_sales.get(sk, {}).get('total', 0), 2) for sk in STORE_KEYS_ORDER}
+        bf_sales      = process(bf_sales_data, lambda c: c.get('total_sold', 0))
+        bf_acess_bf   = process(bf_sales_data, lambda c: (c.get('group_totals') or {}).get('ACESSÓRIOS', 0))
+        bf_totais     = {sk: round(bf_sales.get(sk, {}).get('total', 0), 2) for sk in STORE_KEYS_ORDER}
         print(f"\n⚡ BF totais por loja: { {k:v for k,v in bf_totais.items() if v > 0} }")
         content = update_bf_total_lojas(content, bf_totais)
+        # vendedores BF: total, acessórios, cautelar acumulado
+        print("  Buscando cautelar BF (27/11→hoje)...")
+        bf_caut = fetch_cautelar_periodo(token, BF_START, today)
+        content = update_bf_vendor_data(content, bf_sales, bf_acess_bf, bf_caut)
 
     # Atualiza diasDecorridos e diasMes no HTML (garante projeção correta)
     import calendar as _cal_main
