@@ -3091,6 +3091,15 @@
             </div>
         </div>
 
+        <!-- ══════════ BLACK FRIDAY MODAL ══════════ -->
+        <div id="_modal-bf-wrap" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:1rem;overflow-y:auto;"
+             onclick="if(event.target===this)_fecharModalBF()">
+            <div style="position:relative;width:100%;max-width:980px;margin:auto;">
+                <button onclick="_fecharModalBF()" style="position:absolute;top:.75rem;right:.75rem;z-index:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:.5rem;color:#9ca3af;padding:.2rem .55rem;cursor:pointer;font-size:.8rem;line-height:1;">✕</button>
+                <div id="_bf-modal-content"></div>
+            </div>
+        </div>
+
         <!-- ══════════ X1 DUELO MODAL ══════════ -->
         <style>
         @keyframes _x1GlowPulse{0%,100%{box-shadow:0 0 14px rgba(220,38,38,.5),inset 0 0 10px rgba(220,38,38,.08)}50%{box-shadow:0 0 26px rgba(220,38,38,.85),inset 0 0 16px rgba(220,38,38,.15)}}
@@ -17153,6 +17162,117 @@ function _fecharRankAcess() {
     if (modal) modal.style.display = 'none';
 }
 
+function _abrirModalBF() {
+    const modal = document.getElementById('_modal-bf-wrap');
+    if (!modal) return;
+    modal.style.display = 'flex';
+    _renderModalBF();
+}
+function _fecharModalBF() {
+    const modal = document.getElementById('_modal-bf-wrap');
+    if (modal) modal.style.display = 'none';
+}
+function _renderModalBF() {
+    const wrap = document.getElementById('_bf-modal-content');
+    if (!wrap) return;
+    const _d = D360;
+    const lojas = _d.lojas;
+    const mrgDia = _d.margem_dia_lojas || {};
+    const mrgMes = _d.margem_lojas || {};
+    const bfLojas = Object.entries(lojas).filter(function([k, l]){ return (l.bf_meta || 0) > 0; });
+    const bfTotal = bfLojas.reduce(function(s,[,l]){ return s + (l.bf_total || 0); }, 0);
+    const bfMeta  = bfLojas.reduce(function(s,[,l]){ return s + (l.bf_meta  || 0); }, 0);
+    const bfPct   = bfMeta > 0 ? Math.round(bfTotal / bfMeta * 100) : 0;
+    const bfBarPct = Math.min(100, bfPct);
+    const brl = function(v){ return 'R$ ' + Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0}); };
+    const pct = function(v){ return v.toFixed(1) + '%'; };
+    const mgClr = function(m){ return m >= 50 ? '#4ade80' : m >= 48 ? '#facc15' : '#f87171'; };
+    const subList = [
+        { key:'t1', label:'Titãs 1' },
+        { key:'t2', label:'Titãs 2' },
+        { key:'t3', label:'Titãs 3' }
+    ];
+    var html = '<div style="background:linear-gradient(160deg,#0a0a0a,#180600);border:1.5px solid rgba(249,115,22,.4);border-radius:1.2rem;padding:1.5rem;overflow:hidden;">';
+    // Header
+    html += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;">'
+        + '<div style="display:flex;align-items:center;gap:.7rem;">'
+        + '<div style="width:36px;height:36px;border-radius:10px;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.35);display:flex;align-items:center;justify-content:center;font-size:1.1rem;">🏴</div>'
+        + '<div>'
+        + '<div style="font-size:1.1rem;font-weight:900;color:#f97316;letter-spacing:.05em;text-transform:uppercase;">Black Friday 2026</div>'
+        + '<div style="font-size:.62rem;color:#6b7280;font-weight:600;letter-spacing:.08em;">27 e 28 de Novembro</div>'
+        + '</div></div>'
+        + '<span style="font-size:.7rem;font-weight:700;padding:.25rem .75rem;border-radius:999px;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.3);color:#f97316;">⚡ ' + (bfTotal > 0 ? bfPct + '% da meta' : 'Aguardando BF') + '</span>'
+        + '</div>';
+    // Total rede
+    html += '<div style="background:rgba(249,115,22,.06);border:1px solid rgba(249,115,22,.2);border-radius:.85rem;padding:1rem 1.2rem;margin-bottom:1.2rem;">'
+        + '<div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:.5rem;">'
+        + '<div><div style="font-size:.6rem;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem;">Total Rede BF</div>'
+        + '<div style="font-size:1.6rem;font-weight:900;color:#fff;line-height:1;">' + (bfTotal > 0 ? brl(bfTotal) : '<span style="color:#4b5563;font-size:1rem;font-style:italic;">aguardando BF</span>') + '</div></div>'
+        + '<div style="text-align:right;"><div style="font-size:.6rem;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.2rem;">Meta</div>'
+        + '<div style="font-size:.95rem;font-weight:800;color:#f97316;">' + brl(bfMeta) + '</div></div>'
+        + '</div>'
+        + '<div style="height:6px;background:#1f2937;border-radius:3px;">'
+        + '<div style="height:100%;width:' + bfBarPct + '%;background:linear-gradient(90deg,#c2410c,#f97316,#ffd700);border-radius:3px;transition:width .4s;"></div>'
+        + '</div></div>';
+    // Por subrede
+    subList.forEach(function(sub) {
+        var subLojas = bfLojas.filter(function([k]){ return lojas[k].sub === sub.key; });
+        if (!subLojas.length) return;
+        var subBfT = subLojas.reduce(function(s,[,l]){ return s+(l.bf_total||0); },0);
+        var subBfM = subLojas.reduce(function(s,[,l]){ return s+(l.bf_meta||0);  },0);
+        var subBfP = subBfM > 0 ? Math.round(subBfT/subBfM*100) : 0;
+        html += '<div style="margin-bottom:1rem;">';
+        html += '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem;">'
+            + '<span style="font-size:.7rem;font-weight:900;color:#f97316;text-transform:uppercase;letter-spacing:.08em;">⚡ ' + sub.label + '</span>'
+            + '<span style="font-size:.65rem;font-weight:700;color:#9ca3af;">' + (subBfT > 0 ? brl(subBfT) + ' &nbsp;·&nbsp; ' + subBfP + '%' : brl(subBfM) + ' meta') + '</span>'
+            + '</div>';
+        subLojas.forEach(function([k, l]) {
+            var lBfPct = l.bf_meta > 0 ? Math.min(100, Math.round((l.bf_total||0)/l.bf_meta*100)) : 0;
+            var lBfVal = (l.bf_total||0) > 0 ? brl(l.bf_total) : '—';
+            var lMrgDia = mrgDia[k] || 0;
+            var lMrgMes = mrgMes[k] || 0;
+            var topV = (l.top||[]).slice(0,3);
+            html += '<div style="background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);border-radius:.75rem;padding:.75rem .9rem;margin-bottom:.45rem;">';
+            // Loja header
+            html += '<div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.45rem;">'
+                + '<span style="font-size:.7rem;font-weight:900;color:#f97316;min-width:28px;">' + (l.sigla||'') + '</span>'
+                + '<div style="flex:1;">'
+                + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.2rem;">'
+                + '<span style="font-size:.72rem;font-weight:700;color:#e5e7eb;">' + (l.label||k) + '</span>'
+                + '<span style="font-size:.72rem;font-weight:800;color:' + ((l.bf_total||0)>0?'#ffd700':'#4b5563') + ';">' + lBfVal + ' <span style="font-size:.58rem;color:#6b7280;">/ ' + brl(l.bf_meta) + '</span></span>'
+                + '</div>'
+                + '<div style="height:3px;background:#1f2937;border-radius:3px;">'
+                + '<div style="height:100%;width:' + lBfPct + '%;background:linear-gradient(90deg,#c2410c,#ffd700);border-radius:3px;"></div>'
+                + '</div></div></div>';
+            // Margens + top sellers
+            html += '<div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;">'
+                + '<span style="font-size:.58rem;color:#6b7280;font-weight:600;">Mg. dia:</span>'
+                + '<span style="font-size:.62rem;font-weight:800;color:' + mgClr(lMrgDia) + ';">' + (lMrgDia>0?pct(lMrgDia):'—') + '</span>'
+                + '<span style="font-size:.5rem;color:#374151;">│</span>'
+                + '<span style="font-size:.58rem;color:#6b7280;font-weight:600;">Mg. mês:</span>'
+                + '<span style="font-size:.62rem;font-weight:800;color:' + mgClr(lMrgMes) + ';">' + (lMrgMes>0?pct(lMrgMes):'—') + '</span>';
+            if (topV.length > 0) {
+                html += '<div style="display:flex;gap:.3rem;flex-wrap:wrap;margin-left:auto;">';
+                topV.forEach(function(v){
+                    html += '<span style="font-size:.56rem;font-weight:700;padding:.12rem .45rem;border-radius:999px;background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.2);color:#fdba74;white-space:nowrap;">'
+                        + (v.i||'') + ' ' + brl(v.t||0) + '</span>';
+                });
+                html += '</div>';
+            }
+            html += '</div>'; // flex
+            html += '</div>'; // loja card
+        });
+        html += '</div>'; // subrede
+    });
+    // Nota
+    html += '<div style="border-top:1px solid rgba(255,255,255,.06);padding-top:.8rem;margin-top:.5rem;">'
+        + '<p style="font-size:.58rem;color:#4b5563;text-align:center;margin:0;font-style:italic;">'
+        + '📊 Mg. dia = margem bruta de hoje · Mg. mês = margem acumulada do mês · Margem BF será exibida ao vivo em 27-28/11'
+        + '</p></div>';
+    html += '</div>';
+    wrap.innerHTML = html;
+}
+
 function _abrirModalAcessorios(tipo, val) {
     const _d = D360;
     const lojas = _d.lojas;
@@ -18078,7 +18198,7 @@ function render360(tipo, val) {
             var _bfFraseIdx = Math.min(new Date().getDate() - 1, _bfFrases.length - 1);
             var _bfF = _bfFrases[Math.max(0, _bfFraseIdx)];
             var _bfProgPct = Math.round(Math.min(100, ((28 - _bfDiasRestantes) / 28) * 100));
-            _bfCard = '<div class="glass-360 rounded-2xl p-4 bf-card-wrap" style="background:#0a0a0a;border:1px solid rgba(250,204,21,.3);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;">'
+            _bfCard = '<div class="glass-360 rounded-2xl p-4 bf-card-wrap" onclick="_abrirModalBF()" style="background:#0a0a0a;border:1px solid rgba(250,204,21,.3);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;cursor:pointer;">'
                 + '<span class="bf-zap1">&#x26A1;</span><span class="bf-zap2">&#x26A1;</span><span class="bf-zap3">&#x26A1;</span><span class="bf-zap4">&#x26A1;</span>'
                 + '<div>'
                 + '<div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.35rem;">'
@@ -18132,7 +18252,7 @@ function render360(tipo, val) {
                     + '<span style="font-size:.58rem;color:#9ca3af;font-weight:600;">&#x1F4C5; 27 e 28/11</span>'
                     + '<span style="font-size:.65rem;font-weight:700;color:#f97316;">' + _bfDiasRestantes + ' dias</span></div>';
             }
-            _bfCard = '<div class="glass-360 rounded-2xl p-4 card-lift bf-card-wrap" style="display:flex;flex-direction:column;justify-content:space-between;gap:.3rem;background:linear-gradient(135deg,rgba(20,5,0,.95),rgba(35,12,0,.95));border:1px solid #7c2d00;position:relative;overflow:hidden;">'
+            _bfCard = '<div class="glass-360 rounded-2xl p-4 card-lift bf-card-wrap" onclick="_abrirModalBF()" style="display:flex;flex-direction:column;justify-content:space-between;gap:.3rem;background:linear-gradient(135deg,rgba(20,5,0,.95),rgba(35,12,0,.95));border:1px solid #7c2d00;position:relative;overflow:hidden;cursor:pointer;">'
                 + '<span class="bf-zap1">&#x26A1;</span><span class="bf-zap2">&#x26A1;</span><span class="bf-zap3">&#x26A1;</span><span class="bf-zap4">&#x26A1;</span>'
                 + '<div>'
                 + '<div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.3rem;">'
@@ -37651,6 +37771,7 @@ window._dirDirUpdateTimestamp = _dirDirUpdateTimestamp;
             ['_popup-loja-360',        () => fecharPopupLoja()],
             ['modal-rastreio-status',  () => document.getElementById('modal-rastreio-status').classList.add('hidden')],
             ['modal-rastreio',         () => document.getElementById('modal-rastreio').classList.add('hidden')],
+            ['_modal-bf-wrap',          () => _fecharModalBF()],
             ['patri-modal-form',       () => _patriFecharForm()],
             ['patri-modal-loja',       () => _patriFecharLoja()],
         ];

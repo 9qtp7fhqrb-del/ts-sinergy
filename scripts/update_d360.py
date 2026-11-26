@@ -1640,13 +1640,12 @@ def fetch_top_produtos_por_financeira(token, start, end, top_n=7, retries=3, wai
         }
 
     def _build_caut(geral, lojas):
-        _empty = {'total': 0.0, 'salao': 0.0, 'financeiras': 0.0, 'sellers': {}}
         return {
-            'protecao': _build_caut_cat(geral.get('protecao', _empty)),
-            'garantia': _build_caut_cat(geral.get('garantia', _empty)),
+            'protecao': _build_caut_cat(geral['protecao']),
+            'garantia': _build_caut_cat(geral['garantia']),
             'lojas': {
-                k: {'protecao': _build_caut_cat(lojas[k].get('protecao', _empty)),
-                    'garantia': _build_caut_cat(lojas[k].get('garantia', _empty))}
+                k: {'protecao': _build_caut_cat(lojas[k]['protecao']),
+                    'garantia': _build_caut_cat(lojas[k]['garantia'])}
                 for k in lojas
             },
         }
@@ -2226,9 +2225,7 @@ def main():
     top_modelos, top_acessorios, top_cautelar, fin_acum, fin = fetch_top_produtos_por_financeira(token, start, today)
     print(f"  Celulares — PayJoy: {len(top_modelos.get('payjoy',[]))} | OdresCred: {len(top_modelos.get('odrescred',[]))} | Salão: {len(top_modelos.get('salao',[]))}")
     print(f"  Acessórios — PayJoy: {len(top_acessorios.get('payjoy',[]))} | OdresCred: {len(top_acessorios.get('odrescred',[]))} | Salão: {len(top_acessorios.get('salao',[]))}")
-    _caut_prot = top_cautelar.get('protecao', {}).get('total', 0.0)
-    _caut_gar  = top_cautelar.get('garantia', {}).get('total', 0.0)
-    print(f"  Cautelar — Proteção: R${_caut_prot:,.2f} | Garantia Estendida: R${_caut_gar:,.2f}")
+    print(f"  Cautelar — Proteção: R${top_cautelar['protecao']['total']:,.2f} | Garantia Estendida: R${top_cautelar['garantia']['total']:,.2f}")
 
     # Substitui fin_acum/fin (product_sales — apenas parcela financiada por item)
     # por dados do gerencial com filtro payment_method_ids (valor TOTAL da venda, igual ao ERP).
@@ -2656,7 +2653,7 @@ def main():
         from concurrent.futures import ThreadPoolExecutor, as_completed as _as_completed
 
         _PREMIO_MIN   = 1200.0
-        _PREMIO_VALOR = 20
+        _PREMIO_VALOR = 10
         _DEFY_INICIO  = '2026-10-01'
 
         # --- helpers Firestore read ---
