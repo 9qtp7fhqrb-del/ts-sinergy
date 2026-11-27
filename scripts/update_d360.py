@@ -1144,6 +1144,26 @@ def fetch_cautelar_periodo(token, start, end, retries=3, wait=10):
     return result_out
 
 
+def update_bf_vendor_diario(content, bf_top_by_store, bf_acess_by_store, bf_caut_by_store, dia):
+    """Atualiza bf_top_dXX, bf_acess_top_dXX, bf_cautelar_top_dXX (dados isolados por dia)."""
+    suffix = f'_d{dia}'
+    for lk in STORE_KEYS_ORDER:
+        s, e = find_section(content, lk)
+        if s is None:
+            continue
+        sec = content[s:e]
+        top_list   = (bf_top_by_store.get(lk) or {}).get('top', [])
+        acess_list = (bf_acess_by_store.get(lk) or {}).get('top', [])
+        caut_list  = (bf_caut_by_store.get(lk) or {}).get('top', [])
+        sec = re.sub(rf'bf_top{suffix}:\[[^\]]*\]',         f'bf_top{suffix}:{fmt_top(top_list[:15])}',   sec, count=1)
+        sec = re.sub(rf'bf_acess_top{suffix}:\[[^\]]*\]',   f'bf_acess_top{suffix}:{fmt_top(acess_list[:15])}', sec, count=1)
+        sec = re.sub(rf'bf_cautelar_top{suffix}:\[[^\]]*\]', f'bf_cautelar_top{suffix}:{fmt_top(caut_list[:10])}', sec, count=1)
+        content = content[:s] + sec + content[e:]
+        if top_list:
+            print(f'  bf_vendor_d{dia} {lk}: {len(top_list)} vendedores')
+    return content
+
+
 def update_bf_margem(content, dia, margem_dia_bf):
     """Atualiza bf_mg27/bf_mg28/bf_mg no D360 HTML.
     Dia 27: bf_mg27 = margem do dia, bf_mg = bf_mg27 (ainda sem média).
@@ -2643,6 +2663,22 @@ def main():
         print("  Buscando cautelar BF (27/11→hoje)...")
         bf_caut = fetch_cautelar_periodo(token, BF_START, today)
         content = update_bf_vendor_data(content, bf_sales, bf_acess_bf, bf_caut)
+
+        # Dados isolados por dia (d27 / d28)
+        if _now_brt.day == 27:
+            # Dia 27: bf_sales já é só dia 27 (BF_START == hoje)
+            caut_d27 = fetch_cautelar_periodo(token, today, today)
+            content = update_bf_vendor_diario(content, bf_sales, bf_acess_bf, caut_d27, 27)
+        elif _now_brt.day == 28:
+            # Dia 28: buscar somente vendas de 28/11
+            print("  Buscando vendas BF isoladas do dia 28...")
+            bf_sales_data_d28 = _sales_com_relogin(token_ref, '2026-11-28', today)
+            if bf_sales_data_d28:
+                bf_sales_d28  = process(bf_sales_data_d28, lambda c: c.get('total_sold', 0))
+                bf_acess_d28  = process(bf_sales_data_d28, lambda c: (c.get('group_totals') or {}).get('ACESSÓRIOS', 0))
+                caut_d28      = fetch_cautelar_periodo(token, '2026-11-28', today)
+                content = update_bf_vendor_diario(content, bf_sales_d28, bf_acess_d28, caut_d28, 28)
+
         # Margem BF independente por dia (27 guarda, 28 faz média)
         if margem_dia is not None and margem_dia > 0:
             content = update_bf_margem(content, _now_brt.day, margem_dia)
