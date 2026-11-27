@@ -17311,6 +17311,17 @@ function _renderModalBF() {
     var _hdrTotal = _hdrTab === 'acum' ? bfTotal : _hdrTab === 'd28' ? bfTotalD28 : bfTotalD27;
     var _hdrPct   = Math.round(_hdrTotal / bfMeta * 100);
     var _hdrBarPct = Math.min(100, _hdrPct);
+    // Resumo: cautelar, acessórios e pedidos por tab
+    var _sumArr = function(lojas, field) {
+        return lojas.reduce(function(s,[,l]){ return s + (l[field]||[]).reduce(function(ss,v){return ss+(v.t||0);},0); }, 0);
+    };
+    var _sumPed = function(lojas, field) {
+        return lojas.reduce(function(s,[,l]){ return s + (l[field]||[]).reduce(function(ss,v){return ss+(v.p||0);},0); }, 0);
+    };
+    var _sfx   = _hdrTab === 'acum' ? '' : ('_' + _hdrTab);
+    var _hdrAcess = _sumArr(bfLojas, 'bf_acess_top'  + _sfx);
+    var _hdrCaut  = _sumArr(bfLojas, 'bf_cautelar_top' + _sfx);
+    var _hdrPed   = _sumPed(bfLojas, 'bf_top' + _sfx);
     var _hdrTabLbl = {d27:'Dia 27 · Sexta', d28:'Dia 28 · Sábado', acum:'BF Acumulado'};
     var _hdrTabBtn = function(t, lbl) {
         var active = _hdrTab === t;
@@ -17347,6 +17358,21 @@ function _renderModalBF() {
         + '</div>'
         + '<div style="height:7px;background:#1c1c1c;border-radius:4px;">'
         + '<div style="height:100%;width:' + _hdrBarPct + '%;background:linear-gradient(90deg,#78350f,#d97706,#facc15);border-radius:4px;transition:width .5s;box-shadow:0 0 10px rgba(250,204,21,.4);"></div>'
+        + '</div>'
+        // ── Cautelar · Acessórios · Pedidos ──
+        + '<div style="display:flex;gap:.5rem;margin-top:.65rem;flex-wrap:wrap;">'
+        + '<div style="flex:1;display:flex;flex-direction:column;align-items:center;background:rgba(146,64,14,.12);border:1px solid rgba(146,64,14,.35);border-radius:.55rem;padding:.35rem .5rem;">'
+        + '<span style="font-size:.5rem;color:#78716c;font-weight:700;text-transform:uppercase;letter-spacing:.07em;">Cautelar</span>'
+        + '<span style="font-size:.8rem;font-weight:900;color:' + (_hdrCaut>0?'#fb923c':'#44403c') + ';">' + (_hdrCaut>0 ? brl(_hdrCaut) : '—') + '</span>'
+        + '</div>'
+        + '<div style="flex:1;display:flex;flex-direction:column;align-items:center;background:rgba(212,168,0,.08);border:1px solid rgba(212,168,0,.28);border-radius:.55rem;padding:.35rem .5rem;">'
+        + '<span style="font-size:.5rem;color:#78716c;font-weight:700;text-transform:uppercase;letter-spacing:.07em;">Acessórios</span>'
+        + '<span style="font-size:.8rem;font-weight:900;color:' + (_hdrAcess>0?'#d4a800':'#44403c') + ';">' + (_hdrAcess>0 ? brl(_hdrAcess) : '—') + '</span>'
+        + '</div>'
+        + '<div style="flex:1;display:flex;flex-direction:column;align-items:center;background:rgba(148,163,184,.07);border:1px solid rgba(148,163,184,.2);border-radius:.55rem;padding:.35rem .5rem;">'
+        + '<span style="font-size:.5rem;color:#78716c;font-weight:700;text-transform:uppercase;letter-spacing:.07em;">📱 Pedidos</span>'
+        + '<span style="font-size:.8rem;font-weight:900;color:' + (_hdrPed>0?'#94a3b8':'#44403c') + ';">' + (_hdrPed>0 ? _hdrPed : '—') + '</span>'
+        + '</div>'
         + '</div>'
         + '</div></div>';
 
