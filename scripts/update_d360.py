@@ -1272,7 +1272,11 @@ def fmt_top_with_bd(top_list):
     return '[' + ','.join(items) + ']'
 
 def fmt_top(top_list):
-    items = [f"{{n:'{e['n']}',i:'{e['i']}',t:{e['t']}}}" for e in top_list]
+    items = []
+    for e in top_list:
+        p = e.get('p', 0)
+        p_part = f",p:{p}" if p else ""
+        items.append(f"{{n:'{e['n']}',i:'{e['i']}',t:{e['t']}{p_part}}}")
     return '[' + ', '.join(items) + ']'
 
 def update_dia_a_dia_field(sec, dia_hoje, total_hoje):
