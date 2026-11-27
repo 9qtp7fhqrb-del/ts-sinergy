@@ -1144,6 +1144,25 @@ def fetch_cautelar_periodo(token, start, end, retries=3, wait=10):
     return result_out
 
 
+def update_bf_margem(content, dia, margem_dia_bf):
+    """Atualiza bf_mg27/bf_mg28/bf_mg no D360 HTML.
+    Dia 27: bf_mg27 = margem do dia, bf_mg = bf_mg27 (ainda sem média).
+    Dia 28: bf_mg28 = margem do dia, bf_mg = média(bf_mg27, bf_mg28).
+    """
+    if dia == 27:
+        content = re.sub(r'(\bbf_mg27\s*:\s*)\d+(?:\.\d+)?', lambda m: m.group(1) + f'{margem_dia_bf:.2f}', content, count=1)
+        content = re.sub(r'(\bbf_mg\s*:\s*)\d+(?:\.\d+)?',   lambda m: m.group(1) + f'{margem_dia_bf:.2f}', content, count=1)
+        print(f"  bf_mg27 → {margem_dia_bf:.2f}%  |  bf_mg → {margem_dia_bf:.2f}% (dia 27, sem média ainda)")
+    elif dia == 28:
+        content = re.sub(r'(\bbf_mg28\s*:\s*)\d+(?:\.\d+)?', lambda m: m.group(1) + f'{margem_dia_bf:.2f}', content, count=1)
+        m27 = re.search(r'\bbf_mg27\s*:\s*(\d+(?:\.\d+)?)', content)
+        mg27 = float(m27.group(1)) if m27 else 0.0
+        mg_bf = round((mg27 + margem_dia_bf) / 2, 2) if mg27 > 0 else margem_dia_bf
+        content = re.sub(r'(\bbf_mg\s*:\s*)\d+(?:\.\d+)?',   lambda m: m.group(1) + f'{mg_bf:.2f}', content, count=1)
+        print(f"  bf_mg28 → {margem_dia_bf:.2f}%  |  mg27={mg27:.2f}%  |  bf_mg (média) → {mg_bf:.2f}%")
+    return content
+
+
 def update_bf_vendor_data(content, bf_top_by_store, bf_acess_by_store, bf_caut_by_store):
     """Atualiza bf_top, bf_acess_top, bf_cautelar_top por loja (acumulado BF 27-28/11)."""
     for lk in STORE_KEYS_ORDER:
@@ -2624,6 +2643,11 @@ def main():
         print("  Buscando cautelar BF (27/11→hoje)...")
         bf_caut = fetch_cautelar_periodo(token, BF_START, today)
         content = update_bf_vendor_data(content, bf_sales, bf_acess_bf, bf_caut)
+        # Margem BF independente por dia (27 guarda, 28 faz média)
+        if margem_dia is not None and margem_dia > 0:
+            content = update_bf_margem(content, _now_brt.day, margem_dia)
+        else:
+            print("  bf_margem: margem_dia indisponível, mantendo valor anterior")
 
     # Atualiza diasDecorridos e diasMes no HTML (garante projeção correta)
     import calendar as _cal_main
