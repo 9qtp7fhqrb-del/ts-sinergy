@@ -17198,6 +17198,8 @@ function _renderModalBF() {
     const mrgMes = _d.margem_lojas || {};
     const bfLojas = Object.entries(lojas).filter(function([k, l]){ return (l.bf_meta || 0) > 0; });
     const bfTotal = bfLojas.reduce(function(s,[,l]){ return s + (l.bf_total || 0); }, 0);
+    const bfTotalD27 = bfLojas.reduce(function(s,[,l]){ return s + (l.bf_top_d27||[]).reduce(function(ss,v){return ss+(v.t||0);},0); }, 0);
+    const bfTotalD28 = bfLojas.reduce(function(s,[,l]){ return s + (l.bf_top_d28||[]).reduce(function(ss,v){return ss+(v.t||0);},0); }, 0);
     const bfMeta  = 780000;
     const bfPct   = bfMeta > 0 ? Math.round(bfTotal / bfMeta * 100) : 0;
     const bfBarPct = Math.min(100, bfPct);
@@ -17304,6 +17306,17 @@ function _renderModalBF() {
         return out;
     }
 
+    // ── Tabs do cabeçalho ──
+    var _hdrTab = window._bfDrillTab || 'd27';
+    var _hdrTotal = _hdrTab === 'acum' ? bfTotal : _hdrTab === 'd28' ? bfTotalD28 : bfTotalD27;
+    var _hdrPct   = Math.round(_hdrTotal / bfMeta * 100);
+    var _hdrBarPct = Math.min(100, _hdrPct);
+    var _hdrTabLbl = {d27:'Dia 27 · Sexta', d28:'Dia 28 · Sábado', acum:'BF Acumulado'};
+    var _hdrTabBtn = function(t, lbl) {
+        var active = _hdrTab === t;
+        return '<button onclick="event.stopPropagation();_bfDrillTabSet(\''+t+'\')" style="font-size:.6rem;font-weight:800;padding:.22rem .7rem;border-radius:999px;border:1px solid '+(active?'#facc15':'rgba(250,204,21,.22)')+';background:'+(active?'rgba(250,204,21,.18)':'transparent')+';color:'+(active?'#facc15':'#57534e')+';cursor:pointer;transition:all .2s;white-space:nowrap;">'+lbl+'</button>';
+    };
+
     var html = '<div style="background:#050505;border:1.5px solid rgba(250,204,21,.45);border-radius:1.25rem;overflow:hidden;">';
 
     // ── Topo dourado ──
@@ -17318,15 +17331,22 @@ function _renderModalBF() {
         + '<div style="font-size:.58rem;font-weight:700;color:#78716c;text-transform:uppercase;letter-spacing:.08em;">Meta rede</div>'
         + '<div style="font-size:1rem;font-weight:900;color:#facc15;">' + brl(bfMeta) + '</div>'
         + '</div></div>'
-        + '<div style="margin-top:1rem;">'
-        + '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.35rem;">'
-        + '<div style="font-size:' + (bfTotal>0?'1.5':'1rem') + 'rem;font-weight:900;color:#fff;line-height:1;">'
-        + (bfTotal > 0 ? brl(bfTotal) : '<span style="color:#44403c;font-style:italic;font-size:.85rem;">aguardando o dia 27</span>')
+        // ── Botões de período ──
+        + '<div style="display:flex;gap:.4rem;margin:0.8rem 0 0.9rem;align-items:center;">'
+        + _hdrTabBtn('d27','27 ─ Sexta')
+        + _hdrTabBtn('d28','28 ─ Sábado')
+        + _hdrTabBtn('acum','BF Acumulado')
         + '</div>'
-        + '<span style="font-size:.8rem;font-weight:800;color:' + (bfTotal>0?'#facc15':'#44403c') + ';">' + (bfTotal>0 ? bfPct+'%' : '—') + '</span>'
+        // ── Total e barra do período ──
+        + '<div>'
+        + '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.35rem;">'
+        + '<div style="font-size:' + (_hdrTotal>0?'1.5':'1rem') + 'rem;font-weight:900;color:#fff;line-height:1;">'
+        + (_hdrTotal > 0 ? brl(_hdrTotal) : '<span style="color:#44403c;font-style:italic;font-size:.85rem;">aguardando dados...</span>')
+        + '</div>'
+        + '<span style="font-size:.8rem;font-weight:800;color:' + (_hdrTotal>0?'#facc15':'#44403c') + ';">' + (_hdrTotal>0 ? _hdrPct+'%' : '—') + '</span>'
         + '</div>'
         + '<div style="height:7px;background:#1c1c1c;border-radius:4px;">'
-        + '<div style="height:100%;width:' + bfBarPct + '%;background:linear-gradient(90deg,#78350f,#d97706,#facc15);border-radius:4px;transition:width .5s;box-shadow:0 0 10px rgba(250,204,21,.4);"></div>'
+        + '<div style="height:100%;width:' + _hdrBarPct + '%;background:linear-gradient(90deg,#78350f,#d97706,#facc15);border-radius:4px;transition:width .5s;box-shadow:0 0 10px rgba(250,204,21,.4);"></div>'
         + '</div>'
         + '</div></div>';
 
