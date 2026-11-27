@@ -18385,13 +18385,13 @@ function render360(tipo, val) {
                 + '</div>'
                 + '</div>';
         } else {
-            var _bfPReal  = bfMeta > 0 ? Math.round(bfTotal / bfMeta * 100) : 0;
+            var _bfPReal  = Math.round(bfTotal / 780000 * 100);
             var _bfBarPct = Math.min(100, _bfPReal);
             var _bfValHtml = bfTotal > 0
                 ? '<span data-countup="' + bfTotal + '" data-fmt="brl">' + brl(bfTotal) + '</span>'
                 : '<span style="color:#4b5563;font-size:.75rem;font-style:italic;">aguardando Black Friday</span>';
-            var _bfMetaHtml = bfMeta > 0
-                ? (_bfPReal + '% da meta &middot; ' + brl(bfMeta))
+            var _bfMetaHtml = true
+                ? (_bfPReal + '% da meta &middot; ' + brl(780000))
                 : ('Faltam <span style="color:#f97316;font-weight:700;">' + _bfDiasRestantes + ' dias</span>');
             var _bfLojaRows = '';
             scope.forEach(function(l) {
