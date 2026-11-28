@@ -2838,8 +2838,8 @@ def main():
         from datetime import datetime as _dt_defy, timedelta as _td_defy
         from concurrent.futures import ThreadPoolExecutor, as_completed as _as_completed
 
-        _PREMIO_MIN   = 1200.0
-        _PREMIO_VALOR = 10
+        _PREMIO_MIN   = 1199.99
+        _PREMIO_VALOR = 20
         _DEFY_INICIO  = '2026-10-01'
 
         # --- helpers Firestore read ---
