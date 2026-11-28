@@ -3690,19 +3690,27 @@
 
           function _defyPremioHtml(raw) {
             const pr = raw.premio || {};
-            const totalQ     = pr.totalQualifying || 0;
-            const totalPrize = pr.totalPrize || 0;
-            const prSellers  = (pr.sellers || []).slice().sort((a,b) => b.qualifyingUnits - a.qualifyingUnits);
-            const prStores   = pr.stores || {};
-            const minPrice   = pr.minPrice || 1199.99;
-            const ppv        = pr.prizePerSale || 20;
+            const totalQ    = pr.totalQualifying || 0;
+            const prSellers = (pr.sellers || []).slice().sort((a,b) => b.qualifyingUnits - a.qualifyingUnits);
+            const prStores  = pr.stores || {};
+            const minPrice  = pr.minPrice || 1199.99;
+            const ppv       = pr.prizePerSale || 20;
+            const ppvTime   = Math.round(ppv / 2);
+            const ppvDir    = Math.round(ppv / 2);
             let h = '';
             h += `<div style="margin:1.5rem 0 1.2rem;border-top:1px solid rgba(251,191,36,.2);padding-top:1.2rem;">`;
-            h += `<div style="display:flex;align-items:center;gap:.55rem;margin-bottom:.3rem;"><span style="font-size:1.05rem;">🏆</span><span style="font-size:.72rem;font-weight:800;color:#fbbf24;letter-spacing:.07em;">PRÊMIO DEFY</span></div>`;
-            h += `<div style="font-size:.63rem;color:#78716c;margin-bottom:.9rem;">R$${ppv},00 por venda ≥ R$${minPrice.toLocaleString('pt-BR')},00</div>`;
-            h += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1rem;">`;
-            h += `<div style="background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.2);border-radius:.7rem;padding:.75rem;text-align:center;"><div style="font-size:1.65rem;font-weight:900;color:#fbbf24;line-height:1;">${totalQ}</div><div style="font-size:.6rem;color:#78716c;margin-top:.2rem;">VENDAS PREMIÁVEIS</div></div>`;
-            h += `<div style="background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.2);border-radius:.7rem;padding:.75rem;text-align:center;"><div style="font-size:1.65rem;font-weight:900;color:#4ade80;line-height:1;">R$${totalPrize}</div><div style="font-size:.6rem;color:#78716c;margin-top:.2rem;">TOTAL A PAGAR</div></div>`;
+            // Header com botão PDF
+            h += `<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.3rem;">`;
+            h += `<div style="display:flex;align-items:center;gap:.55rem;"><span style="font-size:1.05rem;">🏆</span><span style="font-size:.72rem;font-weight:800;color:#fbbf24;letter-spacing:.07em;">PRÊMIO DEFY</span></div>`;
+            h += `<button onclick="_defyImprimirPDF()" style="display:flex;align-items:center;gap:.35rem;padding:.25rem .7rem;border-radius:.5rem;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);color:#93c5fd;font-size:.62rem;font-weight:700;cursor:pointer;" onmouseover="this.style.background='rgba(59,130,246,.22)'" onmouseout="this.style.background='rgba(59,130,246,.12)'">🖨️ Imprimir PDF</button>`;
+            h += `</div>`;
+            // Regra com divisão explícita
+            h += `<div style="font-size:.63rem;color:#78716c;margin-bottom:.9rem;">R$${ppv},00 por venda ≥ R$${minPrice.toLocaleString('pt-BR')},00 &nbsp;·&nbsp; <span style="color:#4ade80;font-weight:700;">R$${ppvTime} time</span> + <span style="color:#93c5fd;font-weight:700;">R$${ppvDir} diretoria</span></div>`;
+            // 3 cards
+            h += `<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;margin-bottom:1rem;">`;
+            h += `<div style="background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.2);border-radius:.7rem;padding:.7rem;text-align:center;"><div style="font-size:1.5rem;font-weight:900;color:#fbbf24;line-height:1;">${totalQ}</div><div style="font-size:.55rem;color:#78716c;margin-top:.25rem;">VENDAS PREMIÁVEIS</div></div>`;
+            h += `<div style="background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.2);border-radius:.7rem;padding:.7rem;text-align:center;"><div style="font-size:1.2rem;font-weight:900;color:#4ade80;line-height:1;">R$${totalQ*ppvTime}</div><div style="font-size:.55rem;color:#78716c;margin-top:.25rem;">🤝 TIME DE VENDAS</div></div>`;
+            h += `<div style="background:rgba(147,197,253,.06);border:1px solid rgba(147,197,253,.2);border-radius:.7rem;padding:.7rem;text-align:center;"><div style="font-size:1.2rem;font-weight:900;color:#93c5fd;line-height:1;">R$${totalQ*ppvDir}</div><div style="font-size:.55rem;color:#78716c;margin-top:.25rem;">👑 DIRETORIA</div></div>`;
             h += `</div>`;
             if (totalQ > 0) {
               // por subrede
@@ -3712,26 +3720,30 @@
                 h += `<div style="display:flex;flex-direction:column;gap:.25rem;margin-bottom:.9rem;">`;
                 for (const sn of _DSN) {
                   const snQ = sn.lojas.reduce((a,lk2) => a + (prStores[lk2]?.qualifyingUnits||0), 0);
-                  const snP = sn.lojas.reduce((a,lk2) => a + (prStores[lk2]?.totalPrize||0), 0);
                   if (!snQ) continue;
                   h += `<div style="display:flex;align-items:center;gap:.6rem;padding:.35rem .65rem;background:rgba(251,191,36,.03);border:1px solid rgba(251,191,36,.1);border-radius:.45rem;">`;
-                  h += `<span style="min-width:120px;font-size:.72rem;font-weight:600;color:#d1d5db;">${sn.name}</span>`;
+                  h += `<span style="min-width:110px;font-size:.72rem;font-weight:600;color:#d1d5db;">${sn.name}</span>`;
                   h += `<span style="flex:1;font-size:.7rem;color:#fbbf24;">${snQ} venda${snQ>1?'s':''}</span>`;
-                  h += `<span style="font-size:.72rem;font-weight:700;color:#4ade80;">R$${snP}</span>`;
+                  h += `<span style="font-size:.68rem;color:#4ade80;margin-right:.4rem;">🤝 R$${snQ*ppvTime}</span>`;
+                  h += `<span style="font-size:.68rem;color:#93c5fd;">👑 R$${snQ*ppvDir}</span>`;
                   h += `</div>`;
                 }
                 h += `</div>`;
               }
-              // por vendedor
-              h += `<div style="font-size:.63rem;font-weight:700;color:#92400e;letter-spacing:.06em;margin-bottom:.45rem;">POR VENDEDOR</div>`;
+              // por vendedor (prêmio do time = R$10/venda)
+              h += `<div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.45rem;">`;
+              h += `<span style="font-size:.63rem;font-weight:700;color:#92400e;letter-spacing:.06em;">POR VENDEDOR</span>`;
+              h += `<span style="font-size:.58rem;color:#57534e;">— prêmio do time (R$${ppvTime}/venda)</span>`;
+              h += `</div>`;
               h += `<div style="display:flex;flex-direction:column;gap:.28rem;">`;
               for (const s of prSellers) {
+                const sP = s.qualifyingUnits * ppvTime;
                 h += `<div style="display:flex;align-items:center;gap:.6rem;padding:.45rem .75rem;background:rgba(251,191,36,.04);border:1px solid rgba(251,191,36,.12);border-radius:.5rem;">`;
                 h += `<span style="font-size:.85rem;">💰</span>`;
                 h += `<span style="flex:1;font-size:.74rem;font-weight:600;color:#e2e8f0;">${s.name}</span>`;
                 h += `<span style="font-size:.63rem;color:#78716c;">${_DLB[s.store]||s.store}</span>`;
                 h += `<span style="font-size:.68rem;color:#fbbf24;margin-left:.3rem;">${s.qualifyingUnits}×</span>`;
-                h += `<span style="font-size:.75rem;font-weight:800;color:#4ade80;margin-left:.2rem;">R$${s.prize}</span>`;
+                h += `<span style="font-size:.75rem;font-weight:800;color:#4ade80;margin-left:.2rem;">R$${sP}</span>`;
                 h += `</div>`;
               }
               h += `</div>`;
@@ -3741,6 +3753,129 @@
             h += `</div>`;
             return h;
           }
+
+          window._defyImprimirPDF = function() {
+            if (!_defyCached) return;
+            const pr        = _defyCached.premio || {};
+            const totalQ    = pr.totalQualifying || 0;
+            const ppv       = pr.prizePerSale || 20;
+            const ppvTime   = Math.round(ppv / 2);
+            const ppvDir    = Math.round(ppv / 2);
+            const minPrice  = pr.minPrice || 1199.99;
+            const prSellers = (pr.sellers || []).slice().sort((a,b) => b.qualifyingUnits - a.qualifyingUnits);
+            const prStores  = pr.stores || {};
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+            const W = 210, M = 14, cW = W - M * 2;
+            let y = 14;
+
+            // Cabeçalho
+            doc.setFillColor(7, 9, 30);
+            doc.rect(0, 0, W, 36, 'F');
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(16);
+            doc.setTextColor(250, 204, 21);
+            doc.text('MOTOROLA DEFY - PREMIO POR PERFORMANCE', M, y + 10);
+            doc.setFontSize(8.5);
+            doc.setTextColor(147, 197, 253);
+            doc.text('R$' + ppv + ',00/venda >= R$' + minPrice.toLocaleString('pt-BR') + ',00   |   R$' + ppvTime + ',00 time  +  R$' + ppvDir + ',00 diretoria', M, y + 19);
+            doc.setFontSize(7.5);
+            doc.setTextColor(100, 116, 139);
+            doc.text('Emitido em ' + new Date().toLocaleDateString('pt-BR') + ' as ' + new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}), M, y + 28);
+            y = 46;
+
+            // 3 cards de totais
+            const bW = (cW - 4) / 3;
+            [[totalQ+'','VENDAS PREMIAVEIS',[30,22,8],[251,191,36]],
+             ['R$'+(totalQ*ppvTime),'TIME DE VENDAS',[10,30,18],[74,222,128]],
+             ['R$'+(totalQ*ppvDir),'DIRETORIA',[10,20,40],[147,197,253]]
+            ].forEach(([val,lbl,fill,clr],i) => {
+              const bx = M + i*(bW+2);
+              doc.setFillColor(fill[0],fill[1],fill[2]);
+              doc.roundedRect(bx, y, bW, 16, 2, 2, 'F');
+              doc.setFont('helvetica','bold');
+              doc.setFontSize(13);
+              doc.setTextColor(clr[0],clr[1],clr[2]);
+              doc.text(val, bx + bW/2, y+7, {align:'center'});
+              doc.setFontSize(6.5);
+              doc.setTextColor(120,113,108);
+              doc.text(lbl, bx + bW/2, y+13, {align:'center'});
+            });
+            y += 24;
+
+            // Por subrede
+            doc.setFont('helvetica','bold');
+            doc.setFontSize(8);
+            doc.setTextColor(146,64,14);
+            doc.text('POR SUBREDE', M, y);
+            y += 5;
+            for (const sn of _DSN) {
+              const snQ = sn.lojas.reduce((a,lk2)=>a+(prStores[lk2]?.qualifyingUnits||0),0);
+              if (!snQ) continue;
+              doc.setFillColor(25,22,15);
+              doc.rect(M, y-4, cW, 7, 'F');
+              doc.setFont('helvetica','normal');
+              doc.setFontSize(8);
+              doc.setTextColor(209,213,218);
+              doc.text(sn.name, M+2, y);
+              doc.setTextColor(251,191,36);
+              doc.text(snQ+' venda'+( snQ>1?'s':''), M+70, y);
+              doc.setTextColor(74,222,128);
+              doc.text('Time: R$'+(snQ*ppvTime), M+105, y);
+              doc.setTextColor(147,197,253);
+              doc.text('Dir.: R$'+(snQ*ppvDir), M+148, y);
+              y += 8;
+            }
+            y += 4;
+
+            // Por vendedor
+            doc.setFont('helvetica','bold');
+            doc.setFontSize(8);
+            doc.setTextColor(146,64,14);
+            doc.text('POR VENDEDOR  (premio do time: R$'+ppvTime+',00/venda)', M, y);
+            y += 5;
+            // Header tabela
+            doc.setFillColor(15,23,42);
+            doc.rect(M, y-4, cW, 7, 'F');
+            doc.setFont('helvetica','bold');
+            doc.setFontSize(7.5);
+            doc.setTextColor(100,116,139);
+            doc.text('VENDEDOR', M+2, y);
+            doc.text('LOJA', M+108, y);
+            doc.text('QTD', M+152, y, {align:'right'});
+            doc.text('PREMIO TIME', W-M, y, {align:'right'});
+            y += 8;
+            for (const s of prSellers) {
+              if (y > 265) { doc.addPage(); y = 14; }
+              const sP = s.qualifyingUnits * ppvTime;
+              doc.setFillColor(18,18,25);
+              doc.rect(M, y-4, cW, 7, 'F');
+              doc.setFont('helvetica','normal');
+              doc.setFontSize(8);
+              doc.setTextColor(226,232,240);
+              doc.text(s.name.toUpperCase().substring(0,32), M+2, y);
+              doc.setTextColor(100,116,139);
+              doc.text((_DLB[s.store]||s.store), M+108, y);
+              doc.setTextColor(251,191,36);
+              doc.text(s.qualifyingUnits+'x', M+152, y, {align:'right'});
+              doc.setFont('helvetica','bold');
+              doc.setTextColor(74,222,128);
+              doc.text('R$'+sP, W-M, y, {align:'right'});
+              y += 8;
+            }
+            // Rodapé total
+            y += 2;
+            doc.setDrawColor(74,222,128);
+            doc.line(M, y, W-M, y);
+            y += 5;
+            doc.setFont('helvetica','bold');
+            doc.setFontSize(9);
+            doc.setTextColor(74,222,128);
+            doc.text('TOTAL TIME: R$'+(totalQ*ppvTime), M, y);
+            doc.setTextColor(147,197,253);
+            doc.text('TOTAL DIRETORIA: R$'+(totalQ*ppvDir), W-M, y, {align:'right'});
+            doc.save('DEFY_Premio_' + new Date().toISOString().slice(0,10) + '.pdf');
+          };
 
           window._defyVerLoja = function(lk) {
             if (!_defyCached) return;
@@ -3786,10 +3921,19 @@
             }
             // Resumo de prêmio desta loja
             if (prStoreLoja.qualifyingUnits) {
-              h += `<div style="margin-top:1rem;padding:.75rem 1rem;background:rgba(251,191,36,.05);border:1px solid rgba(251,191,36,.18);border-radius:.65rem;display:flex;align-items:center;gap:.75rem;">`;
+              const _ppvT = Math.round(((_defyCached.premio||{}).prizePerSale||20)/2);
+              const _ppvD = _ppvT;
+              const _snQ  = prStoreLoja.qualifyingUnits;
+              h += `<div style="margin-top:1rem;padding:.75rem 1rem;background:rgba(251,191,36,.05);border:1px solid rgba(251,191,36,.18);border-radius:.65rem;">`;
+              h += `<div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem;">`;
               h += `<span style="font-size:1.1rem;">🏆</span>`;
-              h += `<span style="flex:1;font-size:.73rem;color:#d1d5db;">${prStoreLoja.qualifyingUnits} venda${prStoreLoja.qualifyingUnits>1?'s':''} premiável${prStoreLoja.qualifyingUnits>1?'s':''} nesta loja</span>`;
+              h += `<span style="flex:1;font-size:.73rem;color:#d1d5db;">${_snQ} venda${_snQ>1?'s':''} premiável${_snQ>1?'s':''} nesta loja</span>`;
               h += `<span style="font-size:.8rem;font-weight:800;color:#4ade80;">R$${prStoreLoja.totalPrize}</span>`;
+              h += `</div>`;
+              h += `<div style="display:flex;gap:.5rem;">`;
+              h += `<div style="flex:1;text-align:center;padding:.35rem;background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.2);border-radius:.45rem;"><div style="font-size:.8rem;font-weight:800;color:#4ade80;">R$${_snQ*_ppvT}</div><div style="font-size:.55rem;color:#78716c;margin-top:.1rem;">🤝 Time de Vendas</div></div>`;
+              h += `<div style="flex:1;text-align:center;padding:.35rem;background:rgba(147,197,253,.06);border:1px solid rgba(147,197,253,.2);border-radius:.45rem;"><div style="font-size:.8rem;font-weight:800;color:#93c5fd;">R$${_snQ*_ppvD}</div><div style="font-size:.55rem;color:#78716c;margin-top:.1rem;">👑 Diretoria</div></div>`;
+              h += `</div>`;
               h += `</div>`;
             }
             body.innerHTML = h;
