@@ -2378,7 +2378,7 @@ def main():
     top_modelos, top_acessorios, top_cautelar, fin_acum, fin = fetch_top_produtos_por_financeira(token, start, today)
     print(f"  Celulares — PayJoy: {len(top_modelos.get('payjoy',[]))} | OdresCred: {len(top_modelos.get('odrescred',[]))} | Salão: {len(top_modelos.get('salao',[]))}")
     print(f"  Acessórios — PayJoy: {len(top_acessorios.get('payjoy',[]))} | OdresCred: {len(top_acessorios.get('odrescred',[]))} | Salão: {len(top_acessorios.get('salao',[]))}")
-    print(f"  Cautelar — Proteção: R${top_cautelar['protecao']['total']:,.2f} | Garantia Estendida: R${top_cautelar['garantia']['total']:,.2f}")
+    print(f"  Cautelar — Proteção: R${top_cautelar.get('protecao',{}).get('total',0):,.2f} | Garantia Estendida: R${top_cautelar.get('garantia',{}).get('total',0):,.2f}")
 
     # Substitui fin_acum/fin (product_sales — apenas parcela financiada por item)
     # por dados do gerencial com filtro payment_method_ids (valor TOTAL da venda, igual ao ERP).
