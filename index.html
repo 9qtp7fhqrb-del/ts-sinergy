@@ -17614,6 +17614,7 @@ function _renderModalBF() {
                 + '<span style="font-size:.5rem;color:#78716c;font-weight:700;text-align:right;text-transform:uppercase;letter-spacing:.06em;">Cautelar</span>'
                 + '<span style="font-size:.5rem;color:#94a3b8;font-weight:700;text-align:right;text-transform:uppercase;letter-spacing:.06em;">📱</span>'
                 + '</div>';
+            var totT=0, totA=0, totC=0, totP=0;
             rows.forEach(function(r, idx) {
                 var nm = r.n || r.i;
                 // first word + first letter of second word
@@ -17628,7 +17629,17 @@ function _renderModalBF() {
                     + '<span style="font-size:.58rem;font-weight:600;color:'+(r.c>0?'#92400e':'#3f3833')+';text-align:right;">'+(r.c>0?brl(r.c):'—')+'</span>'
                     + '<span style="font-size:.58rem;font-weight:700;color:'+(r.p>0?'#94a3b8':'#3f3833')+';text-align:right;">'+(r.p>0?r.p:'—')+'</span>'
                     + '</div>';
+                totT+=r.t; totA+=r.a; totC+=r.c; totP+=r.p;
             });
+            // linha de totais
+            out += '<div style="display:grid;grid-template-columns:1.5rem 1fr 5rem 3.5rem 3.5rem 2.5rem;gap:.25rem .5rem;align-items:center;padding:.35rem 0 .1rem;border-top:1px solid rgba(250,204,21,.22);margin-top:.15rem;">'
+                + '<span></span>'
+                + '<span style="font-size:.5rem;font-weight:900;color:#78716c;text-transform:uppercase;letter-spacing:.07em;">Total</span>'
+                + '<span style="font-size:.65rem;font-weight:900;color:#fff;text-align:right;">'+(totT>0?brl(totT):'—')+'</span>'
+                + '<span style="font-size:.58rem;font-weight:800;color:'+(totA>0?'#d4a800':'#3f3833')+';text-align:right;">'+(totA>0?brl(totA):'—')+'</span>'
+                + '<span style="font-size:.58rem;font-weight:800;color:'+(totC>0?'#92400e':'#3f3833')+';text-align:right;">'+(totC>0?brl(totC):'—')+'</span>'
+                + '<span style="font-size:.58rem;font-weight:800;color:'+(totP>0?'#94a3b8':'#3f3833')+';text-align:right;">'+(totP>0?totP:'—')+'</span>'
+                + '</div>';
         }
         out += '</div>';
         return out;
