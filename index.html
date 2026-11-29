@@ -17332,11 +17332,12 @@ function _imprimirBfPdf() {
     const lojas = _d.lojas;
     const bfLojas = Object.entries(lojas).filter(([,l])=>(l.bf_meta||0)>0);
     const bfTotal = _d.bf_total_rede || bfLojas.reduce((s,[,l])=>s+(l.bf_total||0),0);
+    const bfD27   = _d.bf_total_d27_rede || bfLojas.reduce((s,[,l])=>s+(l.bf_total_d27||0),0);
+    const bfD28   = _d.bf_total_d28_rede || bfLojas.reduce((s,[,l])=>s+(l.bf_total_d28||0),0);
     const bfMeta  = 780000;
     const bfPct   = Math.round(bfTotal/bfMeta*100);
     const brl0 = v => 'R$ ' + Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});
     const pWidth = 210, mg = 14, cW = pWidth - mg*2;
-    // cores para fundo claro
     const C_TITLE   = [20,20,20];
     const C_GRAY    = [100,100,100];
     const C_LGRAY   = [160,160,160];
@@ -17361,10 +17362,10 @@ function _imprimirBfPdf() {
 
     // ── Resumo (cards brancos com borda) ──
     const sumBoxes = [
-        {l:'FATURAMENTO TOTAL', v:brl0(bfTotal),                      vc:C_TITLE},
-        {l:'META REDE',         v:brl0(bfMeta),                       vc:C_GRAY},
-        {l:'% DA META',         v:bfPct+'%',                           vc:bfPct>=100?C_GREEN:C_GOLD},
-        {l:'MARGEM BF',         v:(_d.bf_mg||0).toFixed(1)+'%',       vc:C_ORANGE},
+        {l:'FATURAMENTO TOTAL', v:brl0(bfTotal), vc:C_TITLE},
+        {l:'META REDE',         v:brl0(bfMeta),  vc:C_GRAY},
+        {l:'% DA META',         v:bfPct+'%',      vc:bfPct>=100?C_GREEN:C_GOLD},
+        {l:'MARGEM BF',         v:(_d.bf_mg||0).toFixed(1)+'%', vc:C_ORANGE},
     ];
     const bW = cW/4 - 2;
     sumBoxes.forEach(function(b,i){
@@ -17378,116 +17379,144 @@ function _imprimirBfPdf() {
     });
     y += 24;
 
-    // ── Margens por dia ──
-    doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(...C_GRAY);
-    doc.text('MARGEM POR DIA', mg, y); y += 4.5;
-    [[`Dia 27 (Sexta)`,_d.bf_mg27],[`Dia 28 (Sábado)`,_d.bf_mg28],[`Geral BF`,_d.bf_mg]].forEach(([lbl,val])=>{
-        doc.setFontSize(7); doc.setFont('helvetica','normal'); doc.setTextColor(...C_GRAY);
-        doc.text(lbl+':  '+(val||0).toFixed(1)+'%', mg+2, y); y += 4;
+    // ── Resumo D27 / D28 ──
+    const dayBoxes = [
+        {l:'DIA 27 — SEXTA', v:brl0(bfD27), vc:C_TITLE},
+        {l:'DIA 28 — SÁBADO', v:brl0(bfD28), vc:C_TITLE},
+        {l:'Mg. Dia 27', v:(_d.bf_mg27||0).toFixed(1)+'%', vc:C_ORANGE},
+        {l:'Mg. Dia 28', v:(_d.bf_mg28||0).toFixed(1)+'%', vc:C_ORANGE},
+    ];
+    dayBoxes.forEach(function(b,i){
+        const bx = mg + i*(bW+2.67);
+        doc.setFillColor(252,252,252); doc.setDrawColor(...C_BORDER);
+        doc.roundedRect(bx, y, bW, 14, 2, 2, 'FD');
+        doc.setFontSize(5); doc.setTextColor(...C_LGRAY); doc.setFont('helvetica','bold');
+        doc.text(b.l, bx+bW/2, y+4.5, {align:'center'});
+        doc.setFontSize(8.5); doc.setTextColor(...b.vc);
+        doc.text(b.v, bx+bW/2, y+10.5, {align:'center'});
     });
-    y += 4;
+    y += 20;
 
-    // ── Ranking por loja ──
-    doc.setFontSize(8); doc.setFont('helvetica','bold'); doc.setTextColor(...C_TITLE);
-    doc.text('RANKING POR LOJA — BF ACUMULADO', mg, y); y += 5;
+    // ── Helpers internos ──
+    function sectionTitle(txt, fatRede) {
+        if (y > 240) { doc.addPage(); y = 14; }
+        doc.setFillColor(240,240,240); doc.rect(mg, y-4, cW, 8, 'F');
+        doc.setDrawColor(...C_BORDER); doc.rect(mg, y-4, cW, 8, 'D');
+        doc.setFontSize(8); doc.setFont('helvetica','bold'); doc.setTextColor(...C_TITLE);
+        doc.text(txt, mg+3, y);
+        if (fatRede) {
+            doc.setFontSize(7); doc.setTextColor(...C_GRAY);
+            doc.text('Rede: '+brl0(fatRede), mg+cW, y, {align:'right'});
+        }
+        y += 7;
+    }
 
-    // header escuro
-    doc.setFillColor(...C_HEAD_BG); doc.rect(mg, y-3.5, cW, 6, 'F');
-    doc.setFontSize(6); doc.setTextColor(200,200,200); doc.setFont('helvetica','bold');
-    doc.text('#', mg+2, y); doc.text('Loja', mg+9, y);
-    doc.text('Faturamento', mg+82, y, {align:'right'});
-    doc.text('Meta', mg+107, y, {align:'right'});
-    doc.text('% Meta', mg+123, y, {align:'right'});
-    doc.text('Mg. BF', mg+141, y, {align:'right'});
-    doc.text('Ped.', mg+cW, y, {align:'right'});
-    y += 2;
-
-    const sorted = bfLojas.sort(([,a],[,b])=>(b.bf_total||0)-(a.bf_total||0));
-    sorted.forEach(function([k,l],i){
-        if (y > 265) { doc.addPage(); y = 14; }
-        const lT = l.bf_total||0, lM = l.bf_meta||0;
-        const lPct = lM>0?Math.round(lT/lM*100):0;
-        const ped = (l.bf_top||[]).reduce((s,v)=>s+(v.p||0),0);
-        doc.setFillColor(...(i%2===0?C_LINE_A:C_LINE_B));
-        doc.rect(mg, y-3, cW, 5.5, 'F');
-        doc.setDrawColor(...C_BORDER); doc.line(mg, y+2.5, mg+cW, y+2.5);
-        const rankC = i===0?[161,120,0]:i===1?[80,80,80]:i===2?[120,70,20]:C_LGRAY;
-        doc.setFontSize(6.5); doc.setFont('helvetica','bold'); doc.setTextColor(...rankC);
-        doc.text(''+(i+1), mg+2, y);
-        doc.setTextColor(...C_TITLE); doc.setFont('helvetica','normal');
-        doc.text(l.label||k, mg+9, y);
-        doc.setFont('helvetica','bold'); doc.setTextColor(...C_TITLE);
-        doc.text(brl0(lT), mg+82, y, {align:'right'});
-        doc.setTextColor(...C_LGRAY); doc.setFont('helvetica','normal');
-        doc.text(brl0(lM), mg+107, y, {align:'right'});
-        const pColor = lPct>=100?C_GREEN:lPct>=80?[21,128,61]:C_GOLD;
-        doc.setTextColor(...pColor); doc.setFont('helvetica','bold');
-        doc.text(lPct+'%', mg+123, y, {align:'right'});
-        doc.setTextColor(...C_ORANGE);
-        doc.text((l.bf_mg||_d.bf_mg||0).toFixed(1)+'%', mg+141, y, {align:'right'});
-        doc.setTextColor(...C_LGRAY); doc.setFont('helvetica','normal');
-        doc.text(''+ped, mg+cW, y, {align:'right'});
-        y += 5.5;
-    });
-    y += 6;
-
-    // ── Top vendedores (acumulado) ──
-    if (y > 240) { doc.addPage(); y = 14; }
-    doc.setFontSize(8); doc.setFont('helvetica','bold'); doc.setTextColor(...C_TITLE);
-    doc.text('TOP VENDEDORES — BF ACUMULADO', mg, y); y += 5;
-
-    // Montar ranking global de vendedores
-    const vendMap = {};
-    bfLojas.forEach(([,l])=>{
-        (l.bf_top||[]).forEach(v=>{
-            const ki = v.i||(v.n||'').split(' ')[0].toUpperCase();
-            if(!vendMap[ki]) vendMap[ki]={n:v.n,i:ki,t:0,a:0,c:0,p:0,loja:l.label||''};
-            vendMap[ki].t += v.t||0; vendMap[ki].p += v.p||0;
+    function renderLojaTable(fatFld, topFld, acessFld, cautFld) {
+        if (y > 250) { doc.addPage(); y = 14; }
+        doc.setFillColor(...C_HEAD_BG); doc.rect(mg, y-3.5, cW, 6, 'F');
+        doc.setFontSize(5.8); doc.setTextColor(200,200,200); doc.setFont('helvetica','bold');
+        doc.text('#', mg+2, y); doc.text('Loja', mg+9, y);
+        doc.text('Faturamento', mg+80, y, {align:'right'});
+        doc.text('Acess.', mg+100, y, {align:'right'});
+        doc.text('Cautelar', mg+118, y, {align:'right'});
+        doc.text('% Meta', mg+136, y, {align:'right'});
+        doc.text('Ped.', mg+cW, y, {align:'right'});
+        y += 2;
+        const sorted = bfLojas.slice().sort(([,a],[,b])=>(b[fatFld]||0)-(a[fatFld]||0));
+        sorted.forEach(function([k,l],i){
+            if (y > 270) { doc.addPage(); y = 14; }
+            const lT  = l[fatFld]||0;
+            const lM  = l.bf_meta||0;
+            const lPct = lM>0?Math.round(lT/lM*100):0;
+            const lA  = (l[acessFld]||[]).reduce((s,v)=>s+(v.t||0),0);
+            const lC  = (l[cautFld]||[]).reduce((s,v)=>s+(v.t||0),0);
+            const ped = (l[topFld]||[]).reduce((s,v)=>s+(v.p||0),0);
+            doc.setFillColor(...(i%2===0?C_LINE_A:C_LINE_B));
+            doc.rect(mg, y-3, cW, 5.5, 'F');
+            doc.setDrawColor(...C_BORDER); doc.line(mg, y+2.5, mg+cW, y+2.5);
+            const rankC = i===0?[161,120,0]:i===1?[80,80,80]:i===2?[120,70,20]:C_LGRAY;
+            doc.setFontSize(6.5); doc.setFont('helvetica','bold'); doc.setTextColor(...rankC);
+            doc.text(''+(i+1), mg+2, y);
+            doc.setTextColor(...C_TITLE); doc.setFont('helvetica','normal');
+            doc.text(l.label||k, mg+9, y);
+            doc.setFont('helvetica','bold'); doc.setTextColor(...C_TITLE);
+            doc.text(brl0(lT), mg+80, y, {align:'right'});
+            doc.setTextColor(lA>0?C_GOLD[0]:C_LGRAY[0], lA>0?C_GOLD[1]:C_LGRAY[1], lA>0?C_GOLD[2]:C_LGRAY[2]);
+            doc.setFont('helvetica','normal');
+            doc.text(lA>0?brl0(lA):'—', mg+100, y, {align:'right'});
+            doc.setTextColor(lC>0?C_ORANGE[0]:C_LGRAY[0], lC>0?C_ORANGE[1]:C_LGRAY[1], lC>0?C_ORANGE[2]:C_LGRAY[2]);
+            doc.text(lC>0?brl0(lC):'—', mg+118, y, {align:'right'});
+            const pColor = lPct>=100?C_GREEN:lPct>=80?[21,128,61]:C_GOLD;
+            doc.setTextColor(...pColor); doc.setFont('helvetica','bold');
+            doc.text(lPct+'%', mg+136, y, {align:'right'});
+            doc.setTextColor(...C_LGRAY); doc.setFont('helvetica','normal');
+            doc.text(''+ped, mg+cW, y, {align:'right'});
+            y += 5.5;
         });
-        (l.bf_acess_top||[]).forEach(v=>{
-            const ki = v.i||(v.n||'').split(' ')[0].toUpperCase();
-            if(!vendMap[ki]) vendMap[ki]={n:v.n,i:ki,t:0,a:0,c:0,p:0,loja:l.label||''};
-            vendMap[ki].a += v.t||0;
-        });
-        (l.bf_cautelar_top||[]).forEach(v=>{
-            const ki = v.i||(v.n||'').split(' ')[0].toUpperCase();
-            if(!vendMap[ki]) vendMap[ki]={n:v.n,i:ki,t:0,a:0,c:0,p:0,loja:l.label||''};
-            vendMap[ki].c += v.t||0;
-        });
-    });
-    const vendArr = Object.values(vendMap).filter(v=>v.t>0).sort((a,b)=>b.t-a.t).slice(0,20);
+        y += 4;
+    }
 
-    doc.setFillColor(...C_HEAD_BG); doc.rect(mg, y-3.5, cW, 6, 'F');
-    doc.setFontSize(6); doc.setTextColor(200,200,200); doc.setFont('helvetica','bold');
-    doc.text('#', mg+2, y); doc.text('Vendedor', mg+9, y);
-    doc.text('Total', mg+90, y, {align:'right'});
-    doc.text('Acessórios', mg+115, y, {align:'right'});
-    doc.text('Cautelar', mg+135, y, {align:'right'});
-    doc.text('Ped.', mg+cW, y, {align:'right'});
-    y += 2;
+    function renderVendTable(topFld, acessFld, cautFld) {
+        if (y > 250) { doc.addPage(); y = 14; }
+        const vm = {};
+        bfLojas.forEach(([,l])=>{
+            (l[topFld]||[]).forEach(v=>{ const ki=v.i||(v.n||'').split(' ')[0]; if(!vm[ki]) vm[ki]={n:v.n,i:ki,t:0,a:0,c:0,p:0}; vm[ki].t+=v.t||0; vm[ki].p+=v.p||0; });
+            (l[acessFld]||[]).forEach(v=>{ const ki=v.i||(v.n||'').split(' ')[0]; if(!vm[ki]) vm[ki]={n:v.n,i:ki,t:0,a:0,c:0,p:0}; vm[ki].a+=v.t||0; });
+            (l[cautFld]||[]).forEach(v=>{ const ki=v.i||(v.n||'').split(' ')[0]; if(!vm[ki]) vm[ki]={n:v.n,i:ki,t:0,a:0,c:0,p:0}; vm[ki].c+=v.t||0; });
+        });
+        const arr = Object.values(vm).filter(v=>v.t>0).sort((a,b)=>b.t-a.t).slice(0,20);
+        doc.setFillColor(...C_HEAD_BG); doc.rect(mg, y-3.5, cW, 6, 'F');
+        doc.setFontSize(5.8); doc.setTextColor(200,200,200); doc.setFont('helvetica','bold');
+        doc.text('#', mg+2, y); doc.text('Vendedor', mg+9, y);
+        doc.text('Total', mg+90, y, {align:'right'});
+        doc.text('Acessórios', mg+115, y, {align:'right'});
+        doc.text('Cautelar', mg+135, y, {align:'right'});
+        doc.text('Ped.', mg+cW, y, {align:'right'});
+        y += 2;
+        arr.forEach(function(r,i){
+            if (y > 275) { doc.addPage(); y = 14; }
+            const rankC = i===0?[161,120,0]:i===1?[80,80,80]:i===2?[120,70,20]:C_LGRAY;
+            doc.setFillColor(...(i%2===0?C_LINE_A:C_LINE_B));
+            doc.rect(mg, y-3, cW, 5.5, 'F');
+            doc.setDrawColor(...C_BORDER); doc.line(mg, y+2.5, mg+cW, y+2.5);
+            doc.setFontSize(6.5); doc.setFont('helvetica','bold'); doc.setTextColor(...rankC);
+            doc.text(''+(i+1), mg+2, y);
+            const nm = (r.n||r.i||'').split(' ').slice(0,2).join(' ');
+            doc.setTextColor(...C_TITLE); doc.setFont('helvetica','normal');
+            doc.text(nm, mg+9, y);
+            doc.setFont('helvetica','bold'); doc.setTextColor(...C_TITLE);
+            doc.text(brl0(r.t), mg+90, y, {align:'right'});
+            doc.setTextColor(r.a>0?C_GOLD[0]:C_LGRAY[0], r.a>0?C_GOLD[1]:C_LGRAY[1], r.a>0?C_GOLD[2]:C_LGRAY[2]);
+            doc.setFont('helvetica','normal');
+            doc.text(r.a>0?brl0(r.a):'—', mg+115, y, {align:'right'});
+            doc.setTextColor(r.c>0?C_ORANGE[0]:C_LGRAY[0], r.c>0?C_ORANGE[1]:C_LGRAY[1], r.c>0?C_ORANGE[2]:C_LGRAY[2]);
+            doc.text(r.c>0?brl0(r.c):'—', mg+135, y, {align:'right'});
+            doc.setTextColor(...C_LGRAY);
+            doc.text(''+r.p, mg+cW, y, {align:'right'});
+            y += 5.5;
+        });
+        y += 4;
+    }
 
-    vendArr.forEach(function(r,i){
-        if (y > 275) { doc.addPage(); y = 14; }
-        const rankC = i===0?[161,120,0]:i===1?[80,80,80]:i===2?[120,70,20]:C_LGRAY;
-        doc.setFillColor(...(i%2===0?C_LINE_A:C_LINE_B));
-        doc.rect(mg, y-3, cW, 5.5, 'F');
-        doc.setDrawColor(...C_BORDER); doc.line(mg, y+2.5, mg+cW, y+2.5);
-        doc.setFontSize(6.5); doc.setFont('helvetica','bold'); doc.setTextColor(...rankC);
-        doc.text(''+(i+1), mg+2, y);
-        const nm = (r.n||r.i||'').split(' ').slice(0,2).join(' ');
-        doc.setTextColor(...C_TITLE); doc.setFont('helvetica','normal');
-        doc.text(nm, mg+9, y);
-        doc.setFont('helvetica','bold'); doc.setTextColor(...C_TITLE);
-        doc.text(brl0(r.t), mg+90, y, {align:'right'});
-        doc.setTextColor(r.a>0?C_GOLD[0]:C_LGRAY[0], r.a>0?C_GOLD[1]:C_LGRAY[1], r.a>0?C_GOLD[2]:C_LGRAY[2]);
-        doc.setFont('helvetica','normal');
-        doc.text(r.a>0?brl0(r.a):'—', mg+115, y, {align:'right'});
-        doc.setTextColor(r.c>0?C_ORANGE[0]:C_LGRAY[0], r.c>0?C_ORANGE[1]:C_LGRAY[1], r.c>0?C_ORANGE[2]:C_LGRAY[2]);
-        doc.text(r.c>0?brl0(r.c):'—', mg+135, y, {align:'right'});
-        doc.setTextColor(...C_LGRAY);
-        doc.text(''+r.p, mg+cW, y, {align:'right'});
-        y += 5.5;
-    });
+    // ── DIA 27 ──
+    sectionTitle('RANKING POR LOJA — DIA 27  (SEXTA-FEIRA)', bfD27);
+    renderLojaTable('bf_total_d27','bf_top_d27','bf_acess_top_d27','bf_cautelar_top_d27');
+    sectionTitle('TOP VENDEDORES — DIA 27  (SEXTA-FEIRA)');
+    renderVendTable('bf_top_d27','bf_acess_top_d27','bf_cautelar_top_d27');
+
+    // ── DIA 28 ──
+    if (y > 200) { doc.addPage(); y = 14; }
+    sectionTitle('RANKING POR LOJA — DIA 28  (SÁBADO)', bfD28);
+    renderLojaTable('bf_total_d28','bf_top_d28','bf_acess_top_d28','bf_cautelar_top_d28');
+    sectionTitle('TOP VENDEDORES — DIA 28  (SÁBADO)');
+    renderVendTable('bf_top_d28','bf_acess_top_d28','bf_cautelar_top_d28');
+
+    // ── ACUMULADO ──
+    if (y > 200) { doc.addPage(); y = 14; }
+    sectionTitle('RANKING POR LOJA — BF ACUMULADO', bfTotal);
+    renderLojaTable('bf_total','bf_top','bf_acess_top','bf_cautelar_top');
+    sectionTitle('TOP VENDEDORES — BF ACUMULADO');
+    renderVendTable('bf_top','bf_acess_top','bf_cautelar_top');
 
     // ── Rodapé ──
     const totalPages = doc.internal.getNumberOfPages();
