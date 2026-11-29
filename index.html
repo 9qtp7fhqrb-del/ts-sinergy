@@ -17765,7 +17765,9 @@ function _renderModalBF() {
 
         subLojas.forEach(function([k, l]) {
             var lBfT = _hdrTab==='d28' ? (l.bf_total_d28||0) : _hdrTab==='d27' ? (l.bf_total_d27||0) : (l.bf_total||0);
-            var lBfPct = l.bf_meta > 0 ? Math.min(100, Math.round(lBfT/l.bf_meta*100)) : 0;
+            var lBfPct     = l.bf_meta > 0 ? Math.min(100, Math.round(lBfT/l.bf_meta*100)) : 0;
+            var lBfPctReal = l.bf_meta > 0 ? Math.round(lBfT/l.bf_meta*100) : 0;
+            var lBfPctClr  = lBfPctReal >= 100 ? '#facc15' : lBfPctReal >= 80 ? '#f59e0b' : '#78716c';
             var lBfVal = lBfT > 0 ? brl(lBfT) : null;
             var lMrgDia = mrgDia[k] || 0;
             var lMrgMes = mrgMes[k] || 0;
@@ -17785,9 +17787,12 @@ function _renderModalBF() {
                 + '<div style="font-size:.55rem;color:#57534e;font-weight:600;">meta ' + brl(l.bf_meta) + '</div>'
                 + '</div></div>';
 
-            // barra de progresso
-            html += '<div style="height:4px;background:#1a1a1a;border-radius:3px;margin-bottom:.6rem;">'
+            // barra de progresso + %
+            html += '<div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.6rem;">'
+                + '<div style="flex:1;height:4px;background:#1a1a1a;border-radius:3px;">'
                 + '<div style="height:100%;width:' + lBfPct + '%;background:linear-gradient(90deg,#92400e,#facc15);border-radius:3px;' + (lBfPct>0?'box-shadow:0 0 6px rgba(250,204,21,.3);':'') + '"></div>'
+                + '</div>'
+                + (lBfPctReal > 0 ? '<span style="font-size:.62rem;font-weight:900;color:' + lBfPctClr + ';white-space:nowrap;min-width:2.6rem;text-align:right;">' + lBfPctReal + '%</span>' : '')
                 + '</div>';
 
             // margens
