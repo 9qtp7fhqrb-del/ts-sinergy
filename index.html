@@ -17321,6 +17321,170 @@ function _fecharRankAcess() {
     if (modal) modal.style.display = 'none';
 }
 
+function _imprimirBfPdf() {
+    if (!window.jspdf) { alert('jsPDF não carregado.'); return; }
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation:'portrait', unit:'mm', format:'a4' });
+    const _d = D360;
+    const lojas = _d.lojas;
+    const bfLojas = Object.entries(lojas).filter(([,l])=>(l.bf_meta||0)>0);
+    const bfTotal = _d.bf_total_rede || bfLojas.reduce((s,[,l])=>s+(l.bf_total||0),0);
+    const bfMeta  = 780000;
+    const bfPct   = Math.round(bfTotal/bfMeta*100);
+    const brl  = v => 'R$ ' + Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const brl0 = v => 'R$ ' + Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});
+    const pWidth = 210, mg = 14, cW = pWidth - mg*2;
+    let y = 14;
+
+    // ── Cabeçalho ──
+    doc.setFillColor(10,10,6); doc.rect(0,0,pWidth,32,'F');
+    doc.setTextColor(250,204,21); doc.setFontSize(16); doc.setFont('helvetica','bold');
+    doc.text('BLACK FRIDAY 2026 — RESULTADO FINAL', pWidth/2, 12, {align:'center'});
+    doc.setFontSize(8); doc.setTextColor(120,113,108);
+    doc.text('27 e 28 de novembro de 2026  ·  12 lojas  ·  Meta margem 45%', pWidth/2, 19, {align:'center'});
+    doc.setFontSize(9); doc.setTextColor(250,204,21);
+    doc.text('🔒 ENCERRADO', pWidth/2, 26, {align:'center'});
+    y = 38;
+
+    // ── Resumo ──
+    const sumBoxes = [
+        {l:'FATURAMENTO TOTAL', v:brl0(bfTotal), c:[250,204,21]},
+        {l:'META REDE',         v:brl0(bfMeta),  c:[148,163,184]},
+        {l:'% DA META',         v:bfPct+'%',     c:bfPct>=100?[74,222,128]:[250,204,21]},
+        {l:'MARGEM BF',         v:(_d.bf_mg||0).toFixed(1)+'%', c:[251,146,60]},
+    ];
+    const bW = cW/4 - 2;
+    sumBoxes.forEach(function(b,i){
+        const bx = mg + i*(bW+2.67);
+        doc.setFillColor(20,20,10); doc.setDrawColor(60,55,20);
+        doc.roundedRect(bx, y, bW, 18, 2, 2, 'FD');
+        doc.setFontSize(5.5); doc.setTextColor(100,95,80); doc.setFont('helvetica','bold');
+        doc.text(b.l, bx+bW/2, y+5.5, {align:'center'});
+        doc.setFontSize(10); doc.setTextColor(...b.c);
+        doc.text(b.v, bx+bW/2, y+13, {align:'center'});
+    });
+    y += 24;
+
+    // ── Margens por dia ──
+    doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(100,95,80);
+    doc.text('MARGEM POR DIA', mg, y); y += 4;
+    [[`Dia 27 (Sexta)`,_d.bf_mg27],[`Dia 28 (Sábado)`,_d.bf_mg28],[`Geral BF`,_d.bf_mg]].forEach(([lbl,val])=>{
+        doc.setFontSize(7); doc.setTextColor(180,170,100);
+        doc.text(lbl+': '+(val||0).toFixed(1)+'%', mg, y); y += 4;
+    });
+    y += 2;
+
+    // ── Ranking por loja ──
+    doc.setFontSize(8); doc.setFont('helvetica','bold'); doc.setTextColor(250,204,21);
+    doc.text('RANKING POR LOJA (BF ACUMULADO)', mg, y); y += 5;
+
+    // header
+    doc.setFillColor(25,22,5); doc.rect(mg, y-3.5, cW, 6, 'F');
+    doc.setFontSize(6); doc.setTextColor(100,95,80);
+    doc.text('#', mg+2, y); doc.text('Loja', mg+8, y);
+    doc.text('Faturamento', mg+80, y, {align:'right'});
+    doc.text('Meta', mg+105, y, {align:'right'});
+    doc.text('% Meta', mg+122, y, {align:'right'});
+    doc.text('Mg. BF', mg+140, y, {align:'right'});
+    doc.text('Pedidos', mg+cW, y, {align:'right'});
+    y += 2;
+
+    const sorted = bfLojas.sort(([,a],[,b])=>(b.bf_total||0)-(a.bf_total||0));
+    sorted.forEach(function([k,l],i){
+        if (y > 265) { doc.addPage(); y = 14; }
+        const lT = l.bf_total||0, lM = l.bf_meta||0;
+        const lPct = lM>0?Math.round(lT/lM*100):0;
+        const ped = (l.bf_top||[]).reduce((s,v)=>s+(v.p||0),0);
+        doc.setFillColor(i%2===0?15:12, i%2===0?13:10, 5);
+        doc.rect(mg, y-3, cW, 5.5, 'F');
+        const rankC = i===0?[250,204,21]:i===1?[200,200,200]:i===2?[180,120,20]:[120,113,100];
+        doc.setFontSize(6.5); doc.setFont('helvetica','bold'); doc.setTextColor(...rankC);
+        doc.text(''+(i+1), mg+2, y);
+        doc.setTextColor(220,220,220);
+        doc.text(l.label||k, mg+8, y);
+        doc.setTextColor(250,204,21);
+        doc.text(brl0(lT), mg+80, y, {align:'right'});
+        doc.setTextColor(130,120,80);
+        doc.text(brl0(lM), mg+105, y, {align:'right'});
+        const pColor = lPct>=100?[74,222,128]:lPct>=80?[16,185,129]:[250,204,21];
+        doc.setTextColor(...pColor);
+        doc.text(lPct+'%', mg+122, y, {align:'right'});
+        doc.setTextColor(251,146,60);
+        doc.text((l.bf_mg||_d.bf_mg||0).toFixed(1)+'%', mg+140, y, {align:'right'});
+        doc.setTextColor(148,163,184);
+        doc.text(''+ped, mg+cW, y, {align:'right'});
+        y += 5.5;
+    });
+    y += 4;
+
+    // ── Top vendedores (acumulado) ──
+    doc.setFontSize(8); doc.setFont('helvetica','bold'); doc.setTextColor(250,204,21);
+    if (y > 240) { doc.addPage(); y = 14; }
+    doc.text('TOP VENDEDORES — BF ACUMULADO', mg, y); y += 5;
+
+    // Montar ranking global de vendedores
+    const vendMap = {};
+    bfLojas.forEach(([,l])=>{
+        (l.bf_top||[]).forEach(v=>{
+            const ki = v.i||(v.n||'').split(' ')[0].toUpperCase();
+            if(!vendMap[ki]) vendMap[ki]={n:v.n,i:ki,t:0,a:0,c:0,p:0,loja:l.label||''};
+            vendMap[ki].t += v.t||0; vendMap[ki].p += v.p||0;
+        });
+        (l.bf_acess_top||[]).forEach(v=>{
+            const ki = v.i||(v.n||'').split(' ')[0].toUpperCase();
+            if(!vendMap[ki]) vendMap[ki]={n:v.n,i:ki,t:0,a:0,c:0,p:0,loja:l.label||''};
+            vendMap[ki].a += v.t||0;
+        });
+        (l.bf_cautelar_top||[]).forEach(v=>{
+            const ki = v.i||(v.n||'').split(' ')[0].toUpperCase();
+            if(!vendMap[ki]) vendMap[ki]={n:v.n,i:ki,t:0,a:0,c:0,p:0,loja:l.label||''};
+            vendMap[ki].c += v.t||0;
+        });
+    });
+    const vendArr = Object.values(vendMap).filter(v=>v.t>0).sort((a,b)=>b.t-a.t).slice(0,20);
+
+    doc.setFillColor(25,22,5); doc.rect(mg, y-3.5, cW, 6, 'F');
+    doc.setFontSize(6); doc.setTextColor(100,95,80);
+    doc.text('#', mg+2, y); doc.text('Vendedor', mg+8, y);
+    doc.text('Total', mg+90, y, {align:'right'});
+    doc.text('Acessórios', mg+115, y, {align:'right'});
+    doc.text('Cautelar', mg+135, y, {align:'right'});
+    doc.text('Pedidos', mg+cW, y, {align:'right'});
+    y += 2;
+
+    vendArr.forEach(function(r,i){
+        if (y > 275) { doc.addPage(); y = 14; }
+        const rankC = i===0?[250,204,21]:i===1?[200,200,200]:i===2?[180,120,20]:[120,113,100];
+        doc.setFillColor(i%2===0?15:12, i%2===0?13:10, 5);
+        doc.rect(mg, y-3, cW, 5.5, 'F');
+        doc.setFontSize(6.5); doc.setFont('helvetica','bold'); doc.setTextColor(...rankC);
+        doc.text(''+(i+1), mg+2, y);
+        const nm = (r.n||r.i||'').split(' ').slice(0,2).join(' ');
+        doc.setTextColor(220,220,220);
+        doc.text(nm, mg+8, y);
+        doc.setTextColor(250,204,21);
+        doc.text(brl0(r.t), mg+90, y, {align:'right'});
+        doc.setTextColor(r.a>0?212,160,0:60,55,20);
+        doc.text(r.a>0?brl0(r.a):'—', mg+115, y, {align:'right'});
+        doc.setTextColor(r.c>0?146,64,14:60,55,20);
+        doc.text(r.c>0?brl0(r.c):'—', mg+135, y, {align:'right'});
+        doc.setTextColor(148,163,184);
+        doc.text(''+r.p, mg+cW, y, {align:'right'});
+        y += 5.5;
+    });
+
+    // ── Rodapé ──
+    const totalPages = doc.internal.getNumberOfPages();
+    for(let p=1;p<=totalPages;p++){
+        doc.setPage(p);
+        doc.setFontSize(5.5); doc.setTextColor(60,55,20);
+        doc.text('Titãs Sinergy — Black Friday 2026 · Dados finais encerrados', mg, 292);
+        doc.text('Página '+p+'/'+totalPages, pWidth-mg, 292, {align:'right'});
+    }
+
+    doc.save('black_friday_2026_resultado_final.pdf');
+}
+
 function _abrirModalBF() {
     const modal = document.getElementById('_modal-bf-wrap');
     if (!modal) return;
@@ -17485,15 +17649,21 @@ function _renderModalBF() {
         + '<div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;">'
         + '<div style="display:flex;align-items:center;gap:.8rem;">'
         + '<div style="width:40px;height:40px;border-radius:10px;background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.4);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;">🏴</div>'
-        + '<div><div style="font-size:1.15rem;font-weight:900;color:#facc15;letter-spacing:.06em;text-transform:uppercase;line-height:1.1;">Black Friday 2026</div>'
+        + '<div><div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;">'
+        + '<span style="font-size:1.15rem;font-weight:900;color:#facc15;letter-spacing:.06em;text-transform:uppercase;line-height:1.1;">Black Friday 2026</span>'
+        + (D360.bf_encerrada ? '<span style="font-size:.5rem;font-weight:900;background:#facc15;color:#0a0a0a;border-radius:4px;padding:.15rem .4rem;letter-spacing:.08em;text-transform:uppercase;">🔒 Encerrado</span>' : '')
+        + '</div>'
         + '<div style="font-size:.62rem;color:#78716c;font-weight:600;letter-spacing:.1em;margin-top:.15rem;">27 E 28 DE NOVEMBRO · META MARGEM 45%</div></div>'
         + '</div>'
-        + '<div style="text-align:right;flex-shrink:0;">'
+        + '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:.4rem;flex-shrink:0;">'
+        + '<div style="text-align:right;">'
         + '<div style="font-size:.58rem;font-weight:700;color:#78716c;text-transform:uppercase;letter-spacing:.08em;">Meta rede</div>'
         + '<div style="font-size:1rem;font-weight:900;color:#facc15;">' + brl(bfMeta) + '</div>'
+        + '</div>'
+        + '<button onclick="event.stopPropagation();_imprimirBfPdf()" style="font-size:.58rem;font-weight:800;padding:.3rem .7rem;border-radius:.5rem;border:1px solid rgba(250,204,21,.4);background:rgba(250,204,21,.1);color:#facc15;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:.3rem;">🖨️ PDF</button>'
         + '</div></div>'
         // ── Botões de período ──
-        + '<div style="display:flex;gap:.4rem;margin:0.8rem 0 0.9rem;align-items:center;">'
+        + '<div style="display:flex;gap:.4rem;margin:0.8rem 0 0.9rem;align-items:center;flex-wrap:wrap;">'
         + _hdrTabBtn('d27','27 ─ Sexta')
         + _hdrTabBtn('d28','28 ─ Sábado')
         + _hdrTabBtn('acum','BF Acumulado')
