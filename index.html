@@ -17331,62 +17331,72 @@ function _imprimirBfPdf() {
     const bfTotal = _d.bf_total_rede || bfLojas.reduce((s,[,l])=>s+(l.bf_total||0),0);
     const bfMeta  = 780000;
     const bfPct   = Math.round(bfTotal/bfMeta*100);
-    const brl  = v => 'R$ ' + Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
     const brl0 = v => 'R$ ' + Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});
     const pWidth = 210, mg = 14, cW = pWidth - mg*2;
+    // cores para fundo claro
+    const C_TITLE   = [20,20,20];
+    const C_GRAY    = [100,100,100];
+    const C_LGRAY   = [160,160,160];
+    const C_GOLD    = [161,120,0];
+    const C_GREEN   = [22,101,52];
+    const C_ORANGE  = [154,52,18];
+    const C_LINE_A  = [248,248,248];
+    const C_LINE_B  = [255,255,255];
+    const C_HEAD_BG = [30,30,30];
+    const C_BORDER  = [220,220,220];
     let y = 14;
 
     // ── Cabeçalho ──
-    doc.setFillColor(10,10,6); doc.rect(0,0,pWidth,32,'F');
-    doc.setTextColor(250,204,21); doc.setFontSize(16); doc.setFont('helvetica','bold');
-    doc.text('BLACK FRIDAY 2026 — RESULTADO FINAL', pWidth/2, 12, {align:'center'});
-    doc.setFontSize(8); doc.setTextColor(120,113,108);
-    doc.text('27 e 28 de novembro de 2026  ·  12 lojas  ·  Meta margem 45%', pWidth/2, 19, {align:'center'});
-    doc.setFontSize(9); doc.setTextColor(250,204,21);
-    doc.text('🔒 ENCERRADO', pWidth/2, 26, {align:'center'});
+    doc.setFillColor(20,20,20); doc.rect(0,0,pWidth,30,'F');
+    doc.setTextColor(255,255,255); doc.setFontSize(15); doc.setFont('helvetica','bold');
+    doc.text('BLACK FRIDAY 2026', pWidth/2, 11, {align:'center'});
+    doc.setFontSize(9); doc.setTextColor(200,200,200); doc.setFont('helvetica','normal');
+    doc.text('Resultado Final  ·  27 e 28 de novembro de 2026  ·  12 lojas', pWidth/2, 18, {align:'center'});
+    doc.setFontSize(7.5); doc.setTextColor(180,180,180);
+    doc.text('Encerrado  ·  Meta margem 45%', pWidth/2, 24, {align:'center'});
     y = 38;
 
-    // ── Resumo ──
+    // ── Resumo (cards brancos com borda) ──
     const sumBoxes = [
-        {l:'FATURAMENTO TOTAL', v:brl0(bfTotal), c:[250,204,21]},
-        {l:'META REDE',         v:brl0(bfMeta),  c:[148,163,184]},
-        {l:'% DA META',         v:bfPct+'%',     c:bfPct>=100?[74,222,128]:[250,204,21]},
-        {l:'MARGEM BF',         v:(_d.bf_mg||0).toFixed(1)+'%', c:[251,146,60]},
+        {l:'FATURAMENTO TOTAL', v:brl0(bfTotal),                      vc:C_TITLE},
+        {l:'META REDE',         v:brl0(bfMeta),                       vc:C_GRAY},
+        {l:'% DA META',         v:bfPct+'%',                           vc:bfPct>=100?C_GREEN:C_GOLD},
+        {l:'MARGEM BF',         v:(_d.bf_mg||0).toFixed(1)+'%',       vc:C_ORANGE},
     ];
     const bW = cW/4 - 2;
     sumBoxes.forEach(function(b,i){
         const bx = mg + i*(bW+2.67);
-        doc.setFillColor(20,20,10); doc.setDrawColor(60,55,20);
+        doc.setFillColor(255,255,255); doc.setDrawColor(...C_BORDER);
         doc.roundedRect(bx, y, bW, 18, 2, 2, 'FD');
-        doc.setFontSize(5.5); doc.setTextColor(100,95,80); doc.setFont('helvetica','bold');
+        doc.setFontSize(5.5); doc.setTextColor(...C_LGRAY); doc.setFont('helvetica','bold');
         doc.text(b.l, bx+bW/2, y+5.5, {align:'center'});
-        doc.setFontSize(10); doc.setTextColor(...b.c);
+        doc.setFontSize(10); doc.setTextColor(...b.vc);
         doc.text(b.v, bx+bW/2, y+13, {align:'center'});
     });
     y += 24;
 
     // ── Margens por dia ──
-    doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(100,95,80);
-    doc.text('MARGEM POR DIA', mg, y); y += 4;
+    doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(...C_GRAY);
+    doc.text('MARGEM POR DIA', mg, y); y += 4.5;
     [[`Dia 27 (Sexta)`,_d.bf_mg27],[`Dia 28 (Sábado)`,_d.bf_mg28],[`Geral BF`,_d.bf_mg]].forEach(([lbl,val])=>{
-        doc.setFontSize(7); doc.setTextColor(180,170,100);
-        doc.text(lbl+': '+(val||0).toFixed(1)+'%', mg, y); y += 4;
+        doc.setFontSize(7); doc.setFont('helvetica','normal'); doc.setTextColor(...C_GRAY);
+        doc.text(lbl+':  '+(val||0).toFixed(1)+'%', mg+2, y); y += 4;
     });
-    y += 2;
+    y += 4;
 
     // ── Ranking por loja ──
-    doc.setFontSize(8); doc.setFont('helvetica','bold'); doc.setTextColor(250,204,21);
-    doc.text('RANKING POR LOJA (BF ACUMULADO)', mg, y); y += 5;
+    doc.setFontSize(8); doc.setFont('helvetica','bold'); doc.setTextColor(...C_TITLE);
+    doc.text('RANKING POR LOJA — BF ACUMULADO', mg, y); y += 5;
 
-    // header
-    doc.setFillColor(25,22,5); doc.rect(mg, y-3.5, cW, 6, 'F');
-    doc.setFontSize(6); doc.setTextColor(100,95,80);
-    doc.text('#', mg+2, y); doc.text('Loja', mg+8, y);
-    doc.text('Faturamento', mg+80, y, {align:'right'});
-    doc.text('Meta', mg+105, y, {align:'right'});
-    doc.text('% Meta', mg+122, y, {align:'right'});
-    doc.text('Mg. BF', mg+140, y, {align:'right'});
-    doc.text('Pedidos', mg+cW, y, {align:'right'});
+    // header escuro
+    doc.setFillColor(...C_HEAD_BG); doc.rect(mg, y-3.5, cW, 6, 'F');
+    doc.setFontSize(6); doc.setTextColor(200,200,200); doc.setFont('helvetica','bold');
+    doc.text('#', mg+2, y); doc.text('Loja', mg+9, y);
+    doc.text('Faturamento', mg+82, y, {align:'right'});
+    doc.text('Meta', mg+107, y, {align:'right'});
+    doc.text('% Meta', mg+123, y, {align:'right'});
+    doc.text('Mg. BF', mg+141, y, {align:'right'});
+    doc.text('Ped.', mg+cW, y, {align:'right'});
     y += 2;
 
     const sorted = bfLojas.sort(([,a],[,b])=>(b.bf_total||0)-(a.bf_total||0));
@@ -17395,31 +17405,32 @@ function _imprimirBfPdf() {
         const lT = l.bf_total||0, lM = l.bf_meta||0;
         const lPct = lM>0?Math.round(lT/lM*100):0;
         const ped = (l.bf_top||[]).reduce((s,v)=>s+(v.p||0),0);
-        doc.setFillColor(i%2===0?15:12, i%2===0?13:10, 5);
+        doc.setFillColor(...(i%2===0?C_LINE_A:C_LINE_B));
         doc.rect(mg, y-3, cW, 5.5, 'F');
-        const rankC = i===0?[250,204,21]:i===1?[200,200,200]:i===2?[180,120,20]:[120,113,100];
+        doc.setDrawColor(...C_BORDER); doc.line(mg, y+2.5, mg+cW, y+2.5);
+        const rankC = i===0?[161,120,0]:i===1?[80,80,80]:i===2?[120,70,20]:C_LGRAY;
         doc.setFontSize(6.5); doc.setFont('helvetica','bold'); doc.setTextColor(...rankC);
         doc.text(''+(i+1), mg+2, y);
-        doc.setTextColor(220,220,220);
-        doc.text(l.label||k, mg+8, y);
-        doc.setTextColor(250,204,21);
-        doc.text(brl0(lT), mg+80, y, {align:'right'});
-        doc.setTextColor(130,120,80);
-        doc.text(brl0(lM), mg+105, y, {align:'right'});
-        const pColor = lPct>=100?[74,222,128]:lPct>=80?[16,185,129]:[250,204,21];
-        doc.setTextColor(...pColor);
-        doc.text(lPct+'%', mg+122, y, {align:'right'});
-        doc.setTextColor(251,146,60);
-        doc.text((l.bf_mg||_d.bf_mg||0).toFixed(1)+'%', mg+140, y, {align:'right'});
-        doc.setTextColor(148,163,184);
+        doc.setTextColor(...C_TITLE); doc.setFont('helvetica','normal');
+        doc.text(l.label||k, mg+9, y);
+        doc.setFont('helvetica','bold'); doc.setTextColor(...C_TITLE);
+        doc.text(brl0(lT), mg+82, y, {align:'right'});
+        doc.setTextColor(...C_LGRAY); doc.setFont('helvetica','normal');
+        doc.text(brl0(lM), mg+107, y, {align:'right'});
+        const pColor = lPct>=100?C_GREEN:lPct>=80?[21,128,61]:C_GOLD;
+        doc.setTextColor(...pColor); doc.setFont('helvetica','bold');
+        doc.text(lPct+'%', mg+123, y, {align:'right'});
+        doc.setTextColor(...C_ORANGE);
+        doc.text((l.bf_mg||_d.bf_mg||0).toFixed(1)+'%', mg+141, y, {align:'right'});
+        doc.setTextColor(...C_LGRAY); doc.setFont('helvetica','normal');
         doc.text(''+ped, mg+cW, y, {align:'right'});
         y += 5.5;
     });
-    y += 4;
+    y += 6;
 
     // ── Top vendedores (acumulado) ──
-    doc.setFontSize(8); doc.setFont('helvetica','bold'); doc.setTextColor(250,204,21);
     if (y > 240) { doc.addPage(); y = 14; }
+    doc.setFontSize(8); doc.setFont('helvetica','bold'); doc.setTextColor(...C_TITLE);
     doc.text('TOP VENDEDORES — BF ACUMULADO', mg, y); y += 5;
 
     // Montar ranking global de vendedores
@@ -17443,32 +17454,34 @@ function _imprimirBfPdf() {
     });
     const vendArr = Object.values(vendMap).filter(v=>v.t>0).sort((a,b)=>b.t-a.t).slice(0,20);
 
-    doc.setFillColor(25,22,5); doc.rect(mg, y-3.5, cW, 6, 'F');
-    doc.setFontSize(6); doc.setTextColor(100,95,80);
-    doc.text('#', mg+2, y); doc.text('Vendedor', mg+8, y);
+    doc.setFillColor(...C_HEAD_BG); doc.rect(mg, y-3.5, cW, 6, 'F');
+    doc.setFontSize(6); doc.setTextColor(200,200,200); doc.setFont('helvetica','bold');
+    doc.text('#', mg+2, y); doc.text('Vendedor', mg+9, y);
     doc.text('Total', mg+90, y, {align:'right'});
     doc.text('Acessórios', mg+115, y, {align:'right'});
     doc.text('Cautelar', mg+135, y, {align:'right'});
-    doc.text('Pedidos', mg+cW, y, {align:'right'});
+    doc.text('Ped.', mg+cW, y, {align:'right'});
     y += 2;
 
     vendArr.forEach(function(r,i){
         if (y > 275) { doc.addPage(); y = 14; }
-        const rankC = i===0?[250,204,21]:i===1?[200,200,200]:i===2?[180,120,20]:[120,113,100];
-        doc.setFillColor(i%2===0?15:12, i%2===0?13:10, 5);
+        const rankC = i===0?[161,120,0]:i===1?[80,80,80]:i===2?[120,70,20]:C_LGRAY;
+        doc.setFillColor(...(i%2===0?C_LINE_A:C_LINE_B));
         doc.rect(mg, y-3, cW, 5.5, 'F');
+        doc.setDrawColor(...C_BORDER); doc.line(mg, y+2.5, mg+cW, y+2.5);
         doc.setFontSize(6.5); doc.setFont('helvetica','bold'); doc.setTextColor(...rankC);
         doc.text(''+(i+1), mg+2, y);
         const nm = (r.n||r.i||'').split(' ').slice(0,2).join(' ');
-        doc.setTextColor(220,220,220);
-        doc.text(nm, mg+8, y);
-        doc.setTextColor(250,204,21);
+        doc.setTextColor(...C_TITLE); doc.setFont('helvetica','normal');
+        doc.text(nm, mg+9, y);
+        doc.setFont('helvetica','bold'); doc.setTextColor(...C_TITLE);
         doc.text(brl0(r.t), mg+90, y, {align:'right'});
-        if(r.a>0) doc.setTextColor(212,160,0); else doc.setTextColor(60,55,20);
+        doc.setTextColor(r.a>0?C_GOLD[0]:C_LGRAY[0], r.a>0?C_GOLD[1]:C_LGRAY[1], r.a>0?C_GOLD[2]:C_LGRAY[2]);
+        doc.setFont('helvetica','normal');
         doc.text(r.a>0?brl0(r.a):'—', mg+115, y, {align:'right'});
-        if(r.c>0) doc.setTextColor(146,64,14); else doc.setTextColor(60,55,20);
+        doc.setTextColor(r.c>0?C_ORANGE[0]:C_LGRAY[0], r.c>0?C_ORANGE[1]:C_LGRAY[1], r.c>0?C_ORANGE[2]:C_LGRAY[2]);
         doc.text(r.c>0?brl0(r.c):'—', mg+135, y, {align:'right'});
-        doc.setTextColor(148,163,184);
+        doc.setTextColor(...C_LGRAY);
         doc.text(''+r.p, mg+cW, y, {align:'right'});
         y += 5.5;
     });
@@ -17477,9 +17490,10 @@ function _imprimirBfPdf() {
     const totalPages = doc.internal.getNumberOfPages();
     for(let p=1;p<=totalPages;p++){
         doc.setPage(p);
-        doc.setFontSize(5.5); doc.setTextColor(60,55,20);
-        doc.text('Titãs Sinergy — Black Friday 2026 · Dados finais encerrados', mg, 292);
-        doc.text('Página '+p+'/'+totalPages, pWidth-mg, 292, {align:'right'});
+        doc.setDrawColor(...C_BORDER); doc.line(mg, 287, pWidth-mg, 287);
+        doc.setFontSize(5.5); doc.setTextColor(...C_LGRAY); doc.setFont('helvetica','normal');
+        doc.text('Titãs Sinergy — Black Friday 2026 · Dados finais encerrados', mg, 291);
+        doc.text('Página '+p+'/'+totalPages, pWidth-mg, 291, {align:'right'});
     }
 
     doc.save('black_friday_2026_resultado_final.pdf');
