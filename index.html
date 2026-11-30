@@ -7,7 +7,7 @@
     <script>
     // Cache-buster: força reload se a versão mudou
     (function(){
-      var BUILD = '20261129201845';
+      var BUILD = '20261129210403';
       var stored = localStorage.getItem('d360_build');
       if (stored && stored !== BUILD) {
         localStorage.setItem('d360_build', BUILD);
@@ -9074,38 +9074,38 @@ const D360 = {
     ticket_cel: 1707,        // ticket médio celulares (SBON) — atualizado pelo bot
     ticket_acess: 112,      // ticket médio acessórios — atualizado pelo bot
     ped_cel: 1068,           // pedidos celulares — atualizado pelo bot
-    ped_acess: 1642,         // pedidos acessórios — atualizado pelo bot
+    ped_acess: 1646,         // pedidos acessórios — atualizado pelo bot
 
     // ── Margem Bruta Mensal ──────────────────────────────────────────────────────
     // FONTE PRIMÁRIA: margem_lojas (por loja, do Relatório Gerencial ERP ODRES SMART)
     // O sistema deriva automaticamente: margem por loja → subrede → rede
     // COMO ATUALIZAR: edite apenas margem_lojas com os valores do ERP por loja
     // ─────────────────────────────────────────────────────────────────────────────
-    margem_dia: 45.41,              // rede hoje · zerado automaticamente à meia-noite
-    margem_dia_subredes: { t1: 39.85, t2: 41.74, t3: 48.63, ind: 0.00 },
+    margem_dia: 45.23,              // rede hoje · zerado automaticamente à meia-noite
+    margem_dia_subredes: { t1: 40.22, t2: 41.93, t3: 47.98, ind: 0.00 },
     margem_dia_lojas: {
-        cariacica:44.52, itabuna:40.46, moxuara:39.85, praiadacosta:41.74,
+        cariacica:44.52, itabuna:40.46, moxuara:40.22, praiadacosta:41.93,
         barreiras:41.79, teixeira:40.71, laranjeiras:42.18, saomateus:47.73,
-        serra:49.15, montserrat:47.45, linhares:48.44, eunapolis:45.22,
+        serra:48.20, montserrat:47.45, linhares:48.44, eunapolis:45.22,
     },
     margem_lojas: {
         // ── FONTE PRIMÁRIA — atualizar aqui com o Relatório Gerencial por Loja ──
         // atualizado pelo update_d360.py (por loja via API, fallback por subrede)
         cariacica:   46.39,
         itabuna:     47.93,
-        moxuara:     47.19,
-        praiadacosta:45.78,
+        moxuara:     47.20,
+        praiadacosta:45.80,
         barreiras:   43.06,
         teixeira:    45.48,
         laranjeiras: 47.62,
         saomateus:   48.00,
-        serra:       48.77,
+        serra:       48.73,
         montserrat:  49.83,
         linhares:    47.97,
         eunapolis:   47.24,
     },
     margem_subredes: {  // fallback quando margem_lojas estiver incompleta
-        t1: 46.97, t2: 45.65, t3: 48.53, ind: 47.24
+        t1: 46.97, t2: 45.66, t3: 48.51, ind: 47.24
     },
     // margem_mes: derivada automaticamente pelo _calcMargemPonderada (não editar)
     margem_mes: 47.30,
@@ -9201,16 +9201,16 @@ const D360 = {
                 {n:'DANIELA MILENA GOMES MARES',i:'DM',p:10,t:13026.97,ds:3,ult:'10/11'},
                 {n:'MATEUS DA SILVA MATOS',i:'MD',p:7,t:5130.0,ds:3,ult:'23/11'},
                 {n:'VICTOR ROBERTO DE OLIVEIRA NASCIMENTO',i:'VR',p:3,t:1139.0,ds:1,ult:'05/11'}]},
-        moxuara:     { label:'Moxuara',            sigla:'MX', sub:'t1', meta:280000,  total:279081.97,  ped:269, cancel:0, agend:46, agendCount:46, agendFat:81045.97,  fat_dia:8200.0, agend_fat_dia:6600.0, acess_dia:100.0, dia_a_dia:{"1":170.0,"3":10500.0,"5":28264.0,"6":28264.0,"7":46614.0,"9":61829.0,"10":80298.0,"12":93127.0,"23":184164.99,"24":192604.99,"25":195704.99,"26":218043.98,"27":225942.98,"28":270881.97,"29":279081.97}, acess_dia_top:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:100.0,p:7}], cautelar_dia:{total:0,top:[]}, top_dia:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:8200.0,p:7}], fin_dia:3600.0, fin_mes:127391.97, top_fin_mes:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:47097.99,bd:[{nm:'PayJoy',t:32080.0},{nm:'OdresCred',t:15017.99}]},{n:'Liz Sophia Andrade Pereira',i:'LS',t:41705.0,bd:[{nm:'PayJoy',t:21350.0},{nm:'OdresCred',t:20355.0}]},{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:37088.98,bd:[{nm:'PayJoy',t:11190.0},{nm:'OdresCred',t:25898.98}]},{n:'AFRÂNIO SOARES DE OLIVEIRA JÚNIOR',i:'AS',t:1500.0,bd:[{nm:'PayJoy',t:1500.0},{nm:'OdresCred',t:0}]}], fin_bd:[{nm:'PayJoy',t:66120.0},{nm:'OdresCred',t:61271.97}], top_fin:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:3600.0}], metaAcess:19000, bf_meta:50000, bf_total:52837.99, bf_total_d27:23258.00, bf_total_d28:29579.99, bf_top:[{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:22100.0,p:13}, {n:'Iasmim vitoria medeiros gaio',i:'IV',t:19588.99,p:13}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:11109.0,p:10}, {n:'GABRIEL BARRETO PEREIRA',i:'GB',t:40.0,p:1}], bf_acess_top:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:1390.0,p:13}, {n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:1110.0,p:13}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:760.0,p:10}, {n:'GABRIEL BARRETO PEREIRA',i:'GB',t:40.0,p:1}], bf_cautelar_top:[], bf_top_d27:[{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:11200.0,p:1}, {n:'Iasmim vitoria medeiros gaio',i:'IV',t:7579.0,p:4}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:4439.0,p:1}, {n:'GABRIEL BARRETO PEREIRA',i:'GB',t:40.0,p:1}], bf_acess_top_d27:[{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:500.0}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:390.0,p:1}, {n:'Iasmim vitoria medeiros gaio',i:'IV',t:180.0,p:4}, {n:'GABRIEL BARRETO PEREIRA',i:'GB',t:40.0}], bf_cautelar_top_d27:[], bf_top_d28:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:12009.99,p:8}, {n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:10900.0,p:7}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:6670.0,p:6}], bf_acess_top_d28:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:1210.0,p:8}, {n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:610.0,p:7}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:370.0,p:6}], bf_cautelar_top_d28:[],
+        moxuara:     { label:'Moxuara',            sigla:'MX', sub:'t1', meta:280000,  total:279181.97,  ped:270, cancel:0, agend:46, agendCount:46, agendFat:81045.97,  fat_dia:8300.0, agend_fat_dia:6600.0, acess_dia:200.0, dia_a_dia:{"1":170.0,"3":10500.0,"5":28264.0,"6":28264.0,"7":46614.0,"9":61829.0,"10":80298.0,"12":93127.0,"23":184164.99,"24":192604.99,"25":195704.99,"26":218043.98,"27":225942.98,"28":270881.97,"29":279181.97}, acess_dia_top:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:200.0,p:8}], cautelar_dia:{total:0,top:[]}, top_dia:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:8300.0,p:8}], fin_dia:3600.0, fin_mes:127391.97, top_fin_mes:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:47097.99,bd:[{nm:'PayJoy',t:32080.0},{nm:'OdresCred',t:15017.99}]},{n:'Liz Sophia Andrade Pereira',i:'LS',t:41705.0,bd:[{nm:'PayJoy',t:21350.0},{nm:'OdresCred',t:20355.0}]},{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:37088.98,bd:[{nm:'PayJoy',t:11190.0},{nm:'OdresCred',t:25898.98}]},{n:'AFRÂNIO SOARES DE OLIVEIRA JÚNIOR',i:'AS',t:1500.0,bd:[{nm:'PayJoy',t:1500.0},{nm:'OdresCred',t:0}]}], fin_bd:[{nm:'PayJoy',t:66120.0},{nm:'OdresCred',t:61271.97}], top_fin:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:3600.0}], metaAcess:19000, bf_meta:50000, bf_total:52837.99, bf_total_d27:23258.00, bf_total_d28:29579.99, bf_top:[{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:22100.0,p:13}, {n:'Iasmim vitoria medeiros gaio',i:'IV',t:19588.99,p:13}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:11109.0,p:10}, {n:'GABRIEL BARRETO PEREIRA',i:'GB',t:40.0,p:1}], bf_acess_top:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:1390.0,p:13}, {n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:1110.0,p:13}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:760.0,p:10}, {n:'GABRIEL BARRETO PEREIRA',i:'GB',t:40.0,p:1}], bf_cautelar_top:[], bf_top_d27:[{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:11200.0,p:1}, {n:'Iasmim vitoria medeiros gaio',i:'IV',t:7579.0,p:4}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:4439.0,p:1}, {n:'GABRIEL BARRETO PEREIRA',i:'GB',t:40.0,p:1}], bf_acess_top_d27:[{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:500.0}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:390.0,p:1}, {n:'Iasmim vitoria medeiros gaio',i:'IV',t:180.0,p:4}, {n:'GABRIEL BARRETO PEREIRA',i:'GB',t:40.0}], bf_cautelar_top_d27:[], bf_top_d28:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:12009.99,p:8}, {n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:10900.0,p:7}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:6670.0,p:6}], bf_acess_top_d28:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:1210.0,p:8}, {n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:610.0,p:7}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:370.0,p:6}], bf_cautelar_top_d28:[],
             agendamentos:{total:81045.97, fin:66985.97, fin_bd:[{nm:'PayJoy',t:33980.0},{nm:'OdresCred',t:33005.97}], top:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:42938.99,p:24}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:23107.0,p:13}, {n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:13499.98,p:8}, {n:'ANA CAROLINA DA SILVA',i:'AC',t:1500.0,p:1}]},
-            acessorios:{total:16585.0, top:[
+            acessorios:{total:16685.0, top:[
                 {n:'Khayllane de Almeida Ferreira',i:'KF',t:3495,ds:12,ult:'12/06'},
                 {n:'Gabriel Barreto Pereira',i:'GB',t:1140,ds:12,ult:'12/06'},
                 {n:'Luccas da Silva Medeiros Martins',i:'LS',t:1280,ds:12,ult:'12/06'},
                 {n:'Iasmim Vitoria Medeiros Gaio',i:'IG',t:1180,ds:12,ult:'12/06'}
             ], dias:[{d:'01/06',ac:380,cel:14400},{d:'06/06',ac:2860,cel:70428},{d:'07/06',ac:1520,cel:14100},{d:'08/06',ac:40,cel:6449}]},
             cautelar:{protecao:{total:2775.0},garantia:{total:0}},
-            top:[{n:'Iasmim vitoria medeiros gaio',i:'IV',p:93,t:106227.99,ds:24,ult:'29/11'},
+            top:[{n:'Iasmim vitoria medeiros gaio',i:'IV',p:94,t:106327.99,ds:24,ult:'29/11'},
                 {n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',p:85,t:97603.98,ds:8,ult:'28/11'},
                 {n:'Liz Sophia Andrade Pereira',i:'LS',p:71,t:66135.0,ds:6,ult:'28/11'},
                 {n:'AFRÂNIO SOARES DE OLIVEIRA JÚNIOR',i:'AS',p:4,t:5200.0,ds:1,ult:'26/11'},
@@ -9244,18 +9244,18 @@ const D360 = {
                 {n:'LÍDIA DA PENHA DIOGO',i:'LD',p:63,t:72541.0,ds:24,ult:'28/11'},
                 {n:'Steffany Oliveira França',i:'SO',p:57,t:63492.98,ds:8,ult:'28/11'},
                 {n:'jhennyfer eduarda rodrigues dos santos',i:'JE',p:5,t:86.9,ds:2,ult:'10/11'}]},
-        serra:       { label:'Serra',              sigla:'SR', sub:'t3', meta:350000,  total:417703.87, ped:311,  cancel:0, agend:72, agendCount:72, agendFat:133125.5,  fat_dia:16829.9, agend_fat_dia:7770.0, acess_dia:2529.9, dia_a_dia:{"1":6350.0,"3":23397.0,"5":40896.0,"6":40896.0,"7":76029.0,"9":107659.0,"10":124183.0,"12":133037.0,"23":288445.98,"24":306500.98,"25":313980.98,"26":325304.98,"27":329144.98,"28":386873.97,"29":417703.87}, acess_dia_top:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:2250.0,p:10}, {n:'LUIZ GUSTAVO',i:'LG',t:279.9,p:2}], cautelar_dia:{total:0,top:[]}, top_dia:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:16550.0,p:10}, {n:'LUIZ GUSTAVO',i:'LG',t:279.9,p:2}], fin_dia:11550.0, fin_mes:243271.99, top_fin_mes:[{n:'Gabriel Moura Dos Reis',i:'GM',t:121223.0,bd:[{nm:'PayJoy',t:34480.0},{nm:'OdresCred',t:86743.0}]},{n:'Carlos Augusto Silva Falcão',i:'CA',t:107749.99,bd:[{nm:'PayJoy',t:23990.0},{nm:'OdresCred',t:83759.99}]},{n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:14299.0,bd:[{nm:'PayJoy',t:6200.0},{nm:'OdresCred',t:8099.0}]}], fin_bd:[{nm:'PayJoy',t:64670.0},{nm:'OdresCred',t:178601.99}], top_fin:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:11550.0}], metaAcess:25000, bf_meta:60000, bf_total:77788.99, bf_total_d27:21300.00, bf_total_d28:56488.99, bf_top:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:50069.99,p:29}, {n:'Gabriel Moura Dos Reis',i:'GM',t:13679.0,p:8}, {n:'LUIZ GUSTAVO',i:'LG',t:14040.0,p:2}], bf_acess_top:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:5019.99,p:29}, {n:'Gabriel Moura Dos Reis',i:'GM',t:1535.56,p:8}, {n:'LUIZ GUSTAVO',i:'LG',t:40.0,p:1}], bf_cautelar_top:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:540.0}], bf_top_d27:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:19360.0,p:4}, {n:'Gabriel Moura Dos Reis',i:'GM',t:1900.0,p:2}, {n:'LUIZ GUSTAVO',i:'LG',t:40.0,p:2}], bf_acess_top_d27:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:1700.0,p:4}, {n:'Gabriel Moura Dos Reis',i:'GM',t:275.56,p:2}, {n:'LUIZ GUSTAVO',i:'LG',t:40.0}], bf_cautelar_top_d27:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:240.0}], bf_top_d28:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:30709.99,p:16}, {n:'Gabriel Moura Dos Reis',i:'GM',t:11779.0,p:6}, {n:'LUIZ GUSTAVO',i:'LG',t:14000.0,p:1}], bf_acess_top_d28:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:3319.99,p:16}, {n:'Gabriel Moura Dos Reis',i:'GM',t:1260.0,p:6}], bf_cautelar_top_d28:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:300.0}],
+        serra:       { label:'Serra',              sigla:'SR', sub:'t3', meta:350000,  total:419243.87, ped:313,  cancel:0, agend:72, agendCount:72, agendFat:133125.5,  fat_dia:18369.9, agend_fat_dia:7770.0, acess_dia:2609.9, dia_a_dia:{"1":6350.0,"3":23397.0,"5":40896.0,"6":40896.0,"7":76029.0,"9":107659.0,"10":124183.0,"12":133037.0,"23":288445.98,"24":306500.98,"25":313980.98,"26":325304.98,"27":329144.98,"28":386873.97,"29":419243.87}, acess_dia_top:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:2290.0,p:11}, {n:'LUIZ GUSTAVO',i:'LG',t:319.9,p:3}], cautelar_dia:{total:0,top:[]}, top_dia:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:18050.0,p:11}, {n:'LUIZ GUSTAVO',i:'LG',t:319.9,p:3}], fin_dia:11550.0, fin_mes:243271.99, top_fin_mes:[{n:'Gabriel Moura Dos Reis',i:'GM',t:121223.0,bd:[{nm:'PayJoy',t:34480.0},{nm:'OdresCred',t:86743.0}]},{n:'Carlos Augusto Silva Falcão',i:'CA',t:107749.99,bd:[{nm:'PayJoy',t:23990.0},{nm:'OdresCred',t:83759.99}]},{n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:14299.0,bd:[{nm:'PayJoy',t:6200.0},{nm:'OdresCred',t:8099.0}]}], fin_bd:[{nm:'PayJoy',t:64670.0},{nm:'OdresCred',t:178601.99}], top_fin:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:11550.0}], metaAcess:25000, bf_meta:60000, bf_total:77788.99, bf_total_d27:21300.00, bf_total_d28:56488.99, bf_top:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:50069.99,p:29}, {n:'Gabriel Moura Dos Reis',i:'GM',t:13679.0,p:8}, {n:'LUIZ GUSTAVO',i:'LG',t:14040.0,p:2}], bf_acess_top:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:5019.99,p:29}, {n:'Gabriel Moura Dos Reis',i:'GM',t:1535.56,p:8}, {n:'LUIZ GUSTAVO',i:'LG',t:40.0,p:1}], bf_cautelar_top:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:540.0}], bf_top_d27:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:19360.0,p:4}, {n:'Gabriel Moura Dos Reis',i:'GM',t:1900.0,p:2}, {n:'LUIZ GUSTAVO',i:'LG',t:40.0,p:2}], bf_acess_top_d27:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:1700.0,p:4}, {n:'Gabriel Moura Dos Reis',i:'GM',t:275.56,p:2}, {n:'LUIZ GUSTAVO',i:'LG',t:40.0}], bf_cautelar_top_d27:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:240.0}], bf_top_d28:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:30709.99,p:16}, {n:'Gabriel Moura Dos Reis',i:'GM',t:11779.0,p:6}, {n:'LUIZ GUSTAVO',i:'LG',t:14000.0,p:1}], bf_acess_top_d28:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:3319.99,p:16}, {n:'Gabriel Moura Dos Reis',i:'GM',t:1260.0,p:6}], bf_cautelar_top_d28:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:300.0}],
             agendamentos:{total:133125.5, fin:125408.0, fin_bd:[{nm:'PayJoy',t:43280.0},{nm:'OdresCred',t:82128.0}], top:[{n:'Gabriel Moura Dos Reis',i:'GM',t:84856.5,p:44}, {n:'Carlos Augusto Silva Falcão',i:'CA',t:41870.0,p:25}, {n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:6399.0,p:3}]},
-            acessorios:{total:41143.76, top:[
+            acessorios:{total:41223.76, top:[
                 {n:'Marcela da Silva Lopes',i:'ML',t:1850,ds:12,ult:'12/06'},
                 {n:'Karen Scavelo Souza',i:'KS',t:1320,ds:12,ult:'12/06'},
                 {n:'Luiz Henrique Viana da Rocha',i:'LH',t:710,ds:12,ult:'12/06'}
             ], dias:[{d:'01/06',ac:190,cel:0},{d:'06/06',ac:1870,cel:34506.50},{d:'07/06',ac:770,cel:8399},{d:'08/06',ac:550,cel:6299}]},
             cautelar:{protecao:{total:2166.0},garantia:{total:2715.0}},
-            top:[{n:'Carlos Augusto Silva Falcão',i:'CA',p:143,t:198807.49,ds:27,ult:'29/11'},
+            top:[{n:'Carlos Augusto Silva Falcão',i:'CA',p:144,t:200307.49,ds:27,ult:'29/11'},
                 {n:'Gabriel Moura Dos Reis',i:'GM',p:115,t:167870.49,ds:29,ult:'28/11'},
                 {n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',p:19,t:30946.0,ds:2,ult:'26/11'},
-                {n:'LUIZ GUSTAVO',i:'LG',p:27,t:19484.89,ds:4,ult:'29/11'},
+                {n:'LUIZ GUSTAVO',i:'LG',p:28,t:19524.89,ds:4,ult:'29/11'},
                 {n:'LUIZ HENRIQUE VIANA DA ROCHA',i:'LH',p:7,t:595.0,ds:4,ult:'26/11'}]},
         linhares:    { label:'Linhares',           sigla:'LH', sub:'t3', meta:215000,  total:192269.74,  ped:202,  cancel:0, agend:40, agendCount:40, agendFat:69872.83,  fat_dia:0, agend_fat_dia:0.0, acess_dia:0, dia_a_dia:{"1":0.0,"3":19964.97,"5":46614.18,"6":46614.18,"7":69719.15,"9":69719.15,"10":82478.14,"12":85858.13,"23":155996.77,"24":157206.77,"25":157246.77,"26":166066.76,"27":168826.76,"28":192269.74,"29":192269.74}, acess_dia_top:[], cautelar_dia:{total:0,top:[]}, top_dia:[], fin_dia:0, fin_mes:134245.75, top_fin_mes:[{n:'Isabely Andrade Araujo',i:'IA',t:37420.97,bd:[{nm:'PayJoy',t:4300.0},{nm:'OdresCred',t:33120.97}]},{n:'Juliana Pereira do Nascimento',i:'JP',t:35100.87,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:35100.87}]},{n:'Wenderson Pereira Rocha',i:'WP',t:31974.97,bd:[{nm:'PayJoy',t:7465.0},{nm:'OdresCred',t:24509.97}]},{n:'RAYCA MENDES MORAIS',i:'RM',t:25028.96,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:25028.96}]},{n:'NATALIA ROCHA LEONEL',i:'NR',t:4719.98,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:4719.98}]}], fin_bd:[{nm:'PayJoy',t:11765.0},{nm:'OdresCred',t:122480.75}], top_fin:[], metaAcess:14000, bf_meta:40000, bf_total:26202.98, bf_total_d27:11873.00, bf_total_d28:14329.98, bf_top:[{n:'Wenderson Pereira Rocha',i:'WP',t:10920.0,p:10}, {n:'Isabely Andrade Araujo',i:'IA',t:6494.0,p:6}, {n:'Juliana Pereira do Nascimento',i:'JP',t:3698.99,p:2}, {n:'NATALIA ROCHA LEONEL',i:'NR',t:3619.99,p:4}, {n:'RAYCA MENDES MORAIS',i:'RM',t:1470.0,p:3}], bf_acess_top:[{n:'Wenderson Pereira Rocha',i:'WP',t:665.0,p:10}, {n:'Isabely Andrade Araujo',i:'IA',t:310.0,p:6}, {n:'Juliana Pereira do Nascimento',i:'JP',t:100.0,p:2}, {n:'NATALIA ROCHA LEONEL',i:'NR',t:90.0,p:4}, {n:'RAYCA MENDES MORAIS',i:'RM',t:70.0,p:3}], bf_cautelar_top:[{n:'NATALIA ROCHA LEONEL',i:'NR',t:210.0}], bf_top_d27:[{n:'Wenderson Pereira Rocha',i:'WP',t:8445.0,p:4}, {n:'Isabely Andrade Araujo',i:'IA',t:1789.0,p:2}, {n:'Juliana Pereira do Nascimento',i:'JP',t:1599.0,p:2}, {n:'RAYCA MENDES MORAIS',i:'RM',t:40.0,p:3}], bf_acess_top_d27:[{n:'Wenderson Pereira Rocha',i:'WP',t:540.0,p:4}, {n:'Juliana Pereira do Nascimento',i:'JP',t:100.0}, {n:'Isabely Andrade Araujo',i:'IA',t:90.0,p:2}, {n:'RAYCA MENDES MORAIS',i:'RM',t:40.0}], bf_cautelar_top_d27:[], bf_top_d28:[{n:'Isabely Andrade Araujo',i:'IA',t:4705.0,p:3}, {n:'NATALIA ROCHA LEONEL',i:'NR',t:3619.99,p:4}, {n:'Wenderson Pereira Rocha',i:'WP',t:2475.0,p:2}, {n:'Juliana Pereira do Nascimento',i:'JP',t:2099.99,p:1}, {n:'RAYCA MENDES MORAIS',i:'RM',t:1430.0,p:2}], bf_acess_top_d28:[{n:'Isabely Andrade Araujo',i:'IA',t:220.0,p:3}, {n:'Wenderson Pereira Rocha',i:'WP',t:125.0,p:2}, {n:'NATALIA ROCHA LEONEL',i:'NR',t:90.0,p:4}, {n:'RAYCA MENDES MORAIS',i:'RM',t:30.0,p:2}], bf_cautelar_top_d28:[{n:'NATALIA ROCHA LEONEL',i:'NR',t:210.0}],
             agendamentos:{total:69872.83, fin:63662.83, fin_bd:[{nm:'PayJoy',t:1615.0},{nm:'OdresCred',t:62047.83}], top:[{n:'Juliana Pereira do Nascimento',i:'JP',t:33120.88,p:18}, {n:'Wenderson Pereira Rocha',i:'WP',t:19729.97,p:10}, {n:'RAYCA MENDES MORAIS',i:'RM',t:10065.0,p:7}, {n:'Isabely Andrade Araujo',i:'IA',t:5346.99,p:3}, {n:'NATALIA ROCHA LEONEL',i:'NR',t:1609.99,p:2}]},
@@ -9283,12 +9283,12 @@ const D360 = {
                 {n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',p:39,t:23179.0,ds:2,ult:'28/11'},
                 {n:'JOAQUIN EMILIANO RODRIGO',i:'JE',p:25,t:5249.0,ds:33,ult:'29/11'},
                 {n:'LÍDIA DA PENHA DIOGO',i:'LD',p:1,t:50.0,ds:1,ult:'23/11'}]},
-        praiadacosta:{ label:'Praia da Costa',     sigla:'PC', sub:'t2', meta:100000,  total:100352.23,  ped:116,  cancel:0, agend:35, agendCount:35, agendFat:58479.25,  fat_dia:8895.0, agend_fat_dia:7815.0, acess_dia:80.0, dia_a_dia:{"1":0.0,"3":6268.0,"5":13413.0,"6":13413.0,"7":23903.0,"9":25793.0,"10":31518.0,"12":35238.0,"23":61045.99,"24":66422.99,"25":66472.99,"26":74647.23,"27":74697.23,"28":91457.23,"29":100352.23}, acess_dia_top:[{n:'ADRIEL SILVA DE OLIVEIRA',i:'AS',t:80.0,p:4}], cautelar_dia:{total:0,top:[]}, top_dia:[{n:'Nycolly Calazans Paulo',i:'NC',t:4380.0,p:3}, {n:'ADRIEL SILVA DE OLIVEIRA',i:'AS',t:3515.0,p:4}, {n:'stefany santiago rocha',i:'SS',t:1000.0,p:1}], fin_dia:7815.0, fin_mes:79714.99, top_fin_mes:[{n:'Nycolly Calazans Paulo',i:'NC',t:41620.0,bd:[{nm:'PayJoy',t:29935.0},{nm:'OdresCred',t:11685.0}]},{n:'ADRIEL SILVA DE OLIVEIRA',i:'AS',t:25670.0,bd:[{nm:'PayJoy',t:8515.0},{nm:'OdresCred',t:17155.0}]},{n:'stefany santiago rocha',i:'SS',t:12424.99,bd:[{nm:'PayJoy',t:5415.0},{nm:'OdresCred',t:7009.99}]}], fin_bd:[{nm:'PayJoy',t:43865.0},{nm:'OdresCred',t:35849.99}], top_fin:[{n:'Nycolly Calazans Paulo',i:'NC',t:4380.0}, {n:'ADRIEL SILVA DE OLIVEIRA',i:'AS',t:3435.0}], metaAcess:6000, bf_meta:8000, bf_total:16810.0, bf_total_d27:1570.00, bf_total_d28:15240.00, bf_top:[{n:'Nycolly Calazans Paulo',i:'NC',t:12615.0,p:8}, {n:'stefany santiago rocha',i:'SS',t:4195.0,p:5}], bf_acess_top:[{n:'stefany santiago rocha',i:'SS',t:210.0,p:5}, {n:'Nycolly Calazans Paulo',i:'NC',t:50.0,p:8}], bf_cautelar_top:[], bf_top_d27:[{n:'Nycolly Calazans Paulo',i:'NC',t:1450.0,p:1}, {n:'stefany santiago rocha',i:'SS',t:120.0,p:5}], bf_acess_top_d27:[{n:'stefany santiago rocha',i:'SS',t:120.0}, {n:'Nycolly Calazans Paulo',i:'NC',t:50.0,p:1}], bf_cautelar_top_d27:[], bf_top_d28:[{n:'Nycolly Calazans Paulo',i:'NC',t:11165.0,p:6}, {n:'stefany santiago rocha',i:'SS',t:4075.0,p:4}], bf_acess_top_d28:[{n:'stefany santiago rocha',i:'SS',t:90.0,p:4}], bf_cautelar_top_d28:[],
+        praiadacosta:{ label:'Praia da Costa',     sigla:'PC', sub:'t2', meta:100000,  total:100392.23,  ped:117,  cancel:0, agend:35, agendCount:35, agendFat:58479.25,  fat_dia:8935.0, agend_fat_dia:7815.0, acess_dia:120.0, dia_a_dia:{"1":0.0,"3":6268.0,"5":13413.0,"6":13413.0,"7":23903.0,"9":25793.0,"10":31518.0,"12":35238.0,"23":61045.99,"24":66422.99,"25":66472.99,"26":74647.23,"27":74697.23,"28":91457.23,"29":100392.23}, acess_dia_top:[{n:'ADRIEL SILVA DE OLIVEIRA',i:'AS',t:120.0,p:5}], cautelar_dia:{total:0,top:[]}, top_dia:[{n:'Nycolly Calazans Paulo',i:'NC',t:4380.0,p:3}, {n:'ADRIEL SILVA DE OLIVEIRA',i:'AS',t:3555.0,p:5}, {n:'stefany santiago rocha',i:'SS',t:1000.0,p:1}], fin_dia:7815.0, fin_mes:79714.99, top_fin_mes:[{n:'Nycolly Calazans Paulo',i:'NC',t:41620.0,bd:[{nm:'PayJoy',t:29935.0},{nm:'OdresCred',t:11685.0}]},{n:'ADRIEL SILVA DE OLIVEIRA',i:'AS',t:25670.0,bd:[{nm:'PayJoy',t:8515.0},{nm:'OdresCred',t:17155.0}]},{n:'stefany santiago rocha',i:'SS',t:12424.99,bd:[{nm:'PayJoy',t:5415.0},{nm:'OdresCred',t:7009.99}]}], fin_bd:[{nm:'PayJoy',t:43865.0},{nm:'OdresCred',t:35849.99}], top_fin:[{n:'Nycolly Calazans Paulo',i:'NC',t:4380.0}, {n:'ADRIEL SILVA DE OLIVEIRA',i:'AS',t:3435.0}], metaAcess:6000, bf_meta:8000, bf_total:16810.0, bf_total_d27:1570.00, bf_total_d28:15240.00, bf_top:[{n:'Nycolly Calazans Paulo',i:'NC',t:12615.0,p:8}, {n:'stefany santiago rocha',i:'SS',t:4195.0,p:5}], bf_acess_top:[{n:'stefany santiago rocha',i:'SS',t:210.0,p:5}, {n:'Nycolly Calazans Paulo',i:'NC',t:50.0,p:8}], bf_cautelar_top:[], bf_top_d27:[{n:'Nycolly Calazans Paulo',i:'NC',t:1450.0,p:1}, {n:'stefany santiago rocha',i:'SS',t:120.0,p:5}], bf_acess_top_d27:[{n:'stefany santiago rocha',i:'SS',t:120.0}, {n:'Nycolly Calazans Paulo',i:'NC',t:50.0,p:1}], bf_cautelar_top_d27:[], bf_top_d28:[{n:'Nycolly Calazans Paulo',i:'NC',t:11165.0,p:6}, {n:'stefany santiago rocha',i:'SS',t:4075.0,p:4}], bf_acess_top_d28:[{n:'stefany santiago rocha',i:'SS',t:90.0,p:4}], bf_cautelar_top_d28:[],
             agendamentos:{total:58479.25, fin:53940.0, fin_bd:[{nm:'PayJoy',t:27990.0},{nm:'OdresCred',t:25950.0}], top:[{n:'Nycolly Calazans Paulo',i:'NC',t:30930.0,p:18}, {n:'ADRIEL SILVA DE OLIVEIRA',i:'AS',t:22034.25,p:14}, {n:'stefany santiago rocha',i:'SS',t:5515.0,p:3}]},
-            acessorios:{total:4743.0, top:[], dias:[]},
+            acessorios:{total:4783.0, top:[], dias:[]},
             cautelar:{protecao:{total:0},garantia:{total:524.25}},
             top:[{n:'Nycolly Calazans Paulo',i:'NC',p:43,t:47264.99,ds:7,ult:'29/11'},
-                {n:'ADRIEL SILVA DE OLIVEIRA',i:'AS',p:56,t:36612.25,ds:8,ult:'29/11'},
+                {n:'ADRIEL SILVA DE OLIVEIRA',i:'AS',p:57,t:36652.25,ds:8,ult:'29/11'},
                 {n:'stefany santiago rocha',i:'SS',p:17,t:16474.99,ds:3,ult:'29/11'}]},
         eunapolis:   { label:'Eunápolis',          sigla:'EN', sub:'ind', meta:170000, total:234929.78, ped:229, cancel:0, agend:39, agendCount:39, agendFat:62765.92, fat_dia:0, agend_fat_dia:0.0, acess_dia:0, dia_a_dia:{"1":0.0,"3":8470.0,"5":25623.98,"6":25623.98,"7":52382.96,"9":54181.96,"10":65610.96,"12":85450.94,"23":169704.84,"24":176444.84,"25":182594.83,"26":197119.82,"27":205619.8,"28":234929.78,"29":234929.78}, acess_dia_top:[], cautelar_dia:{total:0,top:[]}, top_dia:[], fin_dia:0, fin_mes:123434.8, top_fin_mes:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:68315.88,bd:[{nm:'PayJoy',t:1900.0},{nm:'OdresCred',t:66415.88}]},{n:'Aline vieira Mota Santos',i:'AV',t:31163.94,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:31163.94}]},{n:'ALINE RODRIGUES ROCHA',i:'AR',t:23954.98,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:23954.98}]}], fin_bd:[{nm:'PayJoy',t:1900.0},{nm:'OdresCred',t:121534.8}], top_fin:[], metaAcess:0, bf_meta:40000, bf_total:37809.96, bf_total_d27:12299.98, bf_total_d28:25509.98, bf_top:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:15679.98,p:14}, {n:'Aline vieira Mota Santos',i:'AV',t:10989.98,p:8}, {n:'ALINE RODRIGUES ROCHA',i:'AR',t:9390.0,p:6}, {n:'REINAN DOS SANTOS PACHECO',i:'RD',t:1750.0,p:1}], bf_acess_top:[{n:'ALINE RODRIGUES ROCHA',i:'AR',t:440.0,p:6}, {n:'Aline vieira Mota Santos',i:'AV',t:275.0,p:8}, {n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:180.0,p:14}], bf_cautelar_top:[{n:'Aline vieira Mota Santos',i:'AV',t:315.0}], bf_top_d27:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:11299.98,p:6}, {n:'Aline vieira Mota Santos',i:'AV',t:1000.0,p:1}], bf_acess_top_d27:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:100.0,p:6}], bf_cautelar_top_d27:[], bf_top_d28:[{n:'Aline vieira Mota Santos',i:'AV',t:9989.98,p:7}, {n:'ALINE RODRIGUES ROCHA',i:'AR',t:9390.0,p:6}, {n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:4380.0,p:6}, {n:'REINAN DOS SANTOS PACHECO',i:'RD',t:1750.0,p:1}], bf_acess_top_d28:[{n:'ALINE RODRIGUES ROCHA',i:'AR',t:440.0,p:6}, {n:'Aline vieira Mota Santos',i:'AV',t:275.0,p:7}, {n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:80.0,p:6}], bf_cautelar_top_d28:[{n:'Aline vieira Mota Santos',i:'AV',t:315.0}],
             agendamentos:{total:60765.92, fin:45480.92, fin_bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:45480.92}], top:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:55965.93,p:36}, {n:'Aline vieira Mota Santos',i:'AV',t:4799.99,p:3}]},
@@ -14243,47 +14243,47 @@ let _metasOverride = {}; // { lojaKey: { vendKey: meta_cel } }
 const VEND_METAS_DB = {
     barreiras: [
         {k:'nanda',      meta:                                    78000},   // Ago/26: 78.000
-        {k:'isabela',    meta:                                                                                                                                                                83333},   // Ago/26: 40.500
-        {k:'larisse',    meta:                                                                                                                                          83333},   // Ago/26: 40.500
+        {k:'isabela',    meta:                                                                                                                                                                  83333},   // Ago/26: 40.500
+        {k:'larisse',    meta:                                                                                                                                           83333},   // Ago/26: 40.500
         {k:'matheus',    meta:                                                             80000},   // Ago/26: 40.500
         {k:'victor',     meta:                                                                                                               65000},   // Ago/26: 40.500
         {k:'gustavo',    meta:                                                                                                               15000},   // sem meta lançada
     ],
     cariacica: [
-        {k:'mayara',     meta:                                                                                                                       116000},   // Ago/26: 70.000
+        {k:'mayara',     meta:                                                                                                                        116000},   // Ago/26: 70.000
         {k:'fabiano',    meta:                                             125000},   // Ago/26: 100.000
-        {k:'roberta',    meta:                                                                         116000},   // Ago/26: 100.000
-        {k:'bruno',      meta:                                                                                                                       193000},   // Ago/26: 80.000
-        {k:'liz',        meta:                                                                                                                       94000},   // Ago/26: 100.000
+        {k:'roberta',    meta:                                                                          116000},   // Ago/26: 100.000
+        {k:'bruno',      meta:                                                                                                                        193000},   // Ago/26: 80.000
+        {k:'liz',        meta:                                                                                                                        94000},   // Ago/26: 100.000
         {k:'sophia',     meta: 100000},   // alias liz sophia
         {k:'nicolas',    meta:  50000},   // sem meta lançada
         {k:'glaupierre', meta:  50000},   // sem meta lançada
-        {k:'gabriel',    meta:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 175000},   // sem meta lançada
+        {k:'gabriel',    meta:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  175000},   // sem meta lançada
     ],
     itabuna: [
-        {k:'mikaelle',   meta:                                                                                                                                                                              65000},   // Ago/26: 91.000
-        {k:'jhonatas',   meta:                                                                                                78000},   // Ago/26: 60.000
+        {k:'mikaelle',   meta:                                                                                                                                                                                110000},   // Ago/26: 91.000
+        {k:'jhonatas',   meta:                                                                                                 78000},   // Ago/26: 60.000
         {k:'keifit',     meta:                                                          84000},   // Ago/26: 60.000
-        {k:'andreza',    meta:                                                                                                                                  78000},   // Ago/26: 60.000
-        {k:'hericles',   meta:                                                                                                                                  78000},   // Ago/26: 40.000
+        {k:'andreza',    meta:                                                                                                                                   78000},   // Ago/26: 60.000
+        {k:'hericles',   meta:                                                                                                                                   78000},   // Ago/26: 40.000
         {k:'evelyn',     meta:  25000},   // sem meta lançada
         {k:'sandy',      meta:  50000},   // sem meta lançada
         {k:'maikelly',   meta:  25000},   // sem meta lançada
     ],
     laranjeiras: [
-        {k:'lidia',      meta:                                                                                                                                              90000},   // ref jul/26 — aguardando lançamento ago/26
+        {k:'lidia',      meta:                                                                                                                                               90000},   // ref jul/26 — aguardando lançamento ago/26
         {k:'lídia',      meta:  52500},   // alias
         {k:'mayara',     meta:  52500},   // ref jul/26 — aguardando lançamento ago/26
-        {k:'nycolly',    meta:                                                                                                                                                  50000},   // ref jul/26 — aguardando lançamento ago/26
+        {k:'nycolly',    meta:                                                                                                                                                   50000},   // ref jul/26 — aguardando lançamento ago/26
         {k:'joyce',      meta:  50000},   // sem meta lançada
         {k:'marcus',     meta:  50000},   // sem meta lançada
         {k:'jhennyfer',  meta:  50000},   // sem meta lançada
     ],
     linhares: [
-        {k:'rayca',      meta:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        70000},   // Set/26: 68.850
-        {k:'juliana',    meta:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        16300},   // Set/26: 86.300
-        {k:'wenderson',  meta:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        70000},   // Set/26: 68.850
-        {k:'natalia',    meta:                             70000},   // aguardando lançamento set/26
+        {k:'rayca',      meta:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         70000},   // Set/26: 68.850
+        {k:'juliana',    meta:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         16300},   // Set/26: 86.300
+        {k:'wenderson',  meta:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         70000},   // Set/26: 68.850
+        {k:'natalia',    meta:                              70000},   // aguardando lançamento set/26
         {k:'natália',    meta:  71500},   // alias natalia
         {k:'krystian',   meta:  50000},   // sem meta lançada
         {k:'thais',      meta:  50000},   // sem meta lançada
@@ -14292,15 +14292,15 @@ const VEND_METAS_DB = {
     montserrat: [
         {k:'vinicius',   meta:                                   100000},   // Ago/26: 100.000
         {k:'joaquin',    meta:                                                             80000},   // Ago/26: 60.000
-        {k:'adriano',    meta:                                                                                                                                                              70000},   // Ago/26: 60.000
-        {k:'jhenifer',   meta:                                                                                                       29000},   // sem meta lançada
+        {k:'adriano',    meta:                                                                                                                                                               70000},   // Ago/26: 60.000
+        {k:'jhenifer',   meta:                                                                                                        29000},   // sem meta lançada
         {k:'vitor',      meta:  50000},   // sem meta lançada
         {k:'arthur',     meta:  50000},   // sem meta lançada
     ],
     moxuara: [
         {k:'luccas',     meta:                                              91000},   // Ago/26: 91.000
-        {k:'khayllane',  meta:                                                                                                                        94000},   // Ago/26: 90.000
-        {k:'iasmim',     meta:                                                                                                                        94000},   // Ago/26: 90.000
+        {k:'khayllane',  meta:                                                                                                                         94000},   // Ago/26: 90.000
+        {k:'iasmim',     meta:                                                                                                                         94000},   // Ago/26: 90.000
         {k:'almeida',    meta:  90000},   // alias khayllane
         {k:'nicolas',    meta:  50000},   // sem meta lançada
         {k:'thauany',    meta:  50000},   // sem meta lançada
@@ -14316,11 +14316,11 @@ const VEND_METAS_DB = {
         {k:'nicolas',    meta:  50000},   // sem meta lançada
     ],
     saomateus: [
-        {k:'randeclay',  meta:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     75000},   // Set/26: 98.000
-        {k:'leandro',    meta:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     75000},   // Set/26: 98.000
+        {k:'randeclay',  meta:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      75000},   // Set/26: 98.000
+        {k:'leandro',    meta:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      75000},   // Set/26: 98.000
         {k:'stefany',    meta:  98000},   // Set/26: 98.000
-        {k:'heloa',      meta:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 75000},   // Set/26: 44.500
-        {k:'ana',        meta:                                                                                                    130000},   // aguardando lançamento set/26
+        {k:'heloa',      meta:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  75000},   // Set/26: 44.500
+        {k:'ana',        meta:                                                                                                     130000},   // aguardando lançamento set/26
         {k:'alice',      meta:  57000},   // sem meta lançada
         {k:'daniele',    meta:  57000},   // sem meta lançada
         {k:'ramos',      meta:  57000},   // gerente São Mateus
@@ -14328,7 +14328,7 @@ const VEND_METAS_DB = {
     ],
     serra: [
         {k:'gabriel',    meta:  50000},   // Set/26: 50.000
-        {k:'carlos',     meta:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           175000},   // Ago/26: 59.000
+        {k:'carlos',     meta:                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            175000},   // Ago/26: 59.000
         {k:'hiully',     meta:                                    59000},   // Ago/26: 59.000
         {k:'felipe',     meta:  50000},   // sem meta lançada
         {k:'karen',      meta:  50000},   // sem meta lançada
@@ -14338,9 +14338,9 @@ const VEND_METAS_DB = {
         {k:'hismenia',   meta:  50000},   // sem meta lançada
     ],
     teixeira: [
-        {k:'amanda',     meta:                                                                                                                        119000},   // Ago/26: 58.000
-        {k:'carine',     meta:                                                                                                                        60000},   // Ago/26: 44.000
-        {k:'carla',      meta:                                                                                                                        60000},   // Ago/26: 44.000
+        {k:'amanda',     meta:                                                                                                                         119000},   // Ago/26: 58.000
+        {k:'carine',     meta:                                                                                                                         60000},   // Ago/26: 44.000
+        {k:'carla',      meta:                                                                                                                         60000},   // Ago/26: 44.000
         {k:'gustavo',    meta:  44000},   // Ago/26: 44.000
         {k:'paloma',     meta:                                               50000},   // Ago/26: 44.000
         {k:'beatriz',    meta:                                                35000},   // sem meta lançada
@@ -17328,8 +17328,7 @@ function _imprimirBfPdf() {
     if (!window.jspdf) { alert('jsPDF não carregado.'); return; }
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ orientation:'portrait', unit:'mm', format:'a4' });
-    const _d = D360;
-    const lojas = _d.lojas;
+    const _d = D360, lojas = _d.lojas;
     const bfLojas = Object.entries(lojas).filter(([,l])=>(l.bf_meta||0)>0);
     const bfTotal = _d.bf_total_rede || bfLojas.reduce((s,[,l])=>s+(l.bf_total||0),0);
     const bfD27   = _d.bf_total_d27_rede || bfLojas.reduce((s,[,l])=>s+(l.bf_total_d27||0),0);
@@ -17337,195 +17336,186 @@ function _imprimirBfPdf() {
     const bfMeta  = 780000;
     const bfPct   = Math.round(bfTotal/bfMeta*100);
     const brl0 = v => 'R$ ' + Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});
-    const pWidth = 210, mg = 14, cW = pWidth - mg*2;
-    const C_TITLE   = [20,20,20];
-    const C_GRAY    = [100,100,100];
-    const C_LGRAY   = [160,160,160];
-    const C_GOLD    = [161,120,0];
-    const C_GREEN   = [22,101,52];
-    const C_ORANGE  = [154,52,18];
-    const C_LINE_A  = [248,248,248];
-    const C_LINE_B  = [255,255,255];
-    const C_HEAD_BG = [30,30,30];
-    const C_BORDER  = [220,220,220];
+    const pW = 210, mg = 12, cW = pW-mg*2, FY = 283;
+    const C = {
+        bk:[20,20,20], gy:[100,100,100], lg:[170,170,170],
+        gd:[161,120,0], gr:[22,101,52], or:[154,52,18],
+        rA:[248,248,248], rB:[255,255,255], hb:[30,30,30], bd:[220,220,220],
+        t1:[20,60,150], t2:[110,30,110], t3:[15,100,50],
+    };
+    const SR = [
+        {nm:'T1 — Talysson', ks:['cariacica','itabuna','moxuara'],            cl:C.t1},
+        {nm:'T2 — Adriel',   ks:['praiadacosta','barreiras','teixeira','laranjeiras','eunapolis'], cl:C.t2},
+        {nm:'T3 — Arthur',   ks:['saomateus','serra','montserrat','linhares'], cl:C.t3},
+    ];
     let y = 14;
 
-    // ── Cabeçalho ──
-    doc.setFillColor(20,20,20); doc.rect(0,0,pWidth,30,'F');
-    doc.setTextColor(255,255,255); doc.setFontSize(15); doc.setFont('helvetica','bold');
-    doc.text('BLACK FRIDAY 2026', pWidth/2, 11, {align:'center'});
-    doc.setFontSize(9); doc.setTextColor(200,200,200); doc.setFont('helvetica','normal');
-    doc.text('Resultado Final  ·  27 e 28 de novembro de 2026  ·  12 lojas', pWidth/2, 18, {align:'center'});
-    doc.setFontSize(7.5); doc.setTextColor(180,180,180);
-    doc.text('Encerrado  ·  Meta margem 45%', pWidth/2, 24, {align:'center'});
-    y = 38;
+    function ckY(n) { if (y+n > FY) { doc.addPage(); y = 16; } }
+    function nP()   { doc.addPage(); y = 16; }
 
-    // ── Resumo (cards brancos com borda) ──
-    const sumBoxes = [
-        {l:'FATURAMENTO TOTAL', v:brl0(bfTotal), vc:C_TITLE},
-        {l:'META REDE',         v:brl0(bfMeta),  vc:C_GRAY},
-        {l:'% DA META',         v:bfPct+'%',      vc:bfPct>=100?C_GREEN:C_GOLD},
-        {l:'MARGEM BF',         v:(_d.bf_mg||0).toFixed(1)+'%', vc:C_ORANGE},
-    ];
-    const bW = cW/4 - 2;
-    sumBoxes.forEach(function(b,i){
-        const bx = mg + i*(bW+2.67);
-        doc.setFillColor(255,255,255); doc.setDrawColor(...C_BORDER);
-        doc.roundedRect(bx, y, bW, 18, 2, 2, 'FD');
-        doc.setFontSize(5.5); doc.setTextColor(...C_LGRAY); doc.setFont('helvetica','bold');
-        doc.text(b.l, bx+bW/2, y+5.5, {align:'center'});
-        doc.setFontSize(10); doc.setTextColor(...b.vc);
-        doc.text(b.v, bx+bW/2, y+13, {align:'center'});
-    });
-    y += 24;
+    function banner(title, sub, bg) {
+        doc.setFillColor(...(bg||C.bk)); doc.rect(0,0,pW,25,'F');
+        doc.setTextColor(255,255,255); doc.setFontSize(12); doc.setFont('helvetica','bold');
+        doc.text(title, pW/2, 10, {align:'center'});
+        if (sub) { doc.setFontSize(6.5); doc.setFont('helvetica','normal'); doc.setTextColor(210,210,210); doc.text(sub, pW/2, 17, {align:'center'}); }
+        y = 29;
+    }
 
-    // ── Resumo D27 / D28 ──
-    const dayBoxes = [
-        {l:'DIA 27 — SEXTA', v:brl0(bfD27), vc:C_TITLE},
-        {l:'DIA 28 — SÁBADO', v:brl0(bfD28), vc:C_TITLE},
-        {l:'Mg. Dia 27', v:(_d.bf_mg27||0).toFixed(1)+'%', vc:C_ORANGE},
-        {l:'Mg. Dia 28', v:(_d.bf_mg28||0).toFixed(1)+'%', vc:C_ORANGE},
-    ];
-    dayBoxes.forEach(function(b,i){
-        const bx = mg + i*(bW+2.67);
-        doc.setFillColor(252,252,252); doc.setDrawColor(...C_BORDER);
-        doc.roundedRect(bx, y, bW, 14, 2, 2, 'FD');
-        doc.setFontSize(5); doc.setTextColor(...C_LGRAY); doc.setFont('helvetica','bold');
-        doc.text(b.l, bx+bW/2, y+4.5, {align:'center'});
-        doc.setFontSize(8.5); doc.setTextColor(...b.vc);
-        doc.text(b.v, bx+bW/2, y+10.5, {align:'center'});
-    });
-    y += 20;
+    function cards(arr, h) {
+        h = h||15; ckY(h+4);
+        const n=arr.length, bw=(cW-(n-1)*2)/n;
+        arr.forEach((b,i)=>{
+            const bx=mg+i*(bw+2);
+            doc.setFillColor(255,255,255); doc.setDrawColor(...C.bd);
+            doc.roundedRect(bx,y,bw,h,1.5,1.5,'FD');
+            doc.setFontSize(4.8); doc.setTextColor(...C.lg); doc.setFont('helvetica','bold');
+            doc.text(b.l||'', bx+bw/2, y+4.5, {align:'center'});
+            doc.setFontSize(b.fs||8.5); doc.setTextColor(...(b.vc||C.bk));
+            doc.text(b.v||'—', bx+bw/2, y+11, {align:'center'});
+        });
+        y += h+4;
+    }
 
-    // ── Helpers internos ──
-    function sectionTitle(txt, fatRede) {
-        if (y > 240) { doc.addPage(); y = 14; }
-        doc.setFillColor(240,240,240); doc.rect(mg, y-4, cW, 8, 'F');
-        doc.setDrawColor(...C_BORDER); doc.rect(mg, y-4, cW, 8, 'D');
-        doc.setFontSize(8); doc.setFont('helvetica','bold'); doc.setTextColor(...C_TITLE);
+    function secBar(txt, right) {
+        ckY(12);
+        doc.setFillColor(240,240,240); doc.rect(mg,y-4,cW,7,'F');
+        doc.setDrawColor(...C.bd); doc.rect(mg,y-4,cW,7,'D');
+        doc.setFontSize(7.5); doc.setFont('helvetica','bold'); doc.setTextColor(...C.bk);
         doc.text(txt, mg+3, y);
-        if (fatRede) {
-            doc.setFontSize(7); doc.setTextColor(...C_GRAY);
-            doc.text('Rede: '+brl0(fatRede), mg+cW, y, {align:'right'});
-        }
+        if (right) { doc.setFontSize(7); doc.setTextColor(...C.gy); doc.text(right, mg+cW-2, y, {align:'right'}); }
         y += 7;
     }
 
-    function renderLojaTable(fatFld, topFld, acessFld, cautFld) {
-        if (y > 250) { doc.addPage(); y = 14; }
-        doc.setFillColor(...C_HEAD_BG); doc.rect(mg, y-3.5, cW, 6, 'F');
-        doc.setFontSize(5.8); doc.setTextColor(200,200,200); doc.setFont('helvetica','bold');
-        doc.text('#', mg+2, y); doc.text('Loja', mg+9, y);
-        doc.text('Faturamento', mg+80, y, {align:'right'});
-        doc.text('Acess.', mg+100, y, {align:'right'});
-        doc.text('Cautelar', mg+118, y, {align:'right'});
-        doc.text('% Meta', mg+136, y, {align:'right'});
-        doc.text('Ped.', mg+cW, y, {align:'right'});
-        y += 2;
-        const sorted = bfLojas.slice().sort(([,a],[,b])=>(b[fatFld]||0)-(a[fatFld]||0));
-        sorted.forEach(function([k,l],i){
-            if (y > 270) { doc.addPage(); y = 14; }
-            const lT  = l[fatFld]||0;
-            const lM  = l.bf_meta||0;
-            const lPct = lM>0?Math.round(lT/lM*100):0;
-            const lA  = (l[acessFld]||[]).reduce((s,v)=>s+(v.t||0),0);
-            const lC  = (l[cautFld]||[]).reduce((s,v)=>s+(v.t||0),0);
-            const ped = (l[topFld]||[]).reduce((s,v)=>s+(v.p||0),0);
-            doc.setFillColor(...(i%2===0?C_LINE_A:C_LINE_B));
-            doc.rect(mg, y-3, cW, 5.5, 'F');
-            doc.setDrawColor(...C_BORDER); doc.line(mg, y+2.5, mg+cW, y+2.5);
-            const rankC = i===0?[161,120,0]:i===1?[80,80,80]:i===2?[120,70,20]:C_LGRAY;
-            doc.setFontSize(6.5); doc.setFont('helvetica','bold'); doc.setTextColor(...rankC);
-            doc.text(''+(i+1), mg+2, y);
-            doc.setTextColor(...C_TITLE); doc.setFont('helvetica','normal');
-            doc.text(l.label||k, mg+9, y);
-            doc.setFont('helvetica','bold'); doc.setTextColor(...C_TITLE);
-            doc.text(brl0(lT), mg+80, y, {align:'right'});
-            doc.setTextColor(lA>0?C_GOLD[0]:C_LGRAY[0], lA>0?C_GOLD[1]:C_LGRAY[1], lA>0?C_GOLD[2]:C_LGRAY[2]);
-            doc.setFont('helvetica','normal');
-            doc.text(lA>0?brl0(lA):'—', mg+100, y, {align:'right'});
-            doc.setTextColor(lC>0?C_ORANGE[0]:C_LGRAY[0], lC>0?C_ORANGE[1]:C_LGRAY[1], lC>0?C_ORANGE[2]:C_LGRAY[2]);
-            doc.text(lC>0?brl0(lC):'—', mg+118, y, {align:'right'});
-            const pColor = lPct>=100?C_GREEN:lPct>=80?[21,128,61]:C_GOLD;
-            doc.setTextColor(...pColor); doc.setFont('helvetica','bold');
-            doc.text(lPct+'%', mg+136, y, {align:'right'});
-            doc.setTextColor(...C_LGRAY); doc.setFont('helvetica','normal');
-            doc.text(''+ped, mg+cW, y, {align:'right'});
-            y += 5.5;
-        });
-        y += 4;
+    function tHead(cols) {
+        ckY(8);
+        doc.setFillColor(...C.hb); doc.rect(mg,y-3.5,cW,6,'F');
+        doc.setFontSize(5.5); doc.setTextColor(200,200,200); doc.setFont('helvetica','bold');
+        cols.forEach(c=>{ if(c.r) doc.text(c.l,c.x,y,{align:'right'}); else doc.text(c.l,c.x,y); });
+        y += 2.5;
     }
 
-    function renderVendTable(topFld, acessFld, cautFld) {
-        if (y > 250) { doc.addPage(); y = 14; }
-        const vm = {};
-        bfLojas.forEach(([,l])=>{
-            (l[topFld]||[]).forEach(v=>{ const ki=v.i||(v.n||'').split(' ')[0]; if(!vm[ki]) vm[ki]={n:v.n,i:ki,t:0,a:0,c:0,p:0}; vm[ki].t+=v.t||0; vm[ki].p+=v.p||0; });
-            (l[acessFld]||[]).forEach(v=>{ const ki=v.i||(v.n||'').split(' ')[0]; if(!vm[ki]) vm[ki]={n:v.n,i:ki,t:0,a:0,c:0,p:0}; vm[ki].a+=v.t||0; });
-            (l[cautFld]||[]).forEach(v=>{ const ki=v.i||(v.n||'').split(' ')[0]; if(!vm[ki]) vm[ki]={n:v.n,i:ki,t:0,a:0,c:0,p:0}; vm[ki].c+=v.t||0; });
+    function tRow(i, cells) {
+        ckY(6);
+        doc.setFillColor(...(i%2===0?C.rA:C.rB)); doc.rect(mg,y-3.2,cW,5.5,'F');
+        doc.setDrawColor(...C.bd); doc.line(mg,y+2.3,mg+cW,y+2.3);
+        cells.forEach(c=>{
+            doc.setTextColor(...(c.co||C.bk));
+            doc.setFont('helvetica',c.b?'bold':'normal');
+            doc.setFontSize(c.sm?5.2:6.2);
+            const val = c.v!=null ? ''+c.v : '—';
+            if(c.r) doc.text(val, c.x, y, {align:'right'}); else doc.text(val, c.x, y);
         });
-        const arr = Object.values(vm).filter(v=>v.t>0).sort((a,b)=>b.t-a.t).slice(0,20);
-        doc.setFillColor(...C_HEAD_BG); doc.rect(mg, y-3.5, cW, 6, 'F');
-        doc.setFontSize(5.8); doc.setTextColor(200,200,200); doc.setFont('helvetica','bold');
-        doc.text('#', mg+2, y); doc.text('Vendedor', mg+9, y);
-        doc.text('Total', mg+90, y, {align:'right'});
-        doc.text('Acessórios', mg+115, y, {align:'right'});
-        doc.text('Cautelar', mg+135, y, {align:'right'});
-        doc.text('Ped.', mg+cW, y, {align:'right'});
-        y += 2;
-        arr.forEach(function(r,i){
-            if (y > 275) { doc.addPage(); y = 14; }
-            const rankC = i===0?[161,120,0]:i===1?[80,80,80]:i===2?[120,70,20]:C_LGRAY;
-            doc.setFillColor(...(i%2===0?C_LINE_A:C_LINE_B));
-            doc.rect(mg, y-3, cW, 5.5, 'F');
-            doc.setDrawColor(...C_BORDER); doc.line(mg, y+2.5, mg+cW, y+2.5);
-            doc.setFontSize(6.5); doc.setFont('helvetica','bold'); doc.setTextColor(...rankC);
-            doc.text(''+(i+1), mg+2, y);
-            const nm = (r.n||r.i||'').split(' ').slice(0,2).join(' ');
-            doc.setTextColor(...C_TITLE); doc.setFont('helvetica','normal');
-            doc.text(nm, mg+9, y);
-            doc.setFont('helvetica','bold'); doc.setTextColor(...C_TITLE);
-            doc.text(brl0(r.t), mg+90, y, {align:'right'});
-            doc.setTextColor(r.a>0?C_GOLD[0]:C_LGRAY[0], r.a>0?C_GOLD[1]:C_LGRAY[1], r.a>0?C_GOLD[2]:C_LGRAY[2]);
-            doc.setFont('helvetica','normal');
-            doc.text(r.a>0?brl0(r.a):'—', mg+115, y, {align:'right'});
-            doc.setTextColor(r.c>0?C_ORANGE[0]:C_LGRAY[0], r.c>0?C_ORANGE[1]:C_LGRAY[1], r.c>0?C_ORANGE[2]:C_LGRAY[2]);
-            doc.text(r.c>0?brl0(r.c):'—', mg+135, y, {align:'right'});
-            doc.setTextColor(...C_LGRAY);
-            doc.text(''+r.p, mg+cW, y, {align:'right'});
-            y += 5.5;
-        });
-        y += 4;
+        y += 5.5;
     }
 
-    // ── DIA 27 ──
-    sectionTitle('RANKING POR LOJA — DIA 27  (SEXTA-FEIRA)', bfD27);
-    renderLojaTable('bf_total_d27','bf_top_d27','bf_acess_top_d27','bf_cautelar_top_d27');
-    sectionTitle('TOP VENDEDORES — DIA 27  (SEXTA-FEIRA)');
-    renderVendTable('bf_top_d27','bf_acess_top_d27','bf_cautelar_top_d27');
+    function bVM(list, tf, af, cf) {
+        const vm={};
+        list.forEach(([,l])=>{
+            (l[tf]||[]).forEach(v=>{ const k=v.i||(v.n||'').trim().split(' ')[0]; if(!vm[k])vm[k]={n:v.n||k,i:k,t:0,a:0,c:0,p:0}; vm[k].t+=v.t||0; vm[k].p+=v.p||0; });
+            (l[af]||[]).forEach(v=>{ const k=v.i||(v.n||'').trim().split(' ')[0]; if(!vm[k])vm[k]={n:v.n||k,i:k,t:0,a:0,c:0,p:0}; vm[k].a+=v.t||0; });
+            (l[cf]||[]).forEach(v=>{ const k=v.i||(v.n||'').trim().split(' ')[0]; if(!vm[k])vm[k]={n:v.n||k,i:k,t:0,a:0,c:0,p:0}; vm[k].c+=v.t||0; });
+        });
+        return Object.values(vm).filter(v=>v.t>0||v.a>0||v.c>0).sort((a,b)=>b.t-a.t);
+    }
 
-    // ── DIA 28 ──
-    if (y > 200) { doc.addPage(); y = 14; }
-    sectionTitle('RANKING POR LOJA — DIA 28  (SÁBADO)', bfD28);
-    renderLojaTable('bf_total_d28','bf_top_d28','bf_acess_top_d28','bf_cautelar_top_d28');
-    sectionTitle('TOP VENDEDORES — DIA 28  (SÁBADO)');
-    renderVendTable('bf_top_d28','bf_acess_top_d28','bf_cautelar_top_d28');
+    function lojaTab(list, ff, tf, af, cf) {
+        tHead([{l:'#',x:mg+2},{l:'Loja',x:mg+9},{l:'Faturamento',x:mg+80,r:true},{l:'Acess.',x:mg+102,r:true},{l:'Cautelar',x:mg+120,r:true},{l:'%Meta',x:mg+137,r:true},{l:'Ped',x:mg+cW,r:true}]);
+        list.slice().sort(([,a],[,b])=>(b[ff]||0)-(a[ff]||0)).forEach(([k,l],i)=>{
+            const lT=l[ff]||0, lM=l.bf_meta||0;
+            const lA=(l[af]||[]).reduce((s,v)=>s+(v.t||0),0);
+            const lC=(l[cf]||[]).reduce((s,v)=>s+(v.t||0),0);
+            const ped=(l[tf]||[]).reduce((s,v)=>s+(v.p||0),0);
+            const lP=lM>0?Math.round(lT/lM*100):0;
+            const rk=i===0?C.gd:i===1?[80,80,80]:i===2?[120,70,20]:C.lg;
+            const pc=lP>=100?C.gr:lP>=80?[21,128,61]:C.gd;
+            tRow(i,[{v:i+1,x:mg+2,b:true,co:rk},{v:l.label||k,x:mg+9},{v:brl0(lT),x:mg+80,r:true,b:true},{v:lA>0?brl0(lA):'—',x:mg+102,r:true,co:lA>0?C.gd:C.lg},{v:lC>0?brl0(lC):'—',x:mg+120,r:true,co:lC>0?C.or:C.lg},{v:lP+'%',x:mg+137,r:true,b:true,co:pc},{v:ped,x:mg+cW,r:true,co:C.lg}]);
+        });
+        y+=3;
+    }
 
-    // ── ACUMULADO ──
-    if (y > 200) { doc.addPage(); y = 14; }
-    sectionTitle('RANKING POR LOJA — BF ACUMULADO', bfTotal);
-    renderLojaTable('bf_total','bf_top','bf_acess_top','bf_cautelar_top');
-    sectionTitle('TOP VENDEDORES — BF ACUMULADO');
-    renderVendTable('bf_top','bf_acess_top','bf_cautelar_top');
+    function vendTab(arr, max) {
+        max=max||20;
+        tHead([{l:'#',x:mg+2},{l:'Vendedor',x:mg+9},{l:'Total',x:mg+88,r:true},{l:'Acess.',x:mg+112,r:true},{l:'Cautelar',x:mg+133,r:true},{l:'Ped',x:mg+cW,r:true}]);
+        arr.slice(0,max).forEach((r,i)=>{
+            const rk=i===0?C.gd:i===1?[80,80,80]:i===2?[120,70,20]:C.lg;
+            const nm=(r.n||r.i||'').split(' ').slice(0,2).join(' ');
+            tRow(i,[{v:i+1,x:mg+2,b:true,co:rk},{v:nm,x:mg+9},{v:brl0(r.t),x:mg+88,r:true,b:true},{v:r.a>0?brl0(r.a):'—',x:mg+112,r:true,co:r.a>0?C.gd:C.lg},{v:r.c>0?brl0(r.c):'—',x:mg+133,r:true,co:r.c>0?C.or:C.lg},{v:r.p,x:mg+cW,r:true,co:C.lg}]);
+        });
+        y+=3;
+    }
 
-    // ── Rodapé ──
-    const totalPages = doc.internal.getNumberOfPages();
-    for(let p=1;p<=totalPages;p++){
+    function vendTabL(arr) {
+        tHead([{l:'#',x:mg+2},{l:'Vendedor',x:mg+9},{l:'Total',x:mg+76,r:true},{l:'Acess.',x:mg+97,r:true},{l:'Cautelar',x:mg+118,r:true},{l:'Ped',x:mg+cW,r:true}]);
+        arr.forEach((r,i)=>{
+            const rk=i===0?C.gd:i===1?[80,80,80]:i===2?[120,70,20]:C.lg;
+            const nm=(r.n||r.i||'').split(' ').slice(0,2).join(' ');
+            tRow(i,[{v:i+1,x:mg+2,b:true,co:rk},{v:nm,x:mg+9},{v:brl0(r.t),x:mg+76,r:true,b:true},{v:r.a>0?brl0(r.a):'—',x:mg+97,r:true,co:r.a>0?C.gd:C.lg},{v:r.c>0?brl0(r.c):'—',x:mg+118,r:true,co:r.c>0?C.or:C.lg},{v:r.p,x:mg+cW,r:true,co:C.lg}]);
+        });
+        y+=3;
+    }
+
+    // ── PÁG 1: REDE GERAL ───────────────────────────────────────────
+    banner('BLACK FRIDAY 2026 — RESULTADO FINAL','27 e 28 de novembro  ·  12 lojas  ·  Encerrado  ·  Meta margem 45%');
+    cards([{l:'FATURAMENTO TOTAL',v:brl0(bfTotal),vc:C.bk,fs:9},{l:'META REDE',v:brl0(bfMeta),vc:C.gy},{l:'% DA META',v:bfPct+'%',vc:bfPct>=100?C.gr:C.gd,fs:11},{l:'MARGEM BF',v:(_d.bf_mg||0).toFixed(1)+'%',vc:C.or,fs:11}]);
+    cards([{l:'DIA 27 — SEXTA',v:brl0(bfD27),vc:C.bk},{l:'DIA 28 — SÁBADO',v:brl0(bfD28),vc:C.bk},{l:'MARGEM D27',v:(_d.bf_mg27||0).toFixed(1)+'%',vc:C.or},{l:'MARGEM D28',v:(_d.bf_mg28||0).toFixed(1)+'%',vc:C.or}],12);
+    secBar('RANKING POR LOJA — BF ACUMULADO','Rede: '+brl0(bfTotal));
+    lojaTab(bfLojas,'bf_total','bf_top','bf_acess_top','bf_cautelar_top');
+    secBar('TOP VENDEDORES — BF ACUMULADO');
+    vendTab(bVM(bfLojas,'bf_top','bf_acess_top','bf_cautelar_top'),20);
+
+    // ── PÁGS 2-4: SUB-REDES ─────────────────────────────────────────
+    SR.forEach(sr=>{
+        const sL=bfLojas.filter(([k])=>sr.ks.includes(k));
+        const sT=sL.reduce((s,[,l])=>s+(l.bf_total||0),0);
+        const s27=sL.reduce((s,[,l])=>s+(l.bf_total_d27||0),0);
+        const s28=sL.reduce((s,[,l])=>s+(l.bf_total_d28||0),0);
+        nP(); banner(sr.nm,'Black Friday 2026 — Resultado Final',sr.cl);
+        cards([{l:'FATURAMENTO SUBREDE',v:brl0(sT),vc:C.bk,fs:8},{l:'DIA 27',v:brl0(s27),vc:C.bk},{l:'DIA 28',v:brl0(s28),vc:C.bk},{l:'LOJAS',v:''+sL.length,vc:C.gy,fs:12}]);
+        secBar('RANKING DE LOJAS — '+sr.nm,'Total: '+brl0(sT));
+        lojaTab(sL,'bf_total','bf_top','bf_acess_top','bf_cautelar_top');
+        secBar('TOP VENDEDORES — '+sr.nm);
+        vendTab(bVM(sL,'bf_top','bf_acess_top','bf_cautelar_top'),15);
+    });
+
+    // ── PÁGS 5-16: UMA POR LOJA ─────────────────────────────────────
+    bfLojas.slice().sort(([,a],[,b])=>(b.bf_total||0)-(a.bf_total||0)).forEach(([k,l])=>{
+        const sr=SR.find(s=>s.ks.includes(k));
+        const lP=l.bf_meta>0?Math.round((l.bf_total||0)/l.bf_meta*100):0;
+        nP(); banner(l.label||k,'Black Friday 2026  ·  '+(sr?sr.nm:''),sr?sr.cl:C.bk);
+        cards([{l:'ACUMULADO BF',v:brl0(l.bf_total||0),vc:C.bk,fs:8},{l:'META BF',v:brl0(l.bf_meta||0),vc:C.gy},{l:'% META',v:lP+'%',vc:lP>=100?C.gr:C.gd,fs:11},{l:'DIA 27',v:brl0(l.bf_total_d27||0),vc:C.bk},{l:'DIA 28',v:brl0(l.bf_total_d28||0),vc:C.bk}]);
+        secBar('VENDEDORES — DIA 27 (SEXTA)','Total: '+brl0(l.bf_total_d27||0));
+        vendTabL(bVM([[k,l]],'bf_top_d27','bf_acess_top_d27','bf_cautelar_top_d27'));
+        secBar('VENDEDORES — DIA 28 (SÁBADO)','Total: '+brl0(l.bf_total_d28||0));
+        vendTabL(bVM([[k,l]],'bf_top_d28','bf_acess_top_d28','bf_cautelar_top_d28'));
+        secBar('VENDEDORES — ACUMULADO BF','Total: '+brl0(l.bf_total||0));
+        vendTabL(bVM([[k,l]],'bf_top','bf_acess_top','bf_cautelar_top'));
+    });
+
+    // ── PÁG 17: CAUTELAR + ACESSÓRIOS ──────────────────────────────
+    nP(); banner('CAUTELAR & ACESSÓRIOS — BF 2026','27 e 28 de novembro de 2026 — Rankings de desempenho especial');
+    const cM={}, aM={};
+    bfLojas.forEach(([k,l])=>{
+        (l.bf_cautelar_top||[]).forEach(v=>{ const ki=v.i||(v.n||'').trim().split(' ')[0]; if(!cM[ki])cM[ki]={n:v.n||ki,t:0,lj:l.label||k}; cM[ki].t+=v.t||0; });
+        (l.bf_acess_top||[]).forEach(v=>{ const ki=v.i||(v.n||'').trim().split(' ')[0]; if(!aM[ki])aM[ki]={n:v.n||ki,t:0,lj:l.label||k}; aM[ki].t+=v.t||0; });
+    });
+    const cArr=Object.values(cM).filter(v=>v.t>0).sort((a,b)=>b.t-a.t);
+    const aArr=Object.values(aM).filter(v=>v.t>0).sort((a,b)=>b.t-a.t);
+    secBar('TOP CAUTELAR — BF ACUMULADO (D27 + D28)');
+    tHead([{l:'#',x:mg+2},{l:'Vendedor',x:mg+9},{l:'Cautelar BF',x:mg+90,r:true},{l:'Loja',x:mg+cW,r:true}]);
+    cArr.forEach((r,i)=>{ const rk=i===0?C.gd:i===1?[80,80,80]:i===2?[120,70,20]:C.lg; tRow(i,[{v:i+1,x:mg+2,b:true,co:rk},{v:(r.n||'').split(' ').slice(0,2).join(' '),x:mg+9},{v:brl0(r.t),x:mg+90,r:true,b:true,co:C.or},{v:r.lj,x:mg+cW,r:true,co:C.lg,sm:true}]); });
+    y+=5;
+    secBar('TOP ACESSÓRIOS — BF ACUMULADO (D27 + D28)');
+    tHead([{l:'#',x:mg+2},{l:'Vendedor',x:mg+9},{l:'Acessórios BF',x:mg+90,r:true},{l:'Loja',x:mg+cW,r:true}]);
+    aArr.forEach((r,i)=>{ const rk=i===0?C.gd:i===1?[80,80,80]:i===2?[120,70,20]:C.lg; tRow(i,[{v:i+1,x:mg+2,b:true,co:rk},{v:(r.n||'').split(' ').slice(0,2).join(' '),x:mg+9},{v:brl0(r.t),x:mg+90,r:true,b:true,co:C.gd},{v:r.lj,x:mg+cW,r:true,co:C.lg,sm:true}]); });
+
+    // ── RODAPÉ ──────────────────────────────────────────────────────
+    const nPages=doc.internal.getNumberOfPages();
+    for(let p=1;p<=nPages;p++){
         doc.setPage(p);
-        doc.setDrawColor(...C_BORDER); doc.line(mg, 287, pWidth-mg, 287);
-        doc.setFontSize(5.5); doc.setTextColor(...C_LGRAY); doc.setFont('helvetica','normal');
-        doc.text('Titãs Sinergy — Black Friday 2026 · Dados finais encerrados', mg, 291);
-        doc.text('Página '+p+'/'+totalPages, pWidth-mg, 291, {align:'right'});
+        doc.setDrawColor(...C.bd); doc.line(mg,FY,pW-mg,FY);
+        doc.setFontSize(5.5); doc.setTextColor(...C.lg); doc.setFont('helvetica','normal');
+        doc.text('Titãs Sinergy — Black Friday 2026 · Resultado Final Encerrado',mg,FY+4);
+        doc.text('Página '+p+'/'+nPages,pW-mg,FY+4,{align:'right'});
     }
 
     doc.save('black_friday_2026_resultado_final.pdf');
