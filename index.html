@@ -18767,6 +18767,11 @@ function render360(tipo, val) {
 
     var _bfCard = '';
     try {
+        // Exibe apenas em novembro (mês corrente ou consulta histórica de novembro)
+        var _isBFPeriod = new Date().getMonth() === 10 ||
+            (!!_d.isHistorico && (_d.periodo||'').includes('/11/'));
+        if (!_isBFPeriod) throw 'skip';
+
         var _bfIsBF = user && (['diretoria','franqueado'].indexOf(user.cargo) >= 0);
         var _bfDiasRestantes = (function(){ var t=new Date(2026,10,27); var h=new Date(); t.setHours(0,0,0,0); h.setHours(0,0,0,0); return Math.max(0,Math.round((t-h)/(1000*60*60*24))); })();
         var _bfStarted = (function(){ var d=new Date(); return d.getMonth()===10 && (d.getDate()===27||d.getDate()===28); })(); // true APENAS 27 e 28/11
@@ -18887,7 +18892,7 @@ function render360(tipo, val) {
                 + '<div>' + _bfLojaRows + '</div>'
                 + '</div>';
         }
-    } catch(e) { console.error('[BF Card]', e); _bfCard = ''; }
+    } catch(e) { if (e !== 'skip') console.error('[BF Card]', e); _bfCard = ''; }
 
     kpis = _fatCard + _fatDiaCard + _bfCard + _salaoFinCard + _agendCard + _cautelarCard;
 
