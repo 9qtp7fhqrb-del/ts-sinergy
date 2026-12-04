@@ -1356,10 +1356,11 @@ def update_store(content, store_key, total, acess_total, agend_total, agend_top,
     if dia_hoje:
         sec = update_dia_a_dia_field(sec, dia_hoje, total)
 
-    # 2. agendFat — nunca regride (protege contra snapshot do ERP antes de sincronizar)
+    # 2. agendFat — usa valor do ERP quando disponível; só mantém HTML se ERP retornou 0
+    # (nunca-regride removido: causava acúmulo do mês anterior na virada de mês)
     _cur_agend_m = re.search(r'\bagendFat:(\d+(?:\.\d+)?)', sec)
     _cur_agend = float(_cur_agend_m.group(1)) if _cur_agend_m else 0
-    _safe_agend = agend_total if agend_total >= _cur_agend else _cur_agend
+    _safe_agend = agend_total if agend_total > 0 else _cur_agend
     sec = re.sub(r'\bagendFat:\d+(?:\.\d+)?', f'agendFat:{_safe_agend}', sec, count=1)
 
     # 2b. fat_dia (faturamento do dia vigente)
