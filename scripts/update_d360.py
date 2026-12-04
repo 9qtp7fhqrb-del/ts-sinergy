@@ -2773,21 +2773,25 @@ def main():
     print(f"\nindex.html salvo (vendas OK, build: {build_ts}) — buscando estoque...")
 
     # Atualiza estoque ERP (_ERP_ESTOQUE) — base para Sugestão de Pedido
-    print("Buscando estoque por loja/produto no ERP...")
-    estoque_erp = fetch_estoque(token)
-    if estoque_erp:
-        content = update_erp_estoque(content, estoque_erp)
-        print(f"  _ERP_ESTOQUE atualizado: {len(estoque_erp)} modelos")
+    # Pulado no GitHub Actions para economizar minutos (endpoint costuma dar timeout)
+    if os.environ.get('GITHUB_ACTIONS') == 'true':
+        print("  [Actions] Estoque e preços pulados para economizar minutos")
     else:
-        print("  _ERP_ESTOQUE mantido sem alteração (endpoint não disponível)")
+        print("Buscando estoque por loja/produto no ERP...")
+        estoque_erp = fetch_estoque(token)
+        if estoque_erp:
+            content = update_erp_estoque(content, estoque_erp)
+            print(f"  _ERP_ESTOQUE atualizado: {len(estoque_erp)} modelos")
+        else:
+            print("  _ERP_ESTOQUE mantido sem alteração (endpoint não disponível)")
 
-    print("Buscando preços (custo/venda) dos produtos no ERP...")
-    precos_erp = fetch_precos(token)
-    if precos_erp:
-        content = update_erp_precos(content, precos_erp)
-        print(f"  _ERP_PRECOS atualizado: {len(precos_erp)} produtos")
-    else:
-        print("  _ERP_PRECOS mantido sem alteração (endpoint não disponível)")
+        print("Buscando preços (custo/venda) dos produtos no ERP...")
+        precos_erp = fetch_precos(token)
+        if precos_erp:
+            content = update_erp_precos(content, precos_erp)
+            print(f"  _ERP_PRECOS atualizado: {len(precos_erp)} produtos")
+        else:
+            print("  _ERP_PRECOS mantido sem alteração (endpoint não disponível)")
 
     # Atualiza top_modelos e top_acessorios no D360
     if top_modelos:
