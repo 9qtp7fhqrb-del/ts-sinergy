@@ -1596,6 +1596,8 @@ def fetch_top_produtos_por_financeira(token, start, end, top_n=7, retries=3, wai
     lojas_cel  = {k: _buckets() for k in STORE_KEYS_ORDER}
     geral_aces = defaultdict(lambda: {'qt': 0, 'val': 0.0})
     lojas_aces = {k: defaultdict(lambda: {'qt': 0, 'val': 0.0}) for k in STORE_KEYS_ORDER}
+    geral_aces_odres = defaultdict(lambda: {'qt': 0, 'val': 0.0})
+    lojas_aces_odres = {k: defaultdict(lambda: {'qt': 0, 'val': 0.0}) for k in STORE_KEYS_ORDER}
 
     def _caut_bucket():
         return {'protecao': {'total': 0.0, 'salao': 0.0, 'financeiras': 0.0, 'sellers': defaultdict(float)},
@@ -1626,6 +1628,12 @@ def fetch_top_produtos_por_financeira(token, start, end, top_n=7, retries=3, wai
             if store_key:
                 lojas_aces[store_key][nm]['qt'] += 1
                 lojas_aces[store_key][nm]['val'] += val
+            if 'odrescred' in pms:
+                geral_aces_odres[nm]['qt'] += 1
+                geral_aces_odres[nm]['val'] += val
+                if store_key:
+                    lojas_aces_odres[store_key][nm]['qt'] += 1
+                    lojas_aces_odres[store_key][nm]['val'] += val
         elif grupo in _CAUT_GRUPO:
             cat_c  = _CAUT_GRUPO[grupo]
             pay    = 'financeiras' if _is_financeira(item.get('payment_methods')) else 'salao'
@@ -1762,10 +1770,11 @@ def fetch_top_produtos_por_financeira(token, start, end, top_n=7, retries=3, wai
             },
         }
 
-    def _build_aces(geral, lojas):
+    def _build_aces(geral, lojas, geral_odres, lojas_odres):
         return {
             'rede':  _abc(geral),
             'lojas': {k: _abc(lojas[k]) for k in lojas},
+            'odrescred_lojas': {k: round(sum(v['val'] for v in lojas_odres[k].values()), 2) for k in lojas_odres},
         }
 
     def _top_sellers(sellers):
@@ -1795,7 +1804,7 @@ def fetch_top_produtos_por_financeira(token, start, end, top_n=7, retries=3, wai
             },
         }
 
-    return (_build_cel(geral_cel, lojas_cel), _build_aces(geral_aces, lojas_aces),
+    return (_build_cel(geral_cel, lojas_cel), _build_aces(geral_aces, lojas_aces, geral_aces_odres, lojas_aces_odres),
             _build_caut(geral_caut, lojas_caut), _fin_mes_out, _fin_dia_out)
 
 
