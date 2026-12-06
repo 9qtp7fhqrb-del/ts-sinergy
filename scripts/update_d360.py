@@ -2275,6 +2275,10 @@ def main():
     agend_data = _sales_com_relogin(token_ref, start, today, channel_id=6)
     token = token_ref[0]
 
+    print("Buscando Central de Agendamentos do dia (canal 6)...")
+    agend_today_data = _sales_com_relogin(token_ref, today, today, channel_id=6)
+    token = token_ref[0]
+
     print("Buscando IDs de financeiras...")
     fin_pm_ids = fetch_financeiras_ids(token)
     print(f"  IDs encontrados: {fin_pm_ids}")
@@ -2458,6 +2462,7 @@ def main():
     caut_dia_total = sum(v['total'] for v in cautelar_dia.values())
     print(f"  Cautelar hoje: R${caut_dia_total:,.2f} em {len(cautelar_dia)} lojas")
     agend     = process(agend_data, lambda c: c.get('total_sold', 0))
+    agend_hoje = process(agend_today_data, lambda c: c.get('total_sold', 0)) if agend_today_data else {}
     # fin e fin_acum vêm de fetch_top_produtos_por_financeira (valor TOTAL da venda)
     # Não usar process_gerencial aqui — retorna só a parcela paga via fin, não o total
     print(f"  [fin_acum] lojas com financeiras no mês: { {k: round(v['total'],2) for k,v in fin_acum.items()} }")
@@ -2649,7 +2654,7 @@ def main():
             agend_fin_bd   = _af.get('fin_bd', [{'nm': g['nm'], 't': 0} for g in FINANCEIRAS_GROUPS]),
             dia_hoje       = dias_decorridos,
             cautelar_dia   = cautelar_dia.get(sk, {'total': 0, 'top': []}),
-            agend_fat_dia  = max(0.0, round(agend.get(sk, {}).get('total', 0) - _agend_bl['stores'].get(sk, 0.0), 2)),
+            agend_fat_dia  = round(agend_hoje.get(sk, {}).get('total', 0), 2),
         )
         print(f"  {sk}: atualizado")
 
@@ -2831,7 +2836,7 @@ def main():
     # Atualiza Firestore em tempo real — dispara onSnapshot em todos os browsers abertos
     print("\nSincronizando com Firestore...")
     # Monta agend_fat_dia_by_store para Firestore (mesmo delta usado no HTML)
-    _agend_fat_dia_fs = {sk: max(0.0, round(agend.get(sk, {}).get('total', 0) - _agend_bl['stores'].get(sk, 0.0), 2)) for sk in STORE_KEYS_ORDER}
+    _agend_fat_dia_fs = {sk: round(agend_hoje.get(sk, {}).get('total', 0), 2) for sk in STORE_KEYS_ORDER}
     save_d360_to_firestore(sales, acess, acess_dia, today_sellers_proc, fin, fin_acum, agend, top_fin_mes_bd_by_store, fin_bd_by_store, top_cautelar, cautelar_dia, html_preserved_totals=html_preserved_totals, agend_dia=_agend_fat_dia_fs)
 
     # Apuração DEFY — Motorola DEFY (product_variation_id=1003) desde 01/10/2026
