@@ -13061,6 +13061,15 @@ function _renderHistAcessAbr26() {
     var projFiltPct   = metaFiltrado > 0 ? Math.round(projFiltrado / metaFiltrado * 100) : null;
     var corProjFilt   = projFiltPct !== null ? (projFiltPct >= 100 ? '#4ade80' : projFiltPct >= 75 ? '#f59e0b' : '#ef4444') : '#a78bfa';
 
+    /* ── Modo OdresCred: reordena e recalcula totais ── */
+    var _isOdresMode = (_rankModeAcess === 'odrescred');
+    if (_isOdresMode) {
+        dFiltrado.lojas = dFiltrado.lojas
+            .filter(function(l){ return l.odresAcess > 0; })
+            .sort(function(a,b){ return b.odresAcess - a.odresAcess; });
+        dFiltrado.totalGeral = dFiltrado.lojas.reduce(function(s,l){ return s + l.odresAcess; }, 0);
+    }
+
     /* ── Comparativo de subredes vs mês anterior ── */
     var _subLojasAll = { t1:['cariacica','itabuna','moxuara'], t2:['praiadacosta','barreiras','teixeira','laranjeiras'], t3:['saomateus','serra','montserrat','linhares'], ind:['eunapolis'] };
     function _acessSubComp(tKey) {
@@ -13083,8 +13092,9 @@ function _renderHistAcessAbr26() {
 
     var lojaRows = dFiltrado.lojas.map(function(l, i) {
         var medal     = i < 3 ? rankMedal[i] : (i + 1) + 'º';
-        var partPct   = dFiltrado.totalGeral > 0 ? ((l.total / dFiltrado.totalGeral) * 100).toFixed(1) : '0.0';
-        var corProj   = l.cor; // usa cor calculada em _buildAcessRankingAtual (desempenho)
+        var _displayVal = _isOdresMode ? l.odresAcess : l.total;
+        var partPct   = dFiltrado.totalGeral > 0 ? ((_displayVal / dFiltrado.totalGeral) * 100).toFixed(1) : '0.0';
+        var corProj   = _isOdresMode ? '#8b5cf6' : l.cor; // usa cor calculada em _buildAcessRankingAtual (desempenho)
         var projBadge = l.projPct !== null
             ? '<span style="font-size:8px;padding:1px 5px;border-radius:999px;background:' + corProj + '22;color:' + corProj + ';font-weight:700;">' + l.projPct + '% meta</span>'
             : '';
@@ -13172,12 +13182,12 @@ function _renderHistAcessAbr26() {
                     barHtml +
                 '</div>' +
                 '<div style="text-align:right;flex-shrink:0;margin-left:8px;">' +
-                    '<div style="font-size:13px;font-weight:800;color:' + l.corBase + ';">' + _brl(l.total) + '</div>' +
-                    '<div style="font-size:9px;color:' + corProj + ';font-weight:700;">↗ proj ' + _brl(l.proj) + '</div>' +
-                    (l.meta > 0 ? '<div style="font-size:9px;color:#6b7280;margin-top:1px;">meta ' + _brl(l.meta) + '</div>' : '') +
-                    (l.odresAcess > 0 ? '<div style="font-size:9px;color:#a855f7;font-weight:600;margin-top:1px;">💳 Odres ' + _brl(l.odresAcess) + '</div>' : '') +
-                    _antLojaHtml +
-                    metaDiariaAcess +
+                    '<div style="font-size:13px;font-weight:800;color:' + (_isOdresMode ? '#8b5cf6' : l.corBase) + ';">' + _brl(_displayVal) + '</div>' +
+                    (!_isOdresMode ? '<div style="font-size:9px;color:' + corProj + ';font-weight:700;">↗ proj ' + _brl(l.proj) + '</div>' : '') +
+                    (!_isOdresMode && l.meta > 0 ? '<div style="font-size:9px;color:#6b7280;margin-top:1px;">meta ' + _brl(l.meta) + '</div>' : '') +
+                    (!_isOdresMode && l.odresAcess > 0 ? '<div style="font-size:9px;color:#a855f7;font-weight:600;margin-top:1px;">💳 Odres ' + _brl(l.odresAcess) + '</div>' : '') +
+                    (!_isOdresMode ? _antLojaHtml : '') +
+                    (!_isOdresMode ? metaDiariaAcess : '') +
                 '</div>' +
                 '<i class="fas fa-chevron-down" style="color:#6b7280;font-size:10px;margin-left:4px;transition:transform .22s;"></i>' +
             '</div>' +
@@ -13237,6 +13247,7 @@ function _renderHistAcessAbr26() {
             '<div style="display:flex;gap:5px;margin-left:auto;align-items:center;">' +
                 '<button onclick="_rankModeAcess=\'fat\';_renderHistAcessAbr26()" style="' + _btnAcessStyle(_rankModeAcess==='fat','#f59e0b') + '">💲 Faturamento</button>' +
                 '<button onclick="_rankModeAcess=\'meta\';_renderHistAcessAbr26()" style="' + _btnAcessStyle(_rankModeAcess==='meta','#a855f7') + '">🎯 % Meta</button>' +
+                '<button onclick="_rankModeAcess=\'odrescred\';_renderHistAcessAbr26()" style="' + _btnAcessStyle(_rankModeAcess==='odrescred','#8b5cf6') + '">💳 OdresCred</button>' +
                 '<button onclick="_abrirRankingVendedoresAcess()" style="cursor:pointer;font-size:11px;font-weight:700;padding:5px 14px;border-radius:999px;border:1px solid rgba(99,102,241,.4);background:rgba(99,102,241,.12);color:#a5b4fc;transition:background .15s,color .15s;">👤 Ranking de Vendedores</button>' +
             '</div>' +
         '</div>';
@@ -13259,7 +13270,7 @@ function _renderHistAcessAbr26() {
                     '<div style="font-size:14px;font-weight:800;color:#f59e0b;">' + _brl(dFiltrado.totalGeral) +
                         (_compGeralDelta !== null ? (' <span style="font-size:9px;font-weight:800;color:' + (_compGeralDelta >= 0 ? '#4ade80' : '#f87171') + ';">' + (_compGeralDelta >= 0 ? '▲' : '▼') + Math.abs(_compGeralDelta) + '%</span>') : '') +
                     '</div>' +
-                    '<div style="font-size:9px;color:#6b7280;">receita atual' + (_compGeralDelta !== null ? ' · vs ' + _prevMesLabel : '') + '</div>' +
+                    '<div style="font-size:9px;color:#6b7280;">' + (_isOdresMode ? 'OdresCred acess.' : ('receita atual' + (_compGeralDelta !== null ? ' · vs ' + _prevMesLabel : ''))) + '</div>' +
                 '</div>' +
                 (dFiltrado.metaGeral > 0 ?
                 '<div style="text-align:right;">' +
