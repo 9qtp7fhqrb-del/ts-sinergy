@@ -9074,19 +9074,19 @@ const D360 = {
     ticket_cel: 1676,        // ticket médio celulares (SBON) — atualizado pelo bot
     ticket_acess: 131,      // ticket médio acessórios — atualizado pelo bot
     ped_cel: 439,           // pedidos celulares — atualizado pelo bot
-    ped_acess: 485,         // pedidos acessórios — atualizado pelo bot
+    ped_acess: 486,         // pedidos acessórios — atualizado pelo bot
 
     // ── Margem Bruta Mensal ──────────────────────────────────────────────────────
     // FONTE PRIMÁRIA: margem_lojas (por loja, do Relatório Gerencial ERP ODRES SMART)
     // O sistema deriva automaticamente: margem por loja → subrede → rede
     // COMO ATUALIZAR: edite apenas margem_lojas com os valores do ERP por loja
     // ─────────────────────────────────────────────────────────────────────────────
-    margem_dia: 0.00,              // rede hoje · zerado automaticamente à meia-noite
-    margem_dia_subredes: { t1: 0.00, t2: 0.00, t3: 0.00, ind: 0.00 },
+    margem_dia: 80.00,              // rede hoje · zerado automaticamente à meia-noite
+    margem_dia_subredes: { t1: 0.00, t2: 0.00, t3: 0.00, ind: 80.00 },
     margem_dia_lojas: {
         cariacica:46.30, itabuna:47.11, moxuara:48.86, praiadacosta:49.08,
         barreiras:48.66, teixeira:50.10, laranjeiras:44.75, saomateus:52.35,
-        serra:48.82, montserrat:52.36, linhares:50.10, eunapolis:52.39,
+        serra:48.82, montserrat:52.36, linhares:50.10, eunapolis:80.00,
     },
     margem_lojas: {
         // ── FONTE PRIMÁRIA — atualizar aqui com o Relatório Gerencial por Loja ──
@@ -9102,10 +9102,10 @@ const D360 = {
         serra:       51.64,
         montserrat:  51.75,
         linhares:    48.01,
-        eunapolis:   50.50,
+        eunapolis:   50.52,
     },
     margem_subredes: {  // fallback quando margem_lojas estiver incompleta
-        t1: 48.18, t2: 47.84, t3: 50.50, ind: 50.50
+        t1: 48.18, t2: 47.84, t3: 50.50, ind: 50.52
     },
     // margem_mes: derivada automaticamente pelo _calcMargemPonderada (não editar)
     margem_mes: 49.18,
@@ -9281,11 +9281,11 @@ const D360 = {
             top:[{n:'ADRIEL SILVA DE OLIVEIRA',i:'AS',p:20,t:18152.5,ds:16,ult:'08/12'},
                 {n:'Nycolly Calazans Paulo',i:'NC',p:10,t:14674.99,ds:4,ult:'06/12'},
                 {n:'stefany santiago rocha',i:'SS',p:12,t:9033.0,ds:9,ult:'07/12'}]},
-        eunapolis:   { label:'Eunápolis',          sigla:'EN', sub:'ind', meta:210000, total:69654.98, ped:62, cancel:0, agend:20, agendCount:20, agendFat:30905.0, fat_dia:0, agend_fat_dia:0, acess_dia:0, dia_a_dia:{"1":7780.0,"2":17818.0,"4":43108.99,"5":58986.99,"6":58986.99,"7":69654.98,"8":69654.98}, acess_dia_top:[], cautelar_dia:{total:0,top:[]}, top_dia:[], fin_dia:0, fin_mes:49130.98, top_fin_mes:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:31784.99,bd:[{nm:'PayJoy',t:5300.0},{nm:'OdresCred',t:26484.99}]},{n:'ALINE RODRIGUES ROCHA',i:'AR',t:8996.99,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:8996.99}]},{n:'Aline vieira Mota Santos',i:'AV',t:8349.0,bd:[{nm:'PayJoy',t:2900.0},{nm:'OdresCred',t:5449.0}]}], fin_bd:[{nm:'PayJoy',t:8200.0},{nm:'OdresCred',t:40930.98}], top_fin:[], metaAcess:14000, bf_meta:40000, bf_total:37809.96, bf_total_d27:12299.98, bf_total_d28:25509.98, bf_top:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:15679.98,p:14}, {n:'Aline vieira Mota Santos',i:'AV',t:10989.98,p:8}, {n:'ALINE RODRIGUES ROCHA',i:'AR',t:9390.0,p:6}, {n:'REINAN DOS SANTOS PACHECO',i:'RD',t:1750.0,p:1}], bf_acess_top:[{n:'ALINE RODRIGUES ROCHA',i:'AR',t:440.0,p:6}, {n:'Aline vieira Mota Santos',i:'AV',t:275.0,p:8}, {n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:180.0,p:14}], bf_cautelar_top:[{n:'Aline vieira Mota Santos',i:'AV',t:315.0}], bf_top_d27:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:11299.98,p:6}, {n:'Aline vieira Mota Santos',i:'AV',t:1000.0,p:1}], bf_acess_top_d27:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:100.0,p:6}], bf_cautelar_top_d27:[], bf_top_d28:[{n:'Aline vieira Mota Santos',i:'AV',t:9989.98,p:7}, {n:'ALINE RODRIGUES ROCHA',i:'AR',t:9390.0,p:6}, {n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:4380.0,p:6}, {n:'REINAN DOS SANTOS PACHECO',i:'RD',t:1750.0,p:1}], bf_acess_top_d28:[{n:'ALINE RODRIGUES ROCHA',i:'AR',t:440.0,p:6}, {n:'Aline vieira Mota Santos',i:'AV',t:275.0,p:7}, {n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:80.0,p:6}], bf_cautelar_top_d28:[{n:'Aline vieira Mota Santos',i:'AV',t:315.0}],
+        eunapolis:   { label:'Eunápolis',          sigla:'EN', sub:'ind', meta:210000, total:69684.98, ped:63, cancel:0, agend:20, agendCount:20, agendFat:30905.0, fat_dia:30.0, agend_fat_dia:0, acess_dia:30.0, dia_a_dia:{"1":7780.0,"2":17818.0,"4":43108.99,"5":58986.99,"6":58986.99,"7":69654.98,"8":69684.98}, acess_dia_top:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:30.0,p:1}], cautelar_dia:{total:0,top:[]}, top_dia:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:30.0,p:1}], fin_dia:0, fin_mes:49130.98, top_fin_mes:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:31784.99,bd:[{nm:'PayJoy',t:5300.0},{nm:'OdresCred',t:26484.99}]},{n:'ALINE RODRIGUES ROCHA',i:'AR',t:8996.99,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:8996.99}]},{n:'Aline vieira Mota Santos',i:'AV',t:8349.0,bd:[{nm:'PayJoy',t:2900.0},{nm:'OdresCred',t:5449.0}]}], fin_bd:[{nm:'PayJoy',t:8200.0},{nm:'OdresCred',t:40930.98}], top_fin:[], metaAcess:14000, bf_meta:40000, bf_total:37809.96, bf_total_d27:12299.98, bf_total_d28:25509.98, bf_top:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:15679.98,p:14}, {n:'Aline vieira Mota Santos',i:'AV',t:10989.98,p:8}, {n:'ALINE RODRIGUES ROCHA',i:'AR',t:9390.0,p:6}, {n:'REINAN DOS SANTOS PACHECO',i:'RD',t:1750.0,p:1}], bf_acess_top:[{n:'ALINE RODRIGUES ROCHA',i:'AR',t:440.0,p:6}, {n:'Aline vieira Mota Santos',i:'AV',t:275.0,p:8}, {n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:180.0,p:14}], bf_cautelar_top:[{n:'Aline vieira Mota Santos',i:'AV',t:315.0}], bf_top_d27:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:11299.98,p:6}, {n:'Aline vieira Mota Santos',i:'AV',t:1000.0,p:1}], bf_acess_top_d27:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:100.0,p:6}], bf_cautelar_top_d27:[], bf_top_d28:[{n:'Aline vieira Mota Santos',i:'AV',t:9989.98,p:7}, {n:'ALINE RODRIGUES ROCHA',i:'AR',t:9390.0,p:6}, {n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:4380.0,p:6}, {n:'REINAN DOS SANTOS PACHECO',i:'RD',t:1750.0,p:1}], bf_acess_top_d28:[{n:'ALINE RODRIGUES ROCHA',i:'AR',t:440.0,p:6}, {n:'Aline vieira Mota Santos',i:'AV',t:275.0,p:7}, {n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:80.0,p:6}], bf_cautelar_top_d28:[{n:'Aline vieira Mota Santos',i:'AV',t:315.0}],
             agendamentos:{total:30905.0, fin:27216.0, fin_bd:[{nm:'PayJoy',t:1300.0},{nm:'OdresCred',t:25916.0}], top:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:28475.0,p:19}, {n:'ALINE RODRIGUES ROCHA',i:'AR',t:2430.0,p:1}]},
-            acessorios:{total:3760.15, top:[], dias:[]},
+            acessorios:{total:3790.15, top:[], dias:[]},
             cautelar:{protecao:{total:0},garantia:{total:524.85}},
-            top:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',p:33,t:38903.99,ds:19,ult:'08/12'},
+            top:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',p:34,t:38933.99,ds:19,ult:'08/12'},
                 {n:'Aline vieira Mota Santos',i:'AV',p:16,t:17084.0,ds:17,ult:'06/12'},
                 {n:'ALINE RODRIGUES ROCHA',i:'AR',p:11,t:13596.99,ds:13,ult:'08/12'},
                 {n:'REINAN DOS SANTOS PACHECO',i:'RD',p:2,t:70.0,ds:1,ult:'03/12'}]},
