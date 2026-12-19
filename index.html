@@ -9923,7 +9923,7 @@ function _gerarPdfRanking(lojasData, mesLabel, diasDec, diasMes, ano, mesNum, pr
     const _fmtK = v => { const n=v||0; return n>=1000000?'R$'+(n/1000000).toFixed(2)+'M':n>=1000?'R$'+(n/1000).toFixed(1)+'K':'R$'+n.toFixed(0); };
     const _pct  = v => (v||0).toFixed(1)+'%';
     const _corPct = p => p>=100?C.green:p>=75?C.amber:C.red;
-    const SHOPPING = ['moxuara','serra','montserrat','praiadacosta'];
+    const SHOPPING = ['moxuara','serra','montserrat','praiadacosta','vilavelha'];
     const SIGLAS  = {cariacica:'CC',saomateus:'SM',itabuna:'IT',moxuara:'MX',praiadacosta:'PC',barreiras:'BR',teixeira:'TF',laranjeiras:'LJ',serra:'SR',montserrat:'MT',linhares:'LH',eunapolis:'EN',vilavelha:'VV'};
     const NOMES   = {cariacica:'Cariacica',saomateus:'Sao Mateus',itabuna:'Itabuna',moxuara:'Moxuara',praiadacosta:'Praia da Costa',barreiras:'Barreiras',teixeira:'Teixeira',laranjeiras:'Laranjeiras',serra:'Serra',montserrat:'Montserrat',linhares:'Linhares',eunapolis:'Eunapolis',vilavelha:'Vila Velha'};
     const SUBREDE = {cariacica:'T1',saomateus:'T3',itabuna:'T1',moxuara:'T1',praiadacosta:'T2',barreiras:'T2',teixeira:'T2',laranjeiras:'T2',serra:'T3',montserrat:'T3',linhares:'T3',eunapolis:'T2',vilavelha:'EXP'};
@@ -15623,7 +15623,7 @@ function rankRow(pos, sigla, label, sublabel, rawTotal, lojaMeta, first, metaOk,
                 : pReal >= 80  ? 'linear-gradient(90deg,#065f46,#10b981)'
                 : pReal >= 60  ? 'linear-gradient(90deg,#7c3aed,#06b6d4)'
                 :                'linear-gradient(90deg,#92400e,#f59e0b)';
-    const projVal = (() => { const _d=_360D(); if(!_d.diasDecorridos) return 0; return Math.round(rawTotal/_d.diasDecorridos*_d.diasMes); })();
+    const projVal = _projLojaMes(rawTotal, lojaKey);
     const necDiaVal = (() => {
         const diasRestantes = _diasUteisRestantes(lojaKey);
         if (diasRestantes <= 0 || !lojaMeta) return 0;
@@ -16007,7 +16007,7 @@ function abrirPopupLoja(lojaKey) {
                 : pReal >= 80  ? 'linear-gradient(90deg,#065f46,#10b981)'
                 : pReal >= 60  ? 'linear-gradient(90deg,#7c3aed,#06b6d4)'
                 :                'linear-gradient(90deg,#92400e,#f59e0b)';
-    const projVal  = _d.diasDecorridos ? Math.round(l.total / _d.diasDecorridos * _d.diasMes) : 0;
+    const projVal  = _projLojaMes(l.total, lojaKey);
     const acessTot = l.acessorios?.total || 0;
     const acessPct = l.total > 0 ? (acessTot / l.total * 100).toFixed(1) : '0';
     const acessCor = parseFloat(acessPct) >= 5 ? '#4ade80' : parseFloat(acessPct) >= 3 ? '#f59e0b' : '#f87171';
@@ -16015,7 +16015,7 @@ function abrirPopupLoja(lojaKey) {
     const feriados   = typeof _FERIADOS_BR !== 'undefined' ? _FERIADOS_BR : new Set();
     const hoje = new Date(); const ano = hoje.getFullYear(); const mes = hoje.getMonth();
     let diasUteis = 0;
-    for (let d = 1; d <= (_d.diasDecorridos || 0); d++) {
+    for (let d = _aberturaDia(lojaKey); d <= (_d.diasDecorridos || 0); d++) {
         const dt = new Date(ano, mes, d); const dow = dt.getDay();
         const ds = `${ano}-${String(mes+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
         if (feriados.has(ds)) continue;
@@ -16967,7 +16967,22 @@ const _FERIADOS_BR = new Set([
     '2026-11-02','2026-11-15','2026-11-20','2026-12-25'
 ]);
 /* Lojas shopping (domingo a domingo) — demais são rua (seg a sab) */
-const _LOJAS_SHOPPING = new Set(['moxuara','praiadacosta','serra','montserrat']);
+const _LOJAS_SHOPPING = new Set(['moxuara','praiadacosta','serra','montserrat','vilavelha']);
+
+/* Lojas abertas no meio do mês: projeção, ritmo e dias úteis contam a partir da abertura */
+const _ABERTURA_LOJA = { vilavelha: '2026-12-18' };
+function _aberturaDia(lojaKey) {
+    const s = _ABERTURA_LOJA[lojaKey]; if (!s) return 1;
+    const p = s.split('-').map(Number), n = new Date();
+    return (n.getFullYear() === p[0] && n.getMonth() + 1 === p[1]) ? p[2] : 1;
+}
+function _projLojaMes(total, lojaKey) {
+    const _d = _360D(); if (!_d.diasDecorridos) return 0;
+    const ab = _aberturaDia(lojaKey);
+    const dd = Math.max(1, _d.diasDecorridos - ab + 1);
+    const dm = Math.max(dd, (_d.diasMes || 30) - ab + 1);
+    return Math.round(total / dd * dm);
+}
 
 /* Meta diária de uma sub-rede = soma da meta diária de cada loja individualmente —
    necessário porque sub-redes misturam lojas de rua e de shopping (dias úteis diferentes) */
@@ -17076,8 +17091,9 @@ function _btnVendStyle(active) {
 
 function vendRow(pos, ini, nome, sublabel, rawVal, lojaKey, ds, ult, ped, delta) {
     const _d             = _360D();
-    const diasDecorridos = Math.max(1, _d.diasDecorridos || 1);
-    const diasMes        = _d.diasMes || 30;
+    const _abLoja        = _aberturaDia(lojaKey);
+    const diasDecorridos = Math.max(1, (_d.diasDecorridos || 1) - _abLoja + 1);
+    const diasMes        = (_d.diasMes || 30) - _abLoja + 1;
     const meta           = getVendMeta(nome, lojaKey);
     const pReal          = meta > 0 ? Math.round(rawVal / meta * 100) : 0;
     const pct            = Math.min(100, pReal);
