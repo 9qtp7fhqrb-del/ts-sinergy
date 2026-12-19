@@ -7222,7 +7222,7 @@ function proceedToDash() {
                         // aos valores hardcoded. Se o Firestore tiver dados de uma versão anterior
                         // (ex: vendas-14 vs vendas-15), o total será menor — descartamos e re-sincronizamos.
                         const _fsTotal  = Object.values(d360Data.lojas||{}).reduce((s,l)=>s+(l.total||0),0);
-                        const _hcTotal  = Object.values(D360.lojas||{}).reduce((s,l)=>s+(l.total||0),0);
+                        const _hcTotal  = _lojasRede(D360.lojas||{}).reduce((s,l)=>s+(l.total||0),0);
                         const _fsDesatualizado = _hcTotal > 0 && _fsTotal < _hcTotal - 0.01;
                         if (_fsDesatualizado) {
                             // Firestore está desatualizado — usa hardcoded e bloqueia onSnapshot
@@ -9031,8 +9031,8 @@ function renderPlanningLive() {
     const _d = _360D();
 
     // ── métricas base ──────────────────────────────────────────────
-    const fat   = Object.values(_d.lojas).reduce((s,l)=>s+l.total,0);
-    const ped   = Object.values(_d.lojas).reduce((s,l)=>s+l.ped,0);
+    const fat   = _lojasRede(_d.lojas).reduce((s,l)=>s+l.total,0);
+    const ped   = _lojasRede(_d.lojas).reduce((s,l)=>s+l.ped,0);
     const meta  = _d.meta_rede;
     const dias  = _d.diasDecorridos;
     const diasM = _d.diasMes;
@@ -9093,7 +9093,7 @@ function renderPlanningLive() {
     }
 
     // ── acessórios totais ──────────────────────────────────────────
-    const acess = Object.values(_d.lojas).reduce((s,l)=>s+(l.acessorios?.total||0),0);
+    const acess = _lojasRede(_d.lojas).reduce((s,l)=>s+(l.acessorios?.total||0),0);
 
     // ── KPIs ───────────────────────────────────────────────────────
     set('pl-kpi-fat',   brl(fat));
@@ -9196,10 +9196,10 @@ function renderAcademyLive() {
     if (typeof D360 === 'undefined') return;
     const _d = _360D();
 
-    const fat    = Object.values(_d.lojas).reduce((s,l)=>s+l.total,0);
-    const ped    = Object.values(_d.lojas).reduce((s,l)=>s+l.ped,0);
-    const cancel = Object.values(_d.lojas).reduce((s,l)=>s+l.cancel,0);
-    const agendN = Object.values(_d.lojas).reduce((s,l)=>s+(l.agendCount||0),0);
+    const fat    = _lojasRede(_d.lojas).reduce((s,l)=>s+l.total,0);
+    const ped    = _lojasRede(_d.lojas).reduce((s,l)=>s+l.ped,0);
+    const cancel = _lojasRede(_d.lojas).reduce((s,l)=>s+l.cancel,0);
+    const agendN = _lojasRede(_d.lojas).reduce((s,l)=>s+(l.agendCount||0),0);
     const meta   = _d.meta_rede;
     const dias   = _d.diasDecorridos;
     const diasM  = _d.diasMes;
@@ -9312,6 +9312,9 @@ function renderAcademyLive() {
 /* ══════════════════════════════════════════════════
    ABA 360° — DADOS E RENDERIZAÇÃO
 ══════════════════════════════════════════════════ */
+/* Lojas fora dos totais/metas da rede (entraram no meio do mês) — esvaziar no próximo mês para incluir */
+const _FORA_REDE = ['vilavelha'];
+function _lojasRede(o){ return Object.entries(o||{}).filter(function(e){ return _FORA_REDE.indexOf(e[0])<0; }).map(function(e){ return e[1]; }); }
 const D360 = {
     periodo: '',          // preenchido automaticamente
     meta_rede: 3200000,
@@ -13308,7 +13311,7 @@ function _renderHistAcessAbr26() {
     /* Usa dados do mês atual se disponíveis (D360.lojas.acessorios),
        caso contrário cai no histórico estático de Maio 2026            */
     var _d       = _360D();
-    var totalAtu = Object.values(_d.lojas||{}).reduce(function(s,l){ return s+(l.acessorios&&l.acessorios.total||0);},0);
+    var totalAtu = _lojasRede(_d.lojas||{}).reduce(function(s,l){ return s+(l.acessorios&&l.acessorios.total||0);},0);
     var d = totalAtu > 0 ? _buildAcessRankingAtual() : _HIST_ACESS_MAI26;
     var _hasPrevAcess = !!(window._acessPrevData && window._acessPrevChave);
 
@@ -13782,8 +13785,8 @@ function _aplicarSnap360(data) {
     if (!data || !data.lojas) return false;
 
     // Proteção definitiva: rejeita qualquer dado com total menor que 99% do atual
-    const _tRemoto = Object.values(data.lojas).reduce((s,l) => s+(l.total||0), 0);
-    const _tAtual  = Object.values(D360.lojas).reduce((s,l) => s+(l.total||0), 0);
+    const _tRemoto = _lojasRede(data.lojas).reduce((s,l) => s+(l.total||0), 0);
+    const _tAtual  = _lojasRede(D360.lojas).reduce((s,l) => s+(l.total||0), 0);
     if (_tAtual > 0 && _tRemoto < _tAtual * 0.99) {
         console.warn('[D360] dado rejeitado — remoto:', Math.round(_tRemoto), '< atual:', Math.round(_tAtual));
         return false;
@@ -14151,8 +14154,8 @@ function _aplicarSnap360(data) {
 
                             if (['diretoria','franqueado'].includes(cargo)) {
                                 // Diretor/Franqueado: loja + rede (dia e mês)
-                                var totRedeDia = Object.values(D360.lojas).reduce(function(s,v){return s+(v.cautelar_dia&&v.cautelar_dia.total||0);},0);
-                                var totRedeMes = Object.values(D360.lojas).reduce(function(s,v){var c=v.cautelar||{};return s+((c.protecao&&c.protecao.total)||0)+((c.garantia&&c.garantia.total)||0);},0);
+                                var totRedeDia = _lojasRede(D360.lojas).reduce(function(s,v){return s+(v.cautelar_dia&&v.cautelar_dia.total||0);},0);
+                                var totRedeMes = _lojasRede(D360.lojas).reduce(function(s,v){var c=v.cautelar||{};return s+((c.protecao&&c.protecao.total)||0)+((c.garantia&&c.garantia.total)||0);},0);
                                 var fmtRD = 'R$ ' + totRedeDia.toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});
                                 var fmtRM = 'R$ ' + totRedeMes.toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});
                                 msgCaut   = '🛡️ Cautelar em <strong>' + label + '</strong>: +' + fmtD + ' | Dia loja: ' + fmtT + ' | Mês loja: ' + fmtML + ' | Rede mês: ' + fmtRM;
@@ -14352,8 +14355,8 @@ function _d360SetupRealtimeListener() {
             if (_periodoFS && !_periodoFS.includes(_mesAtualAbr)) return;
 
             // Rejeita se total remoto for menor que 99% do total atual (dado desatualizado)
-            var _totalRemoto = Object.values(data.lojas||{}).reduce(function(s,l){return s+(l.total||0);},0);
-            var _totalAtual  = Object.values(D360.lojas||{}).reduce(function(s,l){return s+(l.total||0);},0);
+            var _totalRemoto = _lojasRede(data.lojas||{}).reduce(function(s,l){return s+(l.total||0);},0);
+            var _totalAtual  = _lojasRede(D360.lojas||{}).reduce(function(s,l){return s+(l.total||0);},0);
             if (_totalAtual > 0 && _totalRemoto < _totalAtual - 0.01) return;
 
             // Aplica dados e atualiza cache local
@@ -14451,8 +14454,8 @@ function restore360FromStorage() {
         // significativamente menor que o D360 atual (hardcoded no HTML).
         // Isso evita que um cache antigo sobrescreva dados mais recentes.
         if (data.lojas) {
-            const storedRede  = Object.values(data.lojas).reduce((s, l) => s + (l.total || 0), 0);
-            const currentRede = Object.values(D360.lojas).reduce((s, l) => s + (l.total || 0), 0);
+            const storedRede  = _lojasRede(data.lojas).reduce((s, l) => s + (l.total || 0), 0);
+            const currentRede = _lojasRede(D360.lojas).reduce((s, l) => s + (l.total || 0), 0);
             if (currentRede > 0 && storedRede < currentRede * 0.99) {
                 // Cache está desatualizado — descarta e usa dados do HTML
                 try { localStorage.removeItem(window._360storageKey); } catch(_) {}
@@ -14520,7 +14523,7 @@ const METAS_CAUTELAR = {
     _t1: 27000,
     _t2: 20000,
     _t3: 39000,
-    _total: 106000,
+    _total: 91000,
 };
 
 /* Metas de Agendamentos — Novembro 2026 */
@@ -17428,7 +17431,7 @@ function _360chartScopeTotal(data, tipo, val) {
     const _d = _360D();
     if (tipo === 'loja') return data.lojas[val]?.total || 0;
     if (tipo === 'sub')  return (_d.subredes[val]?.lojas||[]).reduce((s,k)=>s+(data.lojas[k]?.total||0),0);
-    return Object.values(data.lojas).reduce((s,l)=>s+(l.total||0),0);
+    return _lojasRede(data.lojas).reduce((s,l)=>s+(l.total||0),0);
 }
 
 function _360chartLojaCount(data, tipo, val) {
@@ -17436,7 +17439,7 @@ function _360chartLojaCount(data, tipo, val) {
     const _d = _360D();
     if (tipo === 'loja') return (data.lojas[val]?.total || 0) > 0 ? 1 : 0;
     if (tipo === 'sub')  return (_d.subredes[val]?.lojas||[]).filter(k=>(data.lojas[k]?.total||0)>0).length;
-    return Object.values(data.lojas).filter(l=>(l.total||0)>0).length;
+    return _lojasRede(data.lojas).filter(l=>(l.total||0)>0).length;
 }
 
 /* Renderiza / atualiza o gráfico Chart.js */
@@ -17482,13 +17485,13 @@ async function _360RenderChart(tipo, val) {
     labels.push(MESES[now.getMonth()]+' '+now.getFullYear()+' *');
     const curVal = tipo==='loja' ? (_d.lojas[val]?.total||0)
                  : tipo==='sub'  ? (_d.subredes[val]?.lojas||[]).reduce((s,k)=>s+(_d.lojas[k]?.total||0),0)
-                 : Object.values(_d.lojas).reduce((s,l)=>s+l.total,0);
+                 : _lojasRede(_d.lojas).reduce((s,l)=>s+l.total,0);
     values.push(curVal);
 
     /* Contagem mês atual */
     const curCount = tipo==='loja' ? (curVal>0?1:0)
                    : tipo==='sub'  ? (_d.subredes[val]?.lojas||[]).filter(k=>(_d.lojas[k]?.total||0)>0).length
-                   : Object.values(_d.lojas).filter(l=>l.total>0).length;
+                   : _lojasRede(_d.lojas).filter(l=>l.total>0).length;
     lojaCounts.push(curCount);
 
     /* Melhor mês histórico (exclui mês atual parcial = último item) */
@@ -18598,7 +18601,7 @@ function render360(tipo, val) {
     function lojasDeScope() {
         const _df = user && ['melo','neto'].includes((user.name||'').toLowerCase().split(' ')[0]);
         const _filt = arr => _df ? arr : arr.filter(l => !l.preAbertura);
-        if (tipo==='geral') return _filt(Object.values(lojas));
+        if (tipo==='geral') return _filt(_lojasRede(lojas));
         if (tipo==='sub')   return _filt(subs[val].lojas.map(k => lojas[k]));
         if (tipo==='loja')  return (_df || !lojas[val]?.preAbertura) ? [lojas[val]] : [];
         return _filt(Object.values(lojas));
@@ -18606,7 +18609,7 @@ function render360(tipo, val) {
     function lojaKeysDeScope() {
         const _df = user && ['melo','neto'].includes((user.name||'').toLowerCase().split(' ')[0]);
         const _filtK = keys => _df ? keys : keys.filter(k => !lojas[k]?.preAbertura);
-        if (tipo==='geral') return _filtK(Object.keys(lojas));
+        if (tipo==='geral') return _filtK(Object.keys(lojas).filter(function(k){ return _FORA_REDE.indexOf(k)<0; }));
         if (tipo==='sub')   return _filtK(subs[val].lojas);
         if (tipo==='loja')  return (_df || !lojas[val]?.preAbertura) ? [val] : [];
         return _filtK(Object.keys(lojas));
@@ -20821,7 +20824,7 @@ const MATINAIS = {
     metaPeriodo(data) {
         // Lê números reais do D360 se disponível
         const fat360  = (typeof D360 !== 'undefined')
-            ? Object.values(D360.lojas).reduce((s,l)=>s+l.total, 0) : 0;
+            ? _lojasRede(D360.lojas).reduce((s,l)=>s+l.total, 0) : 0;
         const meta360 = (typeof D360 !== 'undefined') ? D360.meta_rede : 0;
         const dias360 = (typeof D360 !== 'undefined') ? D360.diasDecorridos : 1;
         const diasM360= (typeof D360 !== 'undefined') ? D360.diasMes : 30;
@@ -22177,15 +22180,15 @@ function flowRenderDashboard() {
     // ── KPIs calculados de D360 / FL ──
     const kpiEl = document.getElementById('flow-kpi-grid');
     if (kpiEl && typeof D360 !== 'undefined') {
-        const totalRede = Object.values(D360.lojas).reduce((s,l)=>s+l.total,0);
-        const totalPed  = Object.values(D360.lojas).reduce((s,l)=>s+l.ped,0);
-        const totalCancel = Object.values(D360.lojas).reduce((s,l)=>s+l.cancel,0);
+        const totalRede = _lojasRede(D360.lojas).reduce((s,l)=>s+l.total,0);
+        const totalPed  = _lojasRede(D360.lojas).reduce((s,l)=>s+l.ped,0);
+        const totalCancel = _lojasRede(D360.lojas).reduce((s,l)=>s+l.cancel,0);
         const ticket    = totalPed ? Math.round(totalRede/totalPed) : 0;
         const pctFat    = flPct(totalRede, D360.meta_rede);
         const pctCancel = (totalPed+totalCancel) ? ((totalCancel/(totalPed+totalCancel))*100).toFixed(1) : '0';
         const pctCancel_ok = parseFloat(pctCancel) < 5;
-        const agendTotal = Object.values(D360.lojas).reduce((s,l)=>s+(l.agendCount||0),0);
-        const agendFat     = Object.values(D360.lojas).reduce((s,l)=>s+(l.agendFat||0),0);
+        const agendTotal = _lojasRede(D360.lojas).reduce((s,l)=>s+(l.agendCount||0),0);
+        const agendFat     = _lojasRede(D360.lojas).reduce((s,l)=>s+(l.agendFat||0),0);
         const agendMetaVal = D360.agendMeta || 1000000;
         const agendPctMeta = Math.round(agendFat / agendMetaVal * 100);
         const agendPct     = totalRede ? Math.round(agendFat/totalRede*100) : 0;
@@ -22214,7 +22217,7 @@ function flowRenderDashboard() {
                 flBRL(agendFat), 'Canal de Agendamentos', agendPctMeta, 'linear-gradient(90deg,#7c3aed,#a855f7)',
                 `meta: ${flBRL(agendMetaVal)} · ${agendTotal} agend.`,
                 `<span style="font-size:.6rem;color:#9ca3af;margin-left:.3rem;" title="Projeção fim do mês">↗ proj. ${flBRL(Math.round(agendFat/D360.diasDecorridos*D360.diasMes))}</span>`) +
-            (() => { const _acFl = Object.values(D360.lojas).reduce((s,l)=>s+(l.acessorios?.total||0),0); const _acProj = D360.diasDecorridos ? Math.round(_acFl/D360.diasDecorridos*D360.diasMes) : 0; return `<div class="cursor-pointer" onclick="_abrirModalAcessorios('geral','')">${kpiCard('fas fa-tags','#10b981','Acessórios','#10b981',flBRL(_acFl),'Acessórios',Math.min(100,Math.round(_acFl/totalRede*100*10)),'linear-gradient(90deg,#059669,#10b981)',`${Math.round(_acFl/totalRede*100*10)/10}% do fat. · clique p/ detalhes`,`<span style="font-size:.6rem;color:#9ca3af;margin-left:.3rem;" title="Projeção fim do mês">↗ proj. ${flBRL(_acProj)}</span>`)}</div>`; })();
+            (() => { const _acFl = _lojasRede(D360.lojas).reduce((s,l)=>s+(l.acessorios?.total||0),0); const _acProj = D360.diasDecorridos ? Math.round(_acFl/D360.diasDecorridos*D360.diasMes) : 0; return `<div class="cursor-pointer" onclick="_abrirModalAcessorios('geral','')">${kpiCard('fas fa-tags','#10b981','Acessórios','#10b981',flBRL(_acFl),'Acessórios',Math.min(100,Math.round(_acFl/totalRede*100*10)),'linear-gradient(90deg,#059669,#10b981)',`${Math.round(_acFl/totalRede*100*10)/10}% do fat. · clique p/ detalhes`,`<span style="font-size:.6rem;color:#9ca3af;margin-left:.3rem;" title="Projeção fim do mês">↗ proj. ${flBRL(_acProj)}</span>`)}</div>`; })();
     }
 
     // Subrede bars
@@ -23295,8 +23298,8 @@ function _reuniaoCardHTML(tipo, val, cor) {
         subInfo=`${(sub.lojas||[]).length} lojas · ${sub.gestor}`;
     } else {
         meta=_d.meta_rede||1; cardLabel='Rede Titãs'; subInfo='Consolidado · 11 lojas'; iconEmoji='🌐';
-        fat=Object.values(_d.lojas).reduce((s,l)=>s+(l.total||0),0);
-        ac=Object.values(_d.lojas).reduce((s,l)=>s+(l.acessorios?.total||0),0);
+        fat=_lojasRede(_d.lojas).reduce((s,l)=>s+(l.total||0),0);
+        ac=_lojasRede(_d.lojas).reduce((s,l)=>s+(l.acessorios?.total||0),0);
     }
 
     const proj    = dias>0?Math.round(fat/dias*diasM):fat;
@@ -23780,7 +23783,7 @@ function _gerarReuniaoHTML(tipo, val, diagData, prevMesData) {
         acTotal=lojasList.reduce((s,l)=>s+(l.acessorios?.total||0),0);
     } else {
         label='Rede Titãs — Consolidado'; meta=_d.meta_rede||1;
-        fat=Object.values(_d.lojas).reduce((s,l)=>s+(l.total||0),0);
+        fat=_lojasRede(_d.lojas).reduce((s,l)=>s+(l.total||0),0);
         lojasList=Object.entries(_d.lojas).map(([k,l])=>({key:k,...l}));
         acTotal=lojasList.reduce((s,l)=>s+(l.acessorios?.total||0),0);
     }
@@ -24720,7 +24723,7 @@ function _gerarReuniaoPDF(tipo, val) {
         acTotal=lojasList.reduce((s,l)=>s+(l.acessorios?.total||0),0);
     } else {
         label='Rede Titãs — Consolidado'; meta=_d.meta_rede||1;
-        fat=Object.values(_d.lojas).reduce((s,l)=>s+(l.total||0),0);
+        fat=_lojasRede(_d.lojas).reduce((s,l)=>s+(l.total||0),0);
         lojasList=Object.entries(_d.lojas).map(([k,l])=>({key:k,...l}));
         acTotal=lojasList.reduce((s,l)=>s+(l.acessorios?.total||0),0);
     }
@@ -32100,13 +32103,13 @@ async function _dirRotinaAnalisar(dateStr) {
     subRes[sk] = { ...s, total: tot, metaP, pct: metaP > 0 ? (tot/metaP)*100 : 0 };
   });
 
-  const totalRede    = Object.values(D360.lojas).reduce((s, l) => s + (l.total||0), 0);
+  const totalRede    = _lojasRede(D360.lojas).reduce((s, l) => s + (l.total||0), 0);
   const metaRedeProp = (D360.meta_rede || 0) * prop;
   const pctRede      = metaRedeProp > 0 ? (totalRede / metaRedeProp) * 100 : 0;
   const diasRest     = diasMes - dias;
 
-  const totalAcess = Object.values(D360.lojas).reduce((s, l) => s + ((l.acessorios?.total)||0), 0);
-  const metaAcessP = Object.values(D360.lojas).reduce((s, l) => s + ((l.metaAcess||0)*prop), 0);
+  const totalAcess = _lojasRede(D360.lojas).reduce((s, l) => s + ((l.acessorios?.total)||0), 0);
+  const metaAcessP = _lojasRede(D360.lojas).reduce((s, l) => s + ((l.metaAcess||0)*prop), 0);
   const pctAcess   = metaAcessP > 0 ? (totalAcess/metaAcessP)*100 : 0;
   const acessPorLoja = Object.entries(D360.lojas)
     .map(([k,l]) => ({ k, l, pct: (l.metaAcess||0)*prop > 0 ? ((l.acessorios?.total||0)/((l.metaAcess||1)*prop))*100 : 0 }))
@@ -35482,7 +35485,7 @@ function _diarioRenderRelatorioHTML(mgrId, semana) {
   try {
     const lojaIds = Object.keys((typeof D360 !== 'undefined' ? D360 : {})?.lojas || {});
     if (lojaIds.length > 0) {
-      const totalVendas = Object.values(D360.lojas).reduce((s,l)=>s+(l.real||0),0);
+      const totalVendas = _lojasRede(D360.lojas).reduce((s,l)=>s+(l.real||0),0);
       d360ctx = `
         <div style="margin-top:1rem;background:#1f2937;border-radius:.75rem;padding:1rem">
           <div style="color:#9ca3af;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.5rem">Contexto D360 da rede</div>
@@ -36469,7 +36472,7 @@ async function _meloAbrirResumoMes() {
     // D360
     const fCur = v => 'R$ ' + (v >= 1000000 ? (v/1000000).toFixed(2)+'M' : Math.round(v/1000)+'k');
     const prop  = (D360.diasDecorridos||1)/(D360.diasMes||31);
-    const totalRede = Object.values(D360.lojas).reduce((s,l)=>s+(l.total||0),0);
+    const totalRede = _lojasRede(D360.lojas).reduce((s,l)=>s+(l.total||0),0);
     const metaP    = D360.meta_rede * prop;
     const pctRede  = metaP>0 ? Math.round(totalRede/metaP*100) : 0;
     const subRes   = {};
