@@ -12538,12 +12538,15 @@ function _renderCautelarRanking() {
           lojas: ['praiadacosta','barreiras','teixeira','laranjeiras'] },
         { key: 't3', nome: 'Subrede 3 — Arthur',   cor: '#E06B4A',
           lojas: ['saomateus','linhares','serra','montserrat'] },
+        { key: 'ind', nome: 'Expansão', cor: '#22d3ee',
+          lojas: ['eunapolis','vilavelha','tiangua'] },
     ];
 
     var LOJA_LABEL = {
         cariacica:'Cariacica', itabuna:'Itabuna', moxuara:'Moxuara', praiadacosta:'Praia da Costa',
         barreiras:'Barreiras', teixeira:'Teixeira de Freitas', laranjeiras:'Laranjeiras',
         saomateus:'São Mateus', linhares:'Linhares', serra:'Serra', montserrat:'Montserrat',
+        eunapolis:'Eunápolis', vilavelha:'Vila Velha', tiangua:'Tianguá',
     };
 
     var VAZIO = {total:0, salao:0, financeiras:0, top:[]};
@@ -12589,9 +12592,9 @@ function _renderCautelarRanking() {
     }).join('') + '</div>';
 
     // Totalizador geral + forma de pagamento
-    var grandTotal = Object.values(_dados).reduce(function(s,l){return s+(l.total||0);},0);
-    var grandSalao = Object.values(_dados).reduce(function(s,l){return s+(l.salao||0);},0);
-    var grandFin   = Object.values(_dados).reduce(function(s,l){return s+(l.financeiras||0);},0);
+    var grandTotal = Object.entries(_dados).filter(function(e){return _FORA_REDE.indexOf(e[0])<0;}).reduce(function(s,e){return s+(e[1].total||0);},0);
+    var grandSalao = Object.entries(_dados).filter(function(e){return _FORA_REDE.indexOf(e[0])<0;}).reduce(function(s,e){return s+(e[1].salao||0);},0);
+    var grandFin   = Object.entries(_dados).filter(function(e){return _FORA_REDE.indexOf(e[0])<0;}).reduce(function(s,e){return s+(e[1].financeiras||0);},0);
     var grandMeta  = cM._total || 140000;
     var grandPct   = _pct(grandTotal, grandMeta);
     var salaoPct   = grandTotal > 0 ? Math.round(grandSalao/grandTotal*100) : 0;
@@ -12631,7 +12634,7 @@ function _renderCautelarRanking() {
             + '</div>'
             + '<div style="text-align:right;">'
             + '<span style="font-size:.85rem;font-weight:900;color:' + rede.cor + ';">' + _brl(redeTotal) + '</span>'
-            + (tab === 'combinado' ? ('<span style="font-size:.62rem;color:#6b7280;margin-left:.4rem;">/ ' + _brl(redeMeta) + ' · ' + redePct + '%</span>') : '')
+            + (tab === 'combinado' && redeMeta > 0 ? ('<span style="font-size:.62rem;color:#6b7280;margin-left:.4rem;">/ ' + _brl(redeMeta) + ' · ' + redePct + '%</span>') : '')
             + '</div>'
             + '</div>';
 
