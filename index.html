@@ -9365,26 +9365,26 @@ const D360 = {
     ticket_cel: 1757,        // ticket médio celulares (SBON) — atualizado pelo bot
     ticket_acess: 122,      // ticket médio acessórios — atualizado pelo bot
     ped_cel: 1104,           // pedidos celulares — atualizado pelo bot
-    ped_acess: 1397,         // pedidos acessórios — atualizado pelo bot
+    ped_acess: 1399,         // pedidos acessórios — atualizado pelo bot
 
     // ── Margem Bruta Mensal ──────────────────────────────────────────────────────
     // FONTE PRIMÁRIA: margem_lojas (por loja, do Relatório Gerencial ERP ODRES SMART)
     // O sistema deriva automaticamente: margem por loja → subrede → rede
     // COMO ATUALIZAR: edite apenas margem_lojas com os valores do ERP por loja
     // ─────────────────────────────────────────────────────────────────────────────
-    margem_dia: 49.83,              // rede hoje · zerado automaticamente à meia-noite
-    margem_dia_subredes: { t1: 47.86, t2: 49.40, t3: 51.03, ind: 50.76 },
+    margem_dia: 49.90,              // rede hoje · zerado automaticamente à meia-noite
+    margem_dia_subredes: { t1: 47.97, t2: 49.40, t3: 51.03, ind: 51.07 },
     margem_dia_lojas: {
-        cariacica:49.00, itabuna:45.59, moxuara:49.83, praiadacosta:54.58,
+        cariacica:49.00, itabuna:45.59, moxuara:50.73, praiadacosta:54.58,
         barreiras:46.19, teixeira:51.01, laranjeiras:46.07, saomateus:52.52,
-        serra:52.38, montserrat:51.42, linhares:47.43, eunapolis:48.87, vilavelha:70.04,
+        serra:52.38, montserrat:51.42, linhares:47.43, eunapolis:48.87, vilavelha:70.57,
     },
     margem_lojas: {
         // ── FONTE PRIMÁRIA — atualizar aqui com o Relatório Gerencial por Loja ──
         // atualizado pelo update_d360.py (por loja via API, fallback por subrede)
         cariacica:   45.90,
         itabuna:     45.49,
-        moxuara:     46.81,
+        moxuara:     46.83,
         praiadacosta:48.93,
         barreiras:   47.01,
         teixeira:    48.86,
@@ -9394,13 +9394,13 @@ const D360 = {
         montserrat:  51.25,
         linhares:    49.36,
         eunapolis:   49.21,
-        vilavelha:   45.39,
+        vilavelha:   45.54,
     },
     margem_subredes: {  // fallback quando margem_lojas estiver incompleta
-        t1: 45.98, t2: 47.78, t3: 49.75, ind: 48.67
+        t1: 45.99, t2: 47.78, t3: 49.75, ind: 48.69
     },
     // margem_mes: derivada automaticamente pelo _calcMargemPonderada (não editar)
-    margem_mes: 48.02,
+    margem_mes: 48.03,
 
     // ── Margem Black Friday (27-28/nov) ─────────────────────────────────────
     // Atualizado pelo update_d360.py exclusivamente nos dias 27 e 28
@@ -9435,10 +9435,10 @@ const D360 = {
                 {n:'Randeclay Mariano Gomes',i:'RM',t:470,ds:12,ult:'12/06'}
             ], dias:[{d:'01/06',ac:2210,cel:13147},{d:'06/06',ac:1935,cel:69941},{d:'08/06',ac:495,cel:14645}]},
             cautelar:{protecao:{total:12141.75},garantia:{total:4891.45}},
-            top:[{n:'RANDECLAY MARIANO GOMES',i:'RM',p:81,t:90814.33,ds:36,ult:'21/12'},
+            top:[{n:'RANDECLAY MARIANO GOMES',i:'RM',p:81,t:90814.33,ds:37,ult:'22/12'},
                 {n:'ANTONIELLE SANTOS PEROBA',i:'AS',p:69,t:61710.08,ds:23,ult:'20/12'},
-                {n:'Jhenifer Simoes',i:'JS',p:57,t:55585.1,ds:19,ult:'21/12'},
-                {n:'Ana Carolina Lisboa',i:'AC',p:43,t:53239.5,ds:23,ult:'21/12'},
+                {n:'Jhenifer Simoes',i:'JS',p:57,t:55585.1,ds:20,ult:'22/12'},
+                {n:'Ana Carolina Lisboa',i:'AC',p:43,t:53239.5,ds:24,ult:'22/12'},
                 {n:'LEANDRO DA CRUZ SILVA',i:'LD',p:32,t:29694.45,ds:34,ult:'21/12'},
                 {n:'Heloá Mercês Lazáro',i:'HM',p:6,t:7810.0,ds:12,ult:'03/12'},
                 {n:'CLAUDENIO RAMOS DOS SANTOS JUNIOR',i:'CR',p:4,t:2689.7,ds:1,ult:'03/12'},
@@ -9452,9 +9452,9 @@ const D360 = {
                 {n:'Glaupierre Oliveira da Silvaa',i:'GO',t:350,ds:12,ult:'12/06'}
             ], dias:[{d:'01/06',ac:210,cel:10749},{d:'06/06',ac:3350,cel:105393},{d:'08/06',ac:630,cel:10099}]},
             cautelar:{protecao:{total:4289.7},garantia:{total:1635.0}},
-            top:[{n:'ROBERTA FELIPE MALAQUIAS',i:'RF',p:67,t:94088.99,ds:37,ult:'21/12'},
-                {n:'MARIA EDUARDA OLIVEIRA GONÇALVES',i:'ME',p:66,t:92341.0,ds:26,ult:'21/12'},
-                {n:'MAYARA KULL RODRIGUES',i:'MK',p:58,t:83301.68,ds:26,ult:'21/12'},
+            top:[{n:'ROBERTA FELIPE MALAQUIAS',i:'RF',p:67,t:94088.99,ds:38,ult:'22/12'},
+                {n:'MARIA EDUARDA OLIVEIRA GONÇALVES',i:'ME',p:66,t:92341.0,ds:27,ult:'22/12'},
+                {n:'MAYARA KULL RODRIGUES',i:'MK',p:58,t:83301.68,ds:27,ult:'22/12'},
                 {n:'Bruno Dias Carvalho',i:'BD',p:61,t:68426.94,ds:23,ult:'20/12'},
                 {n:'AFRÂNIO SOARES DE OLIVEIRA JÚNIOR',i:'AS',p:42,t:51484.91,ds:11,ult:'14/12'},
                 {n:'ANA CAROLINA DA SILVA',i:'AC',p:9,t:5284.0,ds:7,ult:'20/12'},
@@ -9470,10 +9470,10 @@ const D360 = {
                 {n:'Sandy de Araujo Santos Lima',i:'SA',t:240,ds:12,ult:'12/06'}
             ], dias:[{d:'01/06',ac:845,cel:8090},{d:'06/06',ac:2757,cel:51905},{d:'08/06',ac:320,cel:15339}]},
             cautelar:{protecao:{total:4528.8},garantia:{total:631.73}},
-            top:[{n:'ANDREZA DE JESUS SOUZA',i:'AD',p:67,t:79308.69,ds:37,ult:'21/12'},
-                {n:'HERICLES LISBOA DE FREITAS',i:'HL',p:62,t:77476.0,ds:33,ult:'21/12'},
-                {n:'jhonatas lucas machado pereira',i:'JL',p:59,t:69181.59,ds:20,ult:'21/12'},
-                {n:'Isabela Sousa da Silva Diger',i:'IS',p:29,t:31247.15,ds:16,ult:'21/12'},
+            top:[{n:'ANDREZA DE JESUS SOUZA',i:'AD',p:67,t:79308.69,ds:38,ult:'22/12'},
+                {n:'HERICLES LISBOA DE FREITAS',i:'HL',p:62,t:77476.0,ds:34,ult:'22/12'},
+                {n:'jhonatas lucas machado pereira',i:'JL',p:59,t:69181.59,ds:21,ult:'22/12'},
+                {n:'Isabela Sousa da Silva Diger',i:'IS',p:29,t:31247.15,ds:17,ult:'22/12'},
                 {n:'MIKAELLE SANTOS VIRGENS',i:'MS',p:6,t:4807.0,ds:3,ult:'06/12'},
                 {n:'SANDY DE ARAUJO SANTOS LIMA',i:'SD',p:5,t:744.7,ds:12,ult:'14/12'}]},
         barreiras:   { label:'Barreiras',          sigla:'BR', sub:'t2', meta:260000,  total:156218.5,  ped:133,  cancel:0, agend:50, agendCount:50, agendFat:75904.99,   fat_dia:6812.5, agend_fat_dia:4512.5, acess_dia:300.0, dia_a_dia:{"1":18788.5,"2":20278.5,"4":42605.5,"5":47168.5,"6":47168.5,"9":75174.49,"10":82300.49,"11":85333.49,"14":101232.5,"16":122452.0,"17":133299.0,"18":136069.0,"19":149406.0,"20":149406.0,"21":156218.5}, acess_dia_top:[{n:'Larisse Ribeiro Dos Santos',i:'LR',t:150.0,p:5}, {n:'MARIA FERNANDA DOS SANTOS CRUZ',i:'MF',t:150.0,p:1}], cautelar_dia:{total:502.5,top:[{n:'Larisse Ribeiro Dos Santos',i:'LR',t:502.5}]}, top_dia:[{n:'Larisse Ribeiro Dos Santos',i:'LR',t:4002.5,p:5}, {n:'MARIA FERNANDA DOS SANTOS CRUZ',i:'MF',t:1810.0,p:1}, {n:'ISABELA CHAGAS',i:'IC',t:1000.0,p:1}], fin_dia:4160.0, fin_mes:98261.49, top_fin_mes:[{n:'MARIA FERNANDA DOS SANTOS CRUZ',i:'MF',t:42484.49,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:42484.49}]},{n:'ISABELA CHAGAS',i:'IC',t:29796.0,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:29796.0}]},{n:'Larisse Ribeiro Dos Santos',i:'LR',t:25981.0,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:25981.0}]}], fin_bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:98261.49}], top_fin:[{n:'Larisse Ribeiro Dos Santos',i:'LR',t:2350.0}, {n:'MARIA FERNANDA DOS SANTOS CRUZ',i:'MF',t:1810.0}], metaAcess:5000, bf_meta:120000, bf_total:32469.99, bf_total_d27:16665.00, bf_total_d28:15804.99, bf_top:[{n:'Larisse Ribeiro Dos Santos',i:'LR',t:12839.99,p:10}, {n:'ISABELA CHAGAS',i:'IC',t:12495.0,p:11}, {n:'MARIA FERNANDA DOS SANTOS CRUZ',i:'MF',t:7135.0,p:6}], bf_acess_top:[{n:'Larisse Ribeiro Dos Santos',i:'LR',t:430.0,p:10}, {n:'ISABELA CHAGAS',i:'IC',t:260.0,p:11}, {n:'MARIA FERNANDA DOS SANTOS CRUZ',i:'MF',t:50.0,p:6}], bf_cautelar_top:[], bf_top_d27:[{n:'Larisse Ribeiro Dos Santos',i:'LR',t:6340.0,p:3}, {n:'MARIA FERNANDA DOS SANTOS CRUZ',i:'MF',t:5235.0,p:3}, {n:'ISABELA CHAGAS',i:'IC',t:5090.0,p:3}], bf_acess_top_d27:[{n:'Larisse Ribeiro Dos Santos',i:'LR',t:190.0,p:3}, {n:'ISABELA CHAGAS',i:'IC',t:140.0,p:3}, {n:'MARIA FERNANDA DOS SANTOS CRUZ',i:'MF',t:50.0,p:3}], bf_cautelar_top_d27:[], bf_top_d28:[{n:'ISABELA CHAGAS',i:'IC',t:7405.0,p:6}, {n:'Larisse Ribeiro Dos Santos',i:'LR',t:6499.99,p:5}, {n:'MARIA FERNANDA DOS SANTOS CRUZ',i:'MF',t:1900.0,p:1}], bf_acess_top_d28:[{n:'Larisse Ribeiro Dos Santos',i:'LR',t:240.0,p:5}, {n:'ISABELA CHAGAS',i:'IC',t:120.0,p:6}], bf_cautelar_top_d28:[],
@@ -9486,20 +9486,20 @@ const D360 = {
                 {n:'Isabela Chagas',i:'IC',t:180,ds:12,ult:'12/06'}
             ], dias:[{d:'01/06',ac:50,cel:5716},{d:'06/06',ac:1145,cel:57025},{d:'08/06',ac:230,cel:6300}]},
             cautelar:{protecao:{total:0},garantia:{total:927.0}},
-            top:[{n:'MARIA FERNANDA DOS SANTOS CRUZ',i:'MF',p:46,t:60064.49,ds:16,ult:'21/12'},
-                {n:'Larisse Ribeiro Dos Santos',i:'LR',p:48,t:50426.0,ds:25,ult:'21/12'},
-                {n:'ISABELA CHAGAS',i:'IC',p:39,t:45728.01,ds:37,ult:'21/12'}]},
-        moxuara:     { label:'Moxuara',            sigla:'MX', sub:'t1', meta:280000,  total:196462.99,  ped:164, cancel:0, agend:47, agendCount:47, agendFat:85940.99,  fat_dia:3150.0, agend_fat_dia:3150.0, acess_dia:150.0, dia_a_dia:{"1":14778.0,"2":14778.0,"4":26385.0,"5":42072.0,"6":50221.0,"9":72205.0,"10":75905.0,"11":76845.0,"14":111487.99,"16":124407.99,"17":142552.99,"18":145602.99,"19":178072.99,"20":193312.99,"21":196462.99}, acess_dia_top:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:150.0,p:1}], cautelar_dia:{total:0,top:[]}, top_dia:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:1650.0,p:1}, {n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:1500.0,p:1}], fin_dia:3150.0, fin_mes:101937.99, top_fin_mes:[{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:49493.99,bd:[{nm:'PayJoy',t:3000.0},{nm:'OdresCred',t:46493.99}]},{n:'Iasmim vitoria medeiros gaio',i:'IV',t:42746.0,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:42746.0}]},{n:'Liz Sophia Andrade Pereira',i:'LS',t:9698.0,bd:[{nm:'PayJoy',t:1500.0},{nm:'OdresCred',t:8198.0}]}], fin_bd:[{nm:'PayJoy',t:4500.0},{nm:'OdresCred',t:97437.99}], top_fin:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:1650.0}, {n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:1500.0}], metaAcess:17000, bf_meta:50000, bf_total:52837.99, bf_total_d27:23258.00, bf_total_d28:29579.99, bf_top:[{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:22100.0,p:13}, {n:'Iasmim vitoria medeiros gaio',i:'IV',t:19588.99,p:13}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:11109.0,p:10}, {n:'GABRIEL BARRETO PEREIRA',i:'GB',t:40.0,p:1}], bf_acess_top:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:1390.0,p:13}, {n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:1110.0,p:13}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:760.0,p:10}, {n:'GABRIEL BARRETO PEREIRA',i:'GB',t:40.0,p:1}], bf_cautelar_top:[], bf_top_d27:[{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:11200.0,p:1}, {n:'Iasmim vitoria medeiros gaio',i:'IV',t:7579.0,p:4}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:4439.0,p:1}, {n:'GABRIEL BARRETO PEREIRA',i:'GB',t:40.0,p:1}], bf_acess_top_d27:[{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:500.0}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:390.0,p:1}, {n:'Iasmim vitoria medeiros gaio',i:'IV',t:180.0,p:4}, {n:'GABRIEL BARRETO PEREIRA',i:'GB',t:40.0}], bf_cautelar_top_d27:[], bf_top_d28:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:12009.99,p:8}, {n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:10900.0,p:7}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:6670.0,p:6}], bf_acess_top_d28:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:1210.0,p:8}, {n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:610.0,p:7}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:370.0,p:6}], bf_cautelar_top_d28:[],
+            top:[{n:'MARIA FERNANDA DOS SANTOS CRUZ',i:'MF',p:46,t:60064.49,ds:17,ult:'22/12'},
+                {n:'Larisse Ribeiro Dos Santos',i:'LR',p:48,t:50426.0,ds:26,ult:'22/12'},
+                {n:'ISABELA CHAGAS',i:'IC',p:39,t:45728.01,ds:38,ult:'22/12'}]},
+        moxuara:     { label:'Moxuara',            sigla:'MX', sub:'t1', meta:280000,  total:196662.99,  ped:166, cancel:0, agend:47, agendCount:47, agendFat:85940.99,  fat_dia:3350.0, agend_fat_dia:3150.0, acess_dia:350.0, dia_a_dia:{"1":14778.0,"2":14778.0,"4":26385.0,"5":42072.0,"6":50221.0,"9":72205.0,"10":75905.0,"11":76845.0,"14":111487.99,"16":124407.99,"17":142552.99,"18":145602.99,"19":178072.99,"20":193312.99,"21":196662.99}, acess_dia_top:[{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:200.0,p:3}, {n:'Iasmim vitoria medeiros gaio',i:'IV',t:150.0,p:1}], cautelar_dia:{total:0,top:[]}, top_dia:[{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:1700.0,p:3}, {n:'Iasmim vitoria medeiros gaio',i:'IV',t:1650.0,p:1}], fin_dia:3150.0, fin_mes:101937.99, top_fin_mes:[{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:49493.99,bd:[{nm:'PayJoy',t:3000.0},{nm:'OdresCred',t:46493.99}]},{n:'Iasmim vitoria medeiros gaio',i:'IV',t:42746.0,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:42746.0}]},{n:'Liz Sophia Andrade Pereira',i:'LS',t:9698.0,bd:[{nm:'PayJoy',t:1500.0},{nm:'OdresCred',t:8198.0}]}], fin_bd:[{nm:'PayJoy',t:4500.0},{nm:'OdresCred',t:97437.99}], top_fin:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:1650.0}, {n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:1500.0}], metaAcess:17000, bf_meta:50000, bf_total:52837.99, bf_total_d27:23258.00, bf_total_d28:29579.99, bf_top:[{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:22100.0,p:13}, {n:'Iasmim vitoria medeiros gaio',i:'IV',t:19588.99,p:13}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:11109.0,p:10}, {n:'GABRIEL BARRETO PEREIRA',i:'GB',t:40.0,p:1}], bf_acess_top:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:1390.0,p:13}, {n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:1110.0,p:13}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:760.0,p:10}, {n:'GABRIEL BARRETO PEREIRA',i:'GB',t:40.0,p:1}], bf_cautelar_top:[], bf_top_d27:[{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:11200.0,p:1}, {n:'Iasmim vitoria medeiros gaio',i:'IV',t:7579.0,p:4}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:4439.0,p:1}, {n:'GABRIEL BARRETO PEREIRA',i:'GB',t:40.0,p:1}], bf_acess_top_d27:[{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:500.0}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:390.0,p:1}, {n:'Iasmim vitoria medeiros gaio',i:'IV',t:180.0,p:4}, {n:'GABRIEL BARRETO PEREIRA',i:'GB',t:40.0}], bf_cautelar_top_d27:[], bf_top_d28:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:12009.99,p:8}, {n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:10900.0,p:7}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:6670.0,p:6}], bf_acess_top_d28:[{n:'Iasmim vitoria medeiros gaio',i:'IV',t:1210.0,p:8}, {n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:610.0,p:7}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:370.0,p:6}], bf_cautelar_top_d28:[],
             agendamentos:{total:85940.99, fin:72340.99, fin_bd:[{nm:'PayJoy',t:2900.0},{nm:'OdresCred',t:69440.99}], top:[{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',t:43794.99,p:25}, {n:'Iasmim vitoria medeiros gaio',i:'IV',t:34648.0,p:18}, {n:'Liz Sophia Andrade Pereira',i:'LS',t:7498.0,p:4}]},
-            acessorios:{total:10270.0, top:[
+            acessorios:{total:10470.0, top:[
                 {n:'Khayllane de Almeida Ferreira',i:'KF',t:3495,ds:12,ult:'12/06'},
                 {n:'Gabriel Barreto Pereira',i:'GB',t:1140,ds:12,ult:'12/06'},
                 {n:'Luccas da Silva Medeiros Martins',i:'LS',t:1280,ds:12,ult:'12/06'},
                 {n:'Iasmim Vitoria Medeiros Gaio',i:'IG',t:1180,ds:12,ult:'12/06'}
             ], dias:[{d:'01/06',ac:380,cel:14400},{d:'06/06',ac:2860,cel:70428},{d:'07/06',ac:1520,cel:14100},{d:'08/06',ac:40,cel:6449}]},
             cautelar:{protecao:{total:1545.0},garantia:{total:0}},
-            top:[{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',p:89,t:113238.99,ds:19,ult:'21/12'},
-                {n:'Iasmim vitoria medeiros gaio',i:'IV',p:57,t:72636.0,ds:33,ult:'21/12'},
+            top:[{n:'KHAYLLANE DE ALMEIDA FERREIRA',i:'KD',p:91,t:113438.99,ds:20,ult:'22/12'},
+                {n:'Iasmim vitoria medeiros gaio',i:'IV',p:57,t:72636.0,ds:34,ult:'22/12'},
                 {n:'Liz Sophia Andrade Pereira',i:'LS',p:10,t:9998.0,ds:10,ult:'06/12'},
                 {n:'GABRIEL BARRETO PEREIRA',i:'GB',p:8,t:590.0,ds:5,ult:'21/12'}]},
         teixeira:    { label:'Teixeira de Freitas',sigla:'TX', sub:'t2', meta:210000,  total:180505.49,  ped:165,  cancel:0, agend:46, agendCount:46, agendFat:74708.75,  fat_dia:7680.0, agend_fat_dia:1360.0, acess_dia:175.0, dia_a_dia:{"1":10441.0,"2":17165.0,"4":31983.0,"5":41433.75,"6":41433.75,"9":73142.0,"10":89672.99,"11":91519.99,"14":123946.99,"16":139589.99,"17":158038.99,"18":166318.99,"19":172825.49,"20":172825.49,"21":180505.49}, acess_dia_top:[{n:'CARINE FERREIRA FRANCO',i:'CF',t:130.0,p:5}, {n:'AMANDA GOULART ANDRADE',i:'AG',t:45.0,p:1}], cautelar_dia:{total:0,top:[]}, top_dia:[{n:'CARINE FERREIRA FRANCO',i:'CF',t:6275.0,p:5}, {n:'Ana clara de Souza Oliveira',i:'AC',t:1360.0,p:1}, {n:'AMANDA GOULART ANDRADE',i:'AG',t:45.0,p:1}], fin_dia:3620.0, fin_mes:114866.49, top_fin_mes:[{n:'CARINE FERREIRA FRANCO',i:'CF',t:41700.0,bd:[{nm:'PayJoy',t:1350.0},{nm:'OdresCred',t:40350.0}]},{n:'AMANDA GOULART ANDRADE',i:'AG',t:33717.99,bd:[{nm:'PayJoy',t:6400.0},{nm:'OdresCred',t:27317.99}]},{n:'Ana clara de Souza Oliveira',i:'AC',t:19976.0,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:19976.0}]},{n:'CARLA SANTOS LUIZ',i:'CS',t:17972.5,bd:[{nm:'PayJoy',t:8650.0},{nm:'OdresCred',t:9322.5}]},{n:'ANDRESA SANTOS REIS',i:'AS',t:1500.0,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:1500.0}]}], fin_bd:[{nm:'PayJoy',t:16400.0},{nm:'OdresCred',t:98466.49}], top_fin:[{n:'CARINE FERREIRA FRANCO',i:'CF',t:2260.0}, {n:'Ana clara de Souza Oliveira',i:'AC',t:1360.0}], metaAcess:6000, bf_meta:50000, bf_total:31546.99, bf_total_d27:20136.99, bf_total_d28:11410.00, bf_top:[{n:'CARINE FERREIRA FRANCO',i:'CF',t:14087.0,p:12}, {n:'AMANDA GOULART ANDRADE',i:'AG',t:11179.99,p:8}, {n:'CARLA SANTOS LUIZ',i:'CS',t:6230.0,p:4}, {n:'WILGHYNER DE PADUA SOARES DE SOUZA',i:'WD',t:50.0,p:1}], bf_acess_top:[{n:'CARINE FERREIRA FRANCO',i:'CF',t:200.0,p:12}, {n:'AMANDA GOULART ANDRADE',i:'AG',t:180.0,p:8}, {n:'WILGHYNER DE PADUA SOARES DE SOUZA',i:'WD',t:50.0,p:1}, {n:'CARLA SANTOS LUIZ',i:'CS',t:40.0,p:4}], bf_cautelar_top:[], bf_top_d27:[{n:'CARINE FERREIRA FRANCO',i:'CF',t:8877.0,p:3}, {n:'AMANDA GOULART ANDRADE',i:'AG',t:6879.99,p:3}, {n:'CARLA SANTOS LUIZ',i:'CS',t:4380.0,p:3}], bf_acess_top_d27:[{n:'AMANDA GOULART ANDRADE',i:'AG',t:80.0,p:3}, {n:'CARINE FERREIRA FRANCO',i:'CF',t:65.0,p:3}, {n:'CARLA SANTOS LUIZ',i:'CS',t:40.0,p:3}], bf_cautelar_top_d27:[], bf_top_d28:[{n:'CARINE FERREIRA FRANCO',i:'CF',t:5210.0,p:5}, {n:'AMANDA GOULART ANDRADE',i:'AG',t:4300.0,p:2}, {n:'CARLA SANTOS LUIZ',i:'CS',t:1850.0,p:1}, {n:'WILGHYNER DE PADUA SOARES DE SOUZA',i:'WD',t:50.0,p:1}], bf_acess_top_d28:[{n:'CARINE FERREIRA FRANCO',i:'CF',t:135.0,p:5}, {n:'AMANDA GOULART ANDRADE',i:'AG',t:100.0,p:2}, {n:'WILGHYNER DE PADUA SOARES DE SOUZA',i:'WD',t:50.0,p:1}], bf_cautelar_top_d28:[],
@@ -9513,9 +9513,9 @@ const D360 = {
                 {n:'Beatriz Hellen Fagundes',i:'BH',t:350,ds:12,ult:'12/06'}
             ], dias:[{d:'01/06',ac:200,cel:11060},{d:'06/06',ac:1331,cel:43146},{d:'08/06',ac:160,cel:10100}]},
             cautelar:{protecao:{total:0},garantia:{total:2792.5}},
-            top:[{n:'CARINE FERREIRA FRANCO',i:'CF',p:82,t:78315.0,ds:25,ult:'21/12'},
-                {n:'AMANDA GOULART ANDRADE',i:'AG',p:43,t:50900.99,ds:24,ult:'21/12'},
-                {n:'Ana clara de Souza Oliveira',i:'AC',p:18,t:28028.0,ds:4,ult:'21/12'},
+            top:[{n:'CARINE FERREIRA FRANCO',i:'CF',p:82,t:78315.0,ds:26,ult:'22/12'},
+                {n:'AMANDA GOULART ANDRADE',i:'AG',p:43,t:50900.99,ds:25,ult:'22/12'},
+                {n:'Ana clara de Souza Oliveira',i:'AC',p:18,t:28028.0,ds:5,ult:'22/12'},
                 {n:'CARLA SANTOS LUIZ',i:'CS',p:21,t:21761.5,ds:30,ult:'09/12'},
                 {n:'ANDRESA SANTOS REIS',i:'AS',p:1,t:1500.0,ds:1,ult:'18/12'}]},
         laranjeiras: { label:'Laranjeiras',        sigla:'LJ', sub:'t2', meta:220000,  total:151075.66,ped:128,  cancel:0, agend:40, agendCount:40, agendFat:67598.97,   fat_dia:7322.7, agend_fat_dia:6030.0, acess_dia:325.0, dia_a_dia:{"1":13190.0,"2":19919.0,"4":37101.0,"5":48405.0,"6":48405.0,"9":72578.0,"10":82552.99,"11":85332.99,"14":107797.98,"16":122917.97,"17":128747.96,"18":128807.96,"19":143752.96,"20":143752.96,"21":151075.66}, acess_dia_top:[{n:'Steffany Oliveira França',i:'SO',t:205.0,p:6}, {n:'LÍDIA DA PENHA DIOGO',i:'LD',t:120.0,p:2}], cautelar_dia:{total:149.7,top:[{n:'Steffany Oliveira França',i:'SO',t:149.7}]}, top_dia:[{n:'Steffany Oliveira França',i:'SO',t:7202.7,p:6}, {n:'LÍDIA DA PENHA DIOGO',i:'LD',t:120.0,p:2}], fin_dia:6030.0, fin_mes:104597.97, top_fin_mes:[{n:'Steffany Oliveira França',i:'SO',t:39358.97,bd:[{nm:'PayJoy',t:3300.0},{nm:'OdresCred',t:36058.97}]},{n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:39089.0,bd:[{nm:'PayJoy',t:8500.0},{nm:'OdresCred',t:30589.0}]},{n:'LÍDIA DA PENHA DIOGO',i:'LD',t:26150.0,bd:[{nm:'PayJoy',t:1500.0},{nm:'OdresCred',t:24650.0}]}], fin_bd:[{nm:'PayJoy',t:13300.0},{nm:'OdresCred',t:91297.97}], top_fin:[{n:'Steffany Oliveira França',i:'SO',t:6030.0}], metaAcess:11000, bf_meta:42000, bf_total:40365.0, bf_total_d27:8715.00, bf_total_d28:31650.00, bf_top:[{n:'LÍDIA DA PENHA DIOGO',i:'LD',t:19970.0,p:15}, {n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:13330.0,p:10}, {n:'Steffany Oliveira França',i:'SO',t:7035.0,p:12}, {n:'jhennyfer eduarda rodrigues dos santos',i:'JE',t:30.0,p:1}], bf_acess_top:[{n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:850.0,p:10}, {n:'Steffany Oliveira França',i:'SO',t:535.0,p:12}, {n:'LÍDIA DA PENHA DIOGO',i:'LD',t:340.0,p:15}, {n:'jhennyfer eduarda rodrigues dos santos',i:'JE',t:30.0,p:1}], bf_cautelar_top:[], bf_top_d27:[{n:'LÍDIA DA PENHA DIOGO',i:'LD',t:3895.0,p:1}, {n:'Steffany Oliveira França',i:'SO',t:3290.0,p:2}, {n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:1500.0,p:1}, {n:'jhennyfer eduarda rodrigues dos santos',i:'JE',t:30.0,p:1}], bf_acess_top_d27:[{n:'Steffany Oliveira França',i:'SO',t:390.0,p:2}, {n:'LÍDIA DA PENHA DIOGO',i:'LD',t:250.0,p:1}, {n:'jhennyfer eduarda rodrigues dos santos',i:'JE',t:30.0}], bf_cautelar_top_d27:[], bf_top_d28:[{n:'LÍDIA DA PENHA DIOGO',i:'LD',t:16075.0,p:12}, {n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:11830.0,p:9}, {n:'Steffany Oliveira França',i:'SO',t:3745.0,p:7}], bf_acess_top_d28:[{n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:850.0,p:9}, {n:'Steffany Oliveira França',i:'SO',t:145.0,p:7}, {n:'LÍDIA DA PENHA DIOGO',i:'LD',t:90.0,p:12}], bf_cautelar_top_d28:[],
@@ -9528,8 +9528,8 @@ const D360 = {
             ], dias:[{d:'01/06',ac:80,cel:1800},{d:'06/06',ac:635,cel:34929},{d:'08/06',ac:265,cel:6754.25}]},
             cautelar:{protecao:{total:0},garantia:{total:449.7}},
             top:[{n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',p:36,t:50834.0,ds:17,ult:'14/12'},
-                {n:'Steffany Oliveira França',i:'SO',p:41,t:47586.67,ds:21,ult:'21/12'},
-                {n:'LÍDIA DA PENHA DIOGO',i:'LD',p:37,t:41570.0,ds:37,ult:'21/12'},
+                {n:'Steffany Oliveira França',i:'SO',p:41,t:47586.67,ds:22,ult:'22/12'},
+                {n:'LÍDIA DA PENHA DIOGO',i:'LD',p:37,t:41570.0,ds:38,ult:'22/12'},
                 {n:'jhennyfer eduarda rodrigues dos santos',i:'JE',p:14,t:11084.99,ds:4,ult:'11/12'}]},
         serra:       { label:'Serra',              sigla:'SR', sub:'t3', meta:350000,  total:266571.47, ped:236,  cancel:0, agend:66, agendCount:66, agendFat:124514.99,  fat_dia:4180.0, agend_fat_dia:2600.0, acess_dia:80.0, dia_a_dia:{"1":14520.0,"2":18490.0,"4":49818.99,"5":82078.99,"6":87208.98,"9":123693.98,"10":129128.98,"11":136188.98,"14":192983.97,"16":209068.97,"17":219688.97,"18":223138.97,"19":252931.47,"20":262391.47,"21":266571.47}, acess_dia_top:[{n:'Gabriel Moura Dos Reis',i:'GM',t:80.0,p:3}], cautelar_dia:{total:0,top:[]}, top_dia:[{n:'Gabriel Moura Dos Reis',i:'GM',t:2680.0,p:3}, {n:'Carlos Augusto Silva Falcão',i:'CA',t:1500.0,p:1}], fin_dia:2600.0, fin_mes:158524.0, top_fin_mes:[{n:'Gabriel Moura Dos Reis',i:'GM',t:85115.0,bd:[{nm:'PayJoy',t:5900.0},{nm:'OdresCred',t:79215.0}]},{n:'Carlos Augusto Silva Falcão',i:'CA',t:73409.0,bd:[{nm:'PayJoy',t:5950.0},{nm:'OdresCred',t:67459.0}]}], fin_bd:[{nm:'PayJoy',t:11850.0},{nm:'OdresCred',t:146674.0}], top_fin:[{n:'Gabriel Moura Dos Reis',i:'GM',t:2600.0}], metaAcess:41000, bf_meta:60000, bf_total:77788.99, bf_total_d27:21300.00, bf_total_d28:56488.99, bf_top:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:50069.99,p:29}, {n:'Gabriel Moura Dos Reis',i:'GM',t:13679.0,p:8}, {n:'LUIZ GUSTAVO',i:'LG',t:14040.0,p:2}], bf_acess_top:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:5019.99,p:29}, {n:'Gabriel Moura Dos Reis',i:'GM',t:1535.56,p:8}, {n:'LUIZ GUSTAVO',i:'LG',t:40.0,p:1}], bf_cautelar_top:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:540.0}], bf_top_d27:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:19360.0,p:4}, {n:'Gabriel Moura Dos Reis',i:'GM',t:1900.0,p:2}, {n:'LUIZ GUSTAVO',i:'LG',t:40.0,p:2}], bf_acess_top_d27:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:1700.0,p:4}, {n:'Gabriel Moura Dos Reis',i:'GM',t:275.56,p:2}, {n:'LUIZ GUSTAVO',i:'LG',t:40.0}], bf_cautelar_top_d27:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:240.0}], bf_top_d28:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:30709.99,p:16}, {n:'Gabriel Moura Dos Reis',i:'GM',t:11779.0,p:6}, {n:'LUIZ GUSTAVO',i:'LG',t:14000.0,p:1}], bf_acess_top_d28:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:3319.99,p:16}, {n:'Gabriel Moura Dos Reis',i:'GM',t:1260.0,p:6}], bf_cautelar_top_d28:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:300.0}],
             agendamentos:{total:124514.99, fin:116735.0, fin_bd:[{nm:'PayJoy',t:10350.0},{nm:'OdresCred',t:106385.0}], top:[{n:'Gabriel Moura Dos Reis',i:'GM',t:74199.99,p:38}, {n:'Carlos Augusto Silva Falcão',i:'CA',t:48445.0,p:26}, {n:'LUIZ GUSTAVO',i:'LG',t:1870.0,p:2}]},
@@ -9539,8 +9539,8 @@ const D360 = {
                 {n:'Luiz Henrique Viana da Rocha',i:'LH',t:710,ds:12,ult:'12/06'}
             ], dias:[{d:'01/06',ac:190,cel:0},{d:'06/06',ac:1870,cel:34506.50},{d:'07/06',ac:770,cel:8399},{d:'08/06',ac:550,cel:6299}]},
             cautelar:{protecao:{total:330.0},garantia:{total:1207.5}},
-            top:[{n:'Carlos Augusto Silva Falcão',i:'CA',p:109,t:139936.5,ds:38,ult:'21/12'},
-                {n:'Gabriel Moura Dos Reis',i:'GM',p:80,t:115174.98,ds:42,ult:'21/12'},
+            top:[{n:'Carlos Augusto Silva Falcão',i:'CA',p:109,t:139936.5,ds:39,ult:'22/12'},
+                {n:'Gabriel Moura Dos Reis',i:'GM',p:80,t:115174.98,ds:43,ult:'22/12'},
                 {n:'LUIZ HENRIQUE VIANA DA ROCHA',i:'LH',p:25,t:4480.0,ds:7,ult:'21/12'},
                 {n:'LUIZ GUSTAVO',i:'LG',p:20,t:4079.99,ds:13,ult:'20/12'},
                 {n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',p:2,t:2900.0}]},
@@ -9551,11 +9551,11 @@ const D360 = {
                 {n:'Natalia Rocha Leonel',i:'NL',t:820,ds:12,ult:'12/06'}
             ], dias:[{d:'01/06',ac:80,cel:3150},{d:'06/06',ac:760,cel:23220},{d:'08/06',ac:260,cel:7397}]},
             cautelar:{protecao:{total:1260.0},garantia:{total:4183.95}},
-            top:[{n:'NATALIA ROCHA LEONEL',i:'NR',p:58,t:58775.14,ds:18,ult:'21/12'},
-                {n:'Wenderson Pereira Rocha',i:'WP',p:43,t:44807.3,ds:21,ult:'21/12'},
-                {n:'Juliana Pereira do Nascimento',i:'JP',p:29,t:38520.45,ds:7,ult:'21/12'},
-                {n:'RAYCA MENDES MORAIS',i:'RM',p:31,t:27866.79,ds:18,ult:'21/12'},
-                {n:'Isabely Andrade Araujo',i:'IA',p:26,t:24979.51,ds:15,ult:'21/12'}]},
+            top:[{n:'NATALIA ROCHA LEONEL',i:'NR',p:58,t:58775.14,ds:19,ult:'22/12'},
+                {n:'Wenderson Pereira Rocha',i:'WP',p:43,t:44807.3,ds:22,ult:'22/12'},
+                {n:'Juliana Pereira do Nascimento',i:'JP',p:29,t:38520.45,ds:8,ult:'22/12'},
+                {n:'RAYCA MENDES MORAIS',i:'RM',p:31,t:27866.79,ds:19,ult:'22/12'},
+                {n:'Isabely Andrade Araujo',i:'IA',p:26,t:24979.51,ds:16,ult:'22/12'}]},
         montserrat:  { label:'Montserrat',         sigla:'MT', sub:'t3', meta:210000,  bf_meta:50000, bf_total:19358.99, bf_total_d27:2049.99, bf_total_d28:17309.00, bf_top:[{n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:7459.0,p:9}, {n:'ADRIANO JEREMIAS CARDOSO MONTEIRO',i:'AJ',t:5540.0,p:10}, {n:'ANDRESA SANTOS REIS',i:'AS',t:3489.99,p:9}, {n:'JOAQUIN EMILIANO RODRIGO',i:'JE',t:2830.0,p:6}, {n:'Daniel Sobrinho Sales',i:'DS',t:40.0,p:1}], bf_acess_top:[{n:'ANDRESA SANTOS REIS',i:'AS',t:790.0,p:9}, {n:'JOAQUIN EMILIANO RODRIGO',i:'JE',t:650.0,p:6}, {n:'ADRIANO JEREMIAS CARDOSO MONTEIRO',i:'AJ',t:640.0,p:10}, {n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:360.0,p:9}, {n:'Daniel Sobrinho Sales',i:'DS',t:40.0,p:1}], bf_cautelar_top:[], bf_top_d27:[{n:'ANDRESA SANTOS REIS',i:'AS',t:1489.99,p:3}, {n:'JOAQUIN EMILIANO RODRIGO',i:'JE',t:460.0,p:6}, {n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:100.0,p:9}], bf_acess_top_d27:[{n:'ANDRESA SANTOS REIS',i:'AS',t:590.0,p:3}, {n:'JOAQUIN EMILIANO RODRIGO',i:'JE',t:460.0}, {n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:100.0}], bf_cautelar_top_d27:[], bf_top_d28:[{n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:7359.0,p:8}, {n:'ADRIANO JEREMIAS CARDOSO MONTEIRO',i:'AJ',t:5540.0,p:10}, {n:'JOAQUIN EMILIANO RODRIGO',i:'JE',t:2370.0,p:3}, {n:'ANDRESA SANTOS REIS',i:'AS',t:2000.0,p:3}, {n:'Daniel Sobrinho Sales',i:'DS',t:40.0,p:1}], bf_acess_top_d28:[{n:'ADRIANO JEREMIAS CARDOSO MONTEIRO',i:'AJ',t:640.0,p:10}, {n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:260.0,p:8}, {n:'ANDRESA SANTOS REIS',i:'AS',t:200.0,p:3}, {n:'JOAQUIN EMILIANO RODRIGO',i:'JE',t:190.0,p:3}, {n:'Daniel Sobrinho Sales',i:'DS',t:40.0,p:1}], bf_cautelar_top_d28:[], total:225106.96,  ped:261,  cancel:0, agend:48, agendCount:48, agendFat:88118.99,  fat_dia:12320.0, agend_fat_dia:3840.0, acess_dia:1500.0, dia_a_dia:{"1":8260.0,"2":16260.0,"4":38294.99,"5":53314.99,"6":55744.99,"9":71668.99,"10":73738.99,"11":85961.98,"14":138881.97,"16":153931.96,"17":168496.96,"18":173616.96,"19":211001.96,"20":212786.96,"21":225106.96}, acess_dia_top:[{n:'Aron Mendonça Pereira',i:'AM',t:1250.0,p:10}, {n:'JOAQUIN EMILIANO RODRIGO',i:'JE',t:140.0,p:1}, {n:'ADRIANO JEREMIAS CARDOSO MONTEIRO',i:'AJ',t:110.0,p:2}], cautelar_dia:{total:0,top:[]}, top_dia:[{n:'Aron Mendonça Pereira',i:'AM',t:9870.0,p:10}, {n:'ADRIANO JEREMIAS CARDOSO MONTEIRO',i:'AJ',t:2310.0,p:2}, {n:'JOAQUIN EMILIANO RODRIGO',i:'JE',t:140.0,p:1}], fin_dia:10040.0, fin_mes:124817.98, top_fin_mes:[{n:'Aron Mendonça Pereira',i:'AM',t:35530.0,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:35530.0}]},{n:'ANDRESA SANTOS REIS',i:'AS',t:25180.0,bd:[{nm:'PayJoy',t:4900.0},{nm:'OdresCred',t:20280.0}]},{n:'Daniel Sobrinho Sales',i:'DS',t:19378.99,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:19378.99}]},{n:'Bruno Dell Agnolo',i:'BD',t:15009.0,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:15009.0}]},{n:'JOAQUIN EMILIANO RODRIGO',i:'JE',t:12520.0,bd:[{nm:'PayJoy',t:1540.0},{nm:'OdresCred',t:10980.0}]},{n:'ADRIANO JEREMIAS CARDOSO MONTEIRO',i:'AJ',t:11299.99,bd:[{nm:'PayJoy',t:1400.0},{nm:'OdresCred',t:9899.99}]},{n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:5900.0,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:5900.0}]}], fin_bd:[{nm:'PayJoy',t:7840.0},{nm:'OdresCred',t:116977.98}], top_fin:[{n:'Aron Mendonça Pereira',i:'AM',t:7840.0}, {n:'ADRIANO JEREMIAS CARDOSO MONTEIRO',i:'AJ',t:2200.0}], metaAcess:18000,
             agendamentos:{total:88118.99, fin:74778.99, fin_bd:[{nm:'PayJoy',t:6040.0},{nm:'OdresCred',t:68738.99}], top:[{n:'Aron Mendonça Pereira',i:'AM',t:25740.0,p:13}, {n:'Daniel Sobrinho Sales',i:'DS',t:18098.99,p:9}, {n:'ANDRESA SANTOS REIS',i:'AS',t:17080.0,p:11}, {n:'JOAQUIN EMILIANO RODRIGO',i:'JE',t:9670.0,p:5}, {n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:6100.0,p:4}, {n:'Bruno Dell Agnolo',i:'BD',t:5730.0,p:3}, {n:'ADRIANO JEREMIAS CARDOSO MONTEIRO',i:'AJ',t:5700.0,p:3}]},
             acessorios:{total:24840.0, top:[
@@ -9564,37 +9564,37 @@ const D360 = {
                 {n:'Vinicius de Almeida Medeiros Vargas',i:'VA',t:2030,ds:12,ult:'12/06'}
             ], dias:[{d:'01/06',ac:590,cel:3198},{d:'06/06',ac:3670,cel:20308},{d:'07/06',ac:490,cel:7100},{d:'08/06',ac:150,cel:1699}]},
             cautelar:{protecao:{total:0},garantia:{total:1095.0}},
-            top:[{n:'Aron Mendonça Pereira',i:'AM',p:43,t:53625.0,ds:6,ult:'21/12'},
+            top:[{n:'Aron Mendonça Pereira',i:'AM',p:43,t:53625.0,ds:7,ult:'22/12'},
                 {n:'Daniel Sobrinho Sales',i:'DS',p:51,t:42752.98,ds:16,ult:'21/12'},
-                {n:'JOAQUIN EMILIANO RODRIGO',i:'JE',p:65,t:33209.99,ds:46,ult:'21/12'},
+                {n:'JOAQUIN EMILIANO RODRIGO',i:'JE',p:65,t:33209.99,ds:47,ult:'22/12'},
                 {n:'ANDRESA SANTOS REIS',i:'AS',p:29,t:31680.0,ds:17,ult:'14/12'},
                 {n:'Bruno Dell Agnolo',i:'BD',p:23,t:29874.0,ds:2,ult:'14/12'},
-                {n:'ADRIANO JEREMIAS CARDOSO MONTEIRO',i:'AJ',p:41,t:25594.99,ds:35,ult:'21/12'},
+                {n:'ADRIANO JEREMIAS CARDOSO MONTEIRO',i:'AJ',p:41,t:25594.99,ds:36,ult:'22/12'},
                 {n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',p:9,t:8370.0,ds:2,ult:'06/12'}]},
         praiadacosta:{ label:'Praia da Costa',     sigla:'PC', sub:'t2', meta:100000,  total:92258.64,  ped:91,  cancel:0, agend:38, agendCount:38, agendFat:66115.14,  fat_dia:6547.0, agend_fat_dia:2507.0, acess_dia:90.0, dia_a_dia:{"1":6335.0,"2":14338.0,"4":25432.99,"5":30292.99,"6":34552.99,"9":46434.64,"10":47933.64,"11":50783.64,"14":70023.64,"16":70741.64,"17":74891.64,"18":76166.64,"19":83961.64,"20":85711.64,"21":92258.64}, acess_dia_top:[{n:'ADRIEL SILVA DE OLIVEIRA',i:'AS',t:50.0,p:2}, {n:'Nycolly Calazans Paulo',i:'NC',t:40.0,p:2}], cautelar_dia:{total:0,top:[]}, top_dia:[{n:'stefany santiago rocha',i:'SS',t:2507.0,p:1}, {n:'ADRIEL SILVA DE OLIVEIRA',i:'AS',t:2100.0,p:2}, {n:'Nycolly Calazans Paulo',i:'NC',t:1940.0,p:2}], fin_dia:6457.0, fin_mes:84030.14, top_fin_mes:[{n:'ADRIEL SILVA DE OLIVEIRA',i:'AS',t:34906.5,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:34906.5}]},{n:'Nycolly Calazans Paulo',i:'NC',t:24219.99,bd:[{nm:'PayJoy',t:3690.0},{nm:'OdresCred',t:20529.99}]},{n:'stefany santiago rocha',i:'SS',t:23003.65,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:23003.65}]},{n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:1900.0,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:1900.0}]}], fin_bd:[{nm:'PayJoy',t:3690.0},{nm:'OdresCred',t:80340.14}], top_fin:[{n:'stefany santiago rocha',i:'SS',t:2507.0}, {n:'ADRIEL SILVA DE OLIVEIRA',i:'AS',t:2050.0}, {n:'Nycolly Calazans Paulo',i:'NC',t:1900.0}], metaAcess:5000, bf_meta:8000, bf_total:16810.0, bf_total_d27:1570.00, bf_total_d28:15240.00, bf_top:[{n:'Nycolly Calazans Paulo',i:'NC',t:12615.0,p:8}, {n:'stefany santiago rocha',i:'SS',t:4195.0,p:5}], bf_acess_top:[{n:'stefany santiago rocha',i:'SS',t:210.0,p:5}, {n:'Nycolly Calazans Paulo',i:'NC',t:50.0,p:8}], bf_cautelar_top:[], bf_top_d27:[{n:'Nycolly Calazans Paulo',i:'NC',t:1450.0,p:1}, {n:'stefany santiago rocha',i:'SS',t:120.0,p:5}], bf_acess_top_d27:[{n:'stefany santiago rocha',i:'SS',t:120.0}, {n:'Nycolly Calazans Paulo',i:'NC',t:50.0,p:1}], bf_cautelar_top_d27:[], bf_top_d28:[{n:'Nycolly Calazans Paulo',i:'NC',t:11165.0,p:6}, {n:'stefany santiago rocha',i:'SS',t:4075.0,p:4}], bf_acess_top_d28:[{n:'stefany santiago rocha',i:'SS',t:90.0,p:4}], bf_cautelar_top_d28:[],
             agendamentos:{total:66115.14, fin:62607.64, fin_bd:[{nm:'PayJoy',t:3690.0},{nm:'OdresCred',t:58917.64}], top:[{n:'ADRIEL SILVA DE OLIVEIRA',i:'AS',t:24091.5,p:16}, {n:'Nycolly Calazans Paulo',i:'NC',t:22319.99,p:12}, {n:'stefany santiago rocha',i:'SS',t:17803.65,p:9}, {n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:1900.0,p:1}]},
             acessorios:{total:7822.67, top:[], dias:[]},
             cautelar:{protecao:{total:0},garantia:{total:0}},
-            top:[{n:'ADRIEL SILVA DE OLIVEIRA',i:'AS',p:42,t:41079.0,ds:20,ult:'21/12'},
-                {n:'Nycolly Calazans Paulo',i:'NC',p:22,t:25029.99,ds:7,ult:'21/12'},
-                {n:'stefany santiago rocha',i:'SS',p:26,t:24249.65,ds:13,ult:'21/12'},
+            top:[{n:'ADRIEL SILVA DE OLIVEIRA',i:'AS',p:42,t:41079.0,ds:21,ult:'22/12'},
+                {n:'Nycolly Calazans Paulo',i:'NC',p:22,t:25029.99,ds:8,ult:'22/12'},
+                {n:'stefany santiago rocha',i:'SS',p:26,t:24249.65,ds:14,ult:'22/12'},
                 {n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',p:1,t:1900.0}]},
-        vilavelha:   { label:'Vila Velha',         sigla:'VV', sub:'ind', meta:250000, total:35253.0, ped:55, cancel:0, agend:1, agendCount:1, agendFat:1900.0, fat_dia:1230.0, agend_fat_dia:0, acess_dia:1230.0, dia_a_dia:{"18":2045.0,"19":23533.0,"20":34023.0,"21":35253.0}, acess_dia_top:[{n:'AFRÂNIO SOARES DE OLIVEIRA JÚNIOR',i:'AS',t:570.0,p:4}, {n:'Bruno Dell Agnolo',i:'BD',t:370.0,p:2}, {n:'CLAUDENIO RAMOS DOS SANTOS JUNIOR',i:'CR',t:220.0,p:1}, {n:'Alex Santos de Oliveira Júnior',i:'AS',t:70.0,p:1}], cautelar_dia:{total:0,top:[]}, top_dia:[{n:'AFRÂNIO SOARES DE OLIVEIRA JÚNIOR',i:'AS',t:570.0,p:4}, {n:'Bruno Dell Agnolo',i:'BD',t:370.0,p:2}, {n:'CLAUDENIO RAMOS DOS SANTOS JUNIOR',i:'CR',t:220.0,p:1}, {n:'Alex Santos de Oliveira Júnior',i:'AS',t:70.0,p:1}], fin_dia:0, fin_mes:7740.0, top_fin_mes:[{n:'Alex Santos de Oliveira Júnior',i:'AS',t:5640.0,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:5640.0}]},{n:'Bruno Dell Agnolo',i:'BD',t:2100.0,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:2100.0}]}], fin_bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:7740.0}], top_fin:[], metaAcess:10000,
+        vilavelha:   { label:'Vila Velha',         sigla:'VV', sub:'ind', meta:250000, total:35443.0, ped:56, cancel:0, agend:1, agendCount:1, agendFat:1900.0, fat_dia:1420.0, agend_fat_dia:0, acess_dia:1420.0, dia_a_dia:{"18":2045.0,"19":23533.0,"20":34023.0,"21":35443.0}, acess_dia_top:[{n:'AFRÂNIO SOARES DE OLIVEIRA JÚNIOR',i:'AS',t:570.0,p:4}, {n:'Bruno Dell Agnolo',i:'BD',t:560.0,p:3}, {n:'CLAUDENIO RAMOS DOS SANTOS JUNIOR',i:'CR',t:220.0,p:1}, {n:'Alex Santos de Oliveira Júnior',i:'AS',t:70.0,p:1}], cautelar_dia:{total:0,top:[]}, top_dia:[{n:'AFRÂNIO SOARES DE OLIVEIRA JÚNIOR',i:'AS',t:570.0,p:4}, {n:'Bruno Dell Agnolo',i:'BD',t:560.0,p:3}, {n:'CLAUDENIO RAMOS DOS SANTOS JUNIOR',i:'CR',t:220.0,p:1}, {n:'Alex Santos de Oliveira Júnior',i:'AS',t:70.0,p:1}], fin_dia:0, fin_mes:7740.0, top_fin_mes:[{n:'Alex Santos de Oliveira Júnior',i:'AS',t:5640.0,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:5640.0}]},{n:'Bruno Dell Agnolo',i:'BD',t:2100.0,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:2100.0}]}], fin_bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:7740.0}], top_fin:[], metaAcess:10000,
             agendamentos:{total:1900.0, fin:0, fin_bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:0}], top:[{n:'AFRÂNIO SOARES DE OLIVEIRA JÚNIOR',i:'AS',t:1900.0,p:1}]},
-            acessorios:{total:4655.0, top:[], dias:[]},
+            acessorios:{total:4845.0, top:[], dias:[]},
             cautelar:{protecao:{total:1164.0},garantia:{total:1005.0}},
-            top:[{n:'Alex Santos de Oliveira Júnior',i:'AS',p:18,t:15449.0,ds:4,ult:'21/12'},
-                {n:'Bruno Dell Agnolo',i:'BD',p:19,t:11859.0,ds:3,ult:'21/12'},
-                {n:'AFRÂNIO SOARES DE OLIVEIRA JÚNIOR',i:'AS',p:14,t:5435.0,ds:3,ult:'21/12'},
-                {n:'CLAUDENIO RAMOS DOS SANTOS JUNIOR',i:'CR',p:4,t:2510.0,ds:4,ult:'21/12'}]},
+            top:[{n:'Alex Santos de Oliveira Júnior',i:'AS',p:18,t:15449.0,ds:5,ult:'22/12'},
+                {n:'Bruno Dell Agnolo',i:'BD',p:20,t:12049.0,ds:4,ult:'22/12'},
+                {n:'AFRÂNIO SOARES DE OLIVEIRA JÚNIOR',i:'AS',p:14,t:5435.0,ds:4,ult:'22/12'},
+                {n:'CLAUDENIO RAMOS DOS SANTOS JUNIOR',i:'CR',p:4,t:2510.0,ds:5,ult:'22/12'}]},
         eunapolis:   { label:'Eunápolis',          sigla:'EN', sub:'ind', meta:210000, total:217191.82, ped:187, cancel:0, agend:59, agendCount:59, agendFat:95155.79, fat_dia:12570.0, agend_fat_dia:3600.0, acess_dia:370.0, dia_a_dia:{"1":7780.0,"2":17818.0,"4":43108.99,"5":58986.99,"6":58986.99,"9":102558.87,"10":116563.87,"11":120443.87,"14":155972.83,"16":167451.83,"17":182361.82,"18":188561.82,"19":204621.82,"20":204621.82,"21":217191.82}, acess_dia_top:[{n:'ALINE RODRIGUES ROCHA',i:'AR',t:240.0,p:3}, {n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:90.0,p:5}, {n:'Beatriz Viana Spindola',i:'BV',t:40.0,p:3}], cautelar_dia:{total:0,top:[]}, top_dia:[{n:'ALINE RODRIGUES ROCHA',i:'AR',t:5040.0,p:3}, {n:'Beatriz Viana Spindola',i:'BV',t:3840.0,p:3}, {n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:3690.0,p:5}], fin_dia:9740.0, fin_mes:136594.92, top_fin_mes:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:89740.93,bd:[{nm:'PayJoy',t:5300.0},{nm:'OdresCred',t:84440.93}]},{n:'ALINE RODRIGUES ROCHA',i:'AR',t:27775.99,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:27775.99}]},{n:'Aline vieira Mota Santos',i:'AV',t:11958.0,bd:[{nm:'PayJoy',t:1500.0},{nm:'OdresCred',t:10458.0}]},{n:'Beatriz Viana Spindola',i:'BV',t:7120.0,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:7120.0}]}], fin_bd:[{nm:'PayJoy',t:6800.0},{nm:'OdresCred',t:129794.92}], top_fin:[{n:'ALINE RODRIGUES ROCHA',i:'AR',t:3840.0}, {n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:3600.0}, {n:'Beatriz Viana Spindola',i:'BV',t:2300.0}], metaAcess:14000, bf_meta:40000, bf_total:37809.96, bf_total_d27:12299.98, bf_total_d28:25509.98, bf_top:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:15679.98,p:14}, {n:'Aline vieira Mota Santos',i:'AV',t:10989.98,p:8}, {n:'ALINE RODRIGUES ROCHA',i:'AR',t:9390.0,p:6}, {n:'REINAN DOS SANTOS PACHECO',i:'RD',t:1750.0,p:1}], bf_acess_top:[{n:'ALINE RODRIGUES ROCHA',i:'AR',t:440.0,p:6}, {n:'Aline vieira Mota Santos',i:'AV',t:275.0,p:8}, {n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:180.0,p:14}], bf_cautelar_top:[{n:'Aline vieira Mota Santos',i:'AV',t:315.0}], bf_top_d27:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:11299.98,p:6}, {n:'Aline vieira Mota Santos',i:'AV',t:1000.0,p:1}], bf_acess_top_d27:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:100.0,p:6}], bf_cautelar_top_d27:[], bf_top_d28:[{n:'Aline vieira Mota Santos',i:'AV',t:9989.98,p:7}, {n:'ALINE RODRIGUES ROCHA',i:'AR',t:9390.0,p:6}, {n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:4380.0,p:6}, {n:'REINAN DOS SANTOS PACHECO',i:'RD',t:1750.0,p:1}], bf_acess_top_d28:[{n:'ALINE RODRIGUES ROCHA',i:'AR',t:440.0,p:6}, {n:'Aline vieira Mota Santos',i:'AV',t:275.0,p:7}, {n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:80.0,p:6}], bf_cautelar_top_d28:[{n:'Aline vieira Mota Santos',i:'AV',t:315.0}],
             agendamentos:{total:95155.79, fin:81771.94, fin_bd:[{nm:'PayJoy',t:1300.0},{nm:'OdresCred',t:80471.94}], top:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',t:89225.79,p:56}, {n:'ALINE RODRIGUES ROCHA',i:'AR',t:4130.0,p:2}, {n:'Aline vieira Mota Santos',i:'AV',t:1800.0,p:1}]},
             acessorios:{total:10470.2, top:[], dias:[]},
             cautelar:{protecao:{total:1110.0},garantia:{total:1367.7}},
-            top:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',p:96,t:112529.78,ds:26,ult:'21/12'},
-                {n:'ALINE RODRIGUES ROCHA',i:'AR',p:45,t:52478.99,ds:18,ult:'21/12'},
+            top:[{n:'MIKAELLE SANTOS VIRGENS',i:'MS',p:96,t:112529.78,ds:27,ult:'22/12'},
+                {n:'ALINE RODRIGUES ROCHA',i:'AR',p:45,t:52478.99,ds:19,ult:'22/12'},
                 {n:'Aline vieira Mota Santos',i:'AV',p:31,t:37983.05,ds:21,ult:'20/12'},
-                {n:'Beatriz Viana Spindola',i:'BV',p:12,t:13280.0,ds:5,ult:'21/12'},
+                {n:'Beatriz Viana Spindola',i:'BV',p:12,t:13280.0,ds:6,ult:'22/12'},
                 {n:'REINAN DOS SANTOS PACHECO',i:'RD',p:3,t:920.0,ds:2,ult:'11/12'}]},
     }
 };
