@@ -3722,7 +3722,7 @@
               <span style="font-size:2rem;">🏍️</span>
               <div>
                 <div style="font-size:1.1rem;font-weight:800;color:#93c5fd;letter-spacing:.04em;">MOTOROLA DEFY</div>
-                <div style="font-size:.7rem;color:#64748b;margin-top:.1rem;" id="_defy-sub">Apuração de Vendas · Meta: 100 unidades</div>
+                <div style="font-size:.7rem;color:#64748b;margin-top:.1rem;" id="_defy-sub">Apuração de Vendas · Meta: 200 unidades</div>
               </div>
             </div>
             <div id="_defy-body"></div>
@@ -3783,13 +3783,13 @@
                 raw = defyDoc.data();
               }
               _defyCached = raw;
-              document.getElementById('_defy-sub').textContent = 'Apuração de Vendas · ' + mes.label + ' · Meta: 100 unidades';
+              document.getElementById('_defy-sub').textContent = 'Apuração de Vendas · ' + mes.label + ' · Meta: 200 unidades';
               const est = raw.estoque || {};
               const estLoja = est.porLoja || {};
               const stores = raw.stores || {};
               const allSellers = (raw.sellers || []).slice();
               let totalUnits = raw.totalUnits || 0;
-              const GOAL = 100, daysInMonth = mes.dias;
+              const GOAL = 200, daysInMonth = mes.dias;
               const todayKey = new Date(Date.now() - 3*3600*1000).toISOString().slice(0,10);
               const vendidasHoje = (raw.diaResumo || {})[todayKey] || 0;
               const daysElapsed = new Date(Date.now() - 3*3600*1000).getUTCDate();
