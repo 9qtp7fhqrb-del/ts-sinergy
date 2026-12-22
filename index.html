@@ -1203,6 +1203,7 @@
                     <optgroup label="🚀 Expansão">
                         <option value="eunapolis">Eunápolis</option>
                         <option value="vila-velha">Vila Velha</option>
+                        <option value="tiangua">Tianguá</option>
                     </optgroup>
                 </select>
             </div>
@@ -3461,7 +3462,7 @@
           var _x1Gers = {
             barreiras:'Daniela', itabuna:'Reinan', moxuara:'Gabriel',
             serra:'Luiz Gustavo', montserrat:'Arthur', laranjeiras:'Jhenyfer',
-            cariacica:'Ana Carolina', saomateus:'Wilghyner', teixeira:'Ana Clara', vilavelha:'Ramos', linhares:'Wesley'
+            cariacica:'Ana Carolina', saomateus:'Wilghyner', teixeira:'Ana Clara', vilavelha:'Ramos', tiangua:'Carlos', linhares:'Wesley'
           };
           var _x1WinMsg = [
             'Máquina! Não dê chance pro adversário respirar 🔥',
@@ -3743,20 +3744,20 @@
             'MONTSERRAT':'montserrat','ODRES MONTSERRAT':'montserrat',
             'LINHARES':'linhares','ODRES LINHARES':'linhares',
             'EUNAPOLIS':'eunapolis','EUNÁPOLIS':'eunapolis','ODRES EUNAPOLIS':'eunapolis','ODRES EUNÁPOLIS':'eunapolis',
-            'VILA VELHA':'vilavelha','ODRES VILA VELHA':'vilavelha',
+            'VILA VELHA':'vilavelha','ODRES VILA VELHA':'vilavelha','TIANGUA':'tiangua','TIANGUÁ':'tiangua','ODRES TIANGUÁ':'tiangua',
           };
           const _DLB = {
             cariacica:'Cariacica',itabuna:'Itabuna',moxuara:'Moxuara',
             praiadacosta:'Praia da Costa',barreiras:'Barreiras',laranjeiras:'Laranjeiras',teixeira:'Teixeira de Freitas',
-            saomateus:'São Mateus',serra:'Serra',montserrat:'Montserrat',linhares:'Linhares',eunapolis:'Eunápolis',vilavelha:'Vila Velha',
+            saomateus:'São Mateus',serra:'Serra',montserrat:'Montserrat',linhares:'Linhares',eunapolis:'Eunápolis',vilavelha:'Vila Velha',tiangua:'Tianguá',
           };
           const _DSN = [
             {key:'t1',name:'T1 — VAGO',lojas:['cariacica','itabuna','moxuara']},
             {key:'t2',name:'T2 — Adriel',lojas:['praiadacosta','barreiras','laranjeiras','teixeira']},
             {key:'t3',name:'T3 — Arthur',lojas:['saomateus','serra','montserrat','linhares']},
-            {key:'ind',name:'Expansão',lojas:['eunapolis','vilavelha']},
+            {key:'ind',name:'Expansão',lojas:['eunapolis','vilavelha','tiangua']},
           ];
-          const _DORDER = ['cariacica','itabuna','moxuara','praiadacosta','barreiras','laranjeiras','teixeira','saomateus','serra','montserrat','linhares','eunapolis','vilavelha'];
+          const _DORDER = ['cariacica','itabuna','moxuara','praiadacosta','barreiras','laranjeiras','teixeira','saomateus','serra','montserrat','linhares','eunapolis','vilavelha','tiangua'];
 
           let _defyCached = null; // dados carregados — evita re-fetch ao voltar
 
@@ -3939,7 +3940,7 @@
               byStore[loja].sellers.push({ nome, units });
             }
             const sorted = Object.entries(byStore).sort((a,b) => b[1].units - a[1].units);
-            const _DLB_local = {cariacica:'Cariacica',itabuna:'Itabuna',moxuara:'Moxuara',praiadacosta:'Praia da Costa',barreiras:'Barreiras',teixeira:'Teixeira',laranjeiras:'Laranjeiras',saomateus:'São Mateus',serra:'Serra',linhares:'Linhares',montserrat:'Montserrat',eunapolis:'Eunápolis',vilavelha:'Vila Velha'};
+            const _DLB_local = {cariacica:'Cariacica',itabuna:'Itabuna',moxuara:'Moxuara',praiadacosta:'Praia da Costa',barreiras:'Barreiras',teixeira:'Teixeira',laranjeiras:'Laranjeiras',saomateus:'São Mateus',serra:'Serra',linhares:'Linhares',montserrat:'Montserrat',eunapolis:'Eunápolis',vilavelha:'Vila Velha',tiangua:'Tianguá'};
             const dt = new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
             let html = `<div id="_defy-hoje-bg" onclick="if(event.target===this)_defyHojeFechar()" style="position:fixed;inset:0;z-index:10010;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem;">
               <div style="background:linear-gradient(150deg,#080d24,#060818);border:1px solid rgba(59,130,246,.4);border-radius:1rem;padding:1.5rem;width:100%;max-width:420px;max-height:80vh;overflow-y:auto;">
@@ -9313,7 +9314,7 @@ function renderAcademyLive() {
    ABA 360° — DADOS E RENDERIZAÇÃO
 ══════════════════════════════════════════════════ */
 /* Lojas fora dos totais/metas da rede (entraram no meio do mês) — esvaziar no próximo mês para incluir */
-const _FORA_REDE = ['vilavelha'];
+const _FORA_REDE = ['vilavelha','tiangua'];
 function _lojasRede(o){ return Object.entries(o||{}).filter(function(e){ return _FORA_REDE.indexOf(e[0])<0; }).map(function(e){ return e[1]; }); }
 const D360 = {
     periodo: '',          // preenchido automaticamente
@@ -9420,7 +9421,7 @@ const D360 = {
               lojas:['praiadacosta','barreiras','teixeira','laranjeiras'] },
         t3: { nome:'Titãs 3', gestor:'Arthur',   meta:1170000,
               lojas:['saomateus','serra','montserrat','linhares'] },
-        ind: { nome:'Expansão',  gestor:'',       meta:0, lojas:['eunapolis','vilavelha'] },
+        ind: { nome:'Expansão',  gestor:'',       meta:0, lojas:['eunapolis','vilavelha','tiangua'] },
     },
     lojas: {
         // ── Totais acumulados 2026-12-01 a 2026-12-22 · Atualizado automaticamente ──
@@ -9579,6 +9580,11 @@ const D360 = {
                 {n:'Nycolly Calazans Paulo',i:'NC',p:22,t:25029.99,ds:8,ult:'22/12'},
                 {n:'stefany santiago rocha',i:'SS',p:26,t:24249.65,ds:14,ult:'22/12'},
                 {n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',p:1,t:1900.0}]},
+        tiangua:     { label:'Tianguá',            sigla:'TG', sub:'ind', meta:0, total:0, ped:0, cancel:0, agend:0, agendCount:0, agendFat:0, fat_dia:0, agend_fat_dia:0, acess_dia:0, dia_a_dia:{}, acess_dia_top:[], cautelar_dia:{total:0,top:[]}, top_dia:[], fin_dia:0, fin_mes:0, top_fin_mes:[], fin_bd:[], top_fin:[], metaAcess:0,
+            agendamentos:{total:0, fin:0, fin_bd:[], top:[]},
+            acessorios:{total:0, top:[], dias:[]},
+            cautelar:{protecao:{total:0},garantia:{total:0}},
+            top:[]},
         vilavelha:   { label:'Vila Velha',         sigla:'VV', sub:'ind', meta:250000, total:37673.0, ped:62, cancel:0, agend:1, agendCount:1, agendFat:1900.0, fat_dia:630.0, agend_fat_dia:0, acess_dia:630.0, dia_a_dia:{"18":2045.0,"19":23533.0,"20":34023.0,"21":37043.0,"22":37673.0}, acess_dia_top:[{n:'Alex Santos de Oliveira Júnior',i:'AS',t:530.0,p:3}, {n:'Bruno Dell Agnolo',i:'BD',t:100.0,p:2}], cautelar_dia:{total:0,top:[]}, top_dia:[{n:'Alex Santos de Oliveira Júnior',i:'AS',t:530.0,p:3}, {n:'Bruno Dell Agnolo',i:'BD',t:100.0,p:2}], fin_dia:0, fin_mes:7740.0, top_fin_mes:[{n:'Alex Santos de Oliveira Júnior',i:'AS',t:5640.0,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:5640.0}]},{n:'Bruno Dell Agnolo',i:'BD',t:2100.0,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:2100.0}]}], fin_bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:7740.0}], top_fin:[], metaAcess:10000,
             agendamentos:{total:1900.0, fin:0, fin_bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:0}], top:[{n:'AFRÂNIO SOARES DE OLIVEIRA JÚNIOR',i:'AS',t:1900.0,p:1}]},
             acessorios:{total:5515.0, top:[], dias:[]},
@@ -9750,13 +9756,13 @@ var _SUBREDES_MF = {
     'T1 — Vago': ['cariacica','itabuna','moxuara'],
     'T2 · Adriel':   ['praiadacosta','barreiras','teixeira','laranjeiras'],
     'T3 · Arthur':   ['saomateus','serra','montserrat','linhares'],
-    'Expansão':      ['eunapolis','vilavelha']
+    'Expansão':      ['eunapolis','vilavelha','tiangua']
 };
 var _LOJAS_MF = {
     cariacica:'Cariacica', itabuna:'Itabuna', moxuara:'Moxuara',
     praiadacosta:'Praia da Costa', barreiras:'Barreiras', teixeira:'Teixeira',
     laranjeiras:'Laranjeiras', saomateus:'São Mateus', serra:'Serra',
-    montserrat:'Montserrat', linhares:'Linhares', eunapolis:'Eunápolis',vilavelha:'Vila Velha'
+    montserrat:'Montserrat', linhares:'Linhares', eunapolis:'Eunápolis',vilavelha:'Vila Velha',tiangua:'Tianguá'
 };
 
 function _podeVerEstoque() {
@@ -9925,9 +9931,9 @@ function _gerarPdfRanking(lojasData, mesLabel, diasDec, diasMes, ano, mesNum, pr
     const _pct  = v => (v||0).toFixed(1)+'%';
     const _corPct = p => p>=100?C.green:p>=75?C.amber:C.red;
     const SHOPPING = ['moxuara','serra','montserrat','praiadacosta','vilavelha'];
-    const SIGLAS  = {cariacica:'CC',saomateus:'SM',itabuna:'IT',moxuara:'MX',praiadacosta:'PC',barreiras:'BR',teixeira:'TF',laranjeiras:'LJ',serra:'SR',montserrat:'MT',linhares:'LH',eunapolis:'EN',vilavelha:'VV'};
-    const NOMES   = {cariacica:'Cariacica',saomateus:'Sao Mateus',itabuna:'Itabuna',moxuara:'Moxuara',praiadacosta:'Praia da Costa',barreiras:'Barreiras',teixeira:'Teixeira',laranjeiras:'Laranjeiras',serra:'Serra',montserrat:'Montserrat',linhares:'Linhares',eunapolis:'Eunapolis',vilavelha:'Vila Velha'};
-    const SUBREDE = {cariacica:'T1',saomateus:'T3',itabuna:'T1',moxuara:'T1',praiadacosta:'T2',barreiras:'T2',teixeira:'T2',laranjeiras:'T2',serra:'T3',montserrat:'T3',linhares:'T3',eunapolis:'T2',vilavelha:'EXP'};
+    const SIGLAS  = {cariacica:'CC',saomateus:'SM',itabuna:'IT',moxuara:'MX',praiadacosta:'PC',barreiras:'BR',teixeira:'TF',laranjeiras:'LJ',serra:'SR',montserrat:'MT',linhares:'LH',eunapolis:'EN',vilavelha:'VV',tiangua:'TG'};
+    const NOMES   = {cariacica:'Cariacica',saomateus:'Sao Mateus',itabuna:'Itabuna',moxuara:'Moxuara',praiadacosta:'Praia da Costa',barreiras:'Barreiras',teixeira:'Teixeira',laranjeiras:'Laranjeiras',serra:'Serra',montserrat:'Montserrat',linhares:'Linhares',eunapolis:'Eunapolis',vilavelha:'Vila Velha',tiangua:'Tianguá'};
+    const SUBREDE = {cariacica:'T1',saomateus:'T3',itabuna:'T1',moxuara:'T1',praiadacosta:'T2',barreiras:'T2',teixeira:'T2',laranjeiras:'T2',serra:'T3',montserrat:'T3',linhares:'T3',eunapolis:'T2',vilavelha:'EXP',tiangua:'EXP'};
     const SUB_COR = {T1:[35,75,175],T2:[95,38,175],T3:[165,75,0]};
 
     function _diasUteis(key) {
@@ -10146,9 +10152,9 @@ function _imprimirRankingVendedores() {
     const MESES = ['','Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
     const mesNum = now.getMonth() + 1;
     const mesLabel = `${MESES[mesNum]} ${now.getFullYear()}`;
-    const NOMES_LOJA = {cariacica:'Cariacica',saomateus:'São Mateus',itabuna:'Itabuna',moxuara:'Moxuara',praiadacosta:'Praia da Costa',barreiras:'Barreiras',teixeira:'Teixeira',laranjeiras:'Laranjeiras',serra:'Serra',montserrat:'Montserrat',linhares:'Linhares',eunapolis:'Eunápolis',vilavelha:'Vila Velha'};
-    const SIGLAS = {cariacica:'CC',saomateus:'SM',itabuna:'IT',moxuara:'MX',praiadacosta:'PC',barreiras:'BR',teixeira:'TF',laranjeiras:'LJ',serra:'SR',montserrat:'MT',linhares:'LH',eunapolis:'EN',vilavelha:'VV'};
-    const SUBREDE = {cariacica:'T1',saomateus:'T3',itabuna:'T1',moxuara:'T1',praiadacosta:'T2',barreiras:'BR',teixeira:'T2',laranjeiras:'T2',serra:'T3',montserrat:'T3',linhares:'LH',eunapolis:'T2',vilavelha:'EXP'};
+    const NOMES_LOJA = {cariacica:'Cariacica',saomateus:'São Mateus',itabuna:'Itabuna',moxuara:'Moxuara',praiadacosta:'Praia da Costa',barreiras:'Barreiras',teixeira:'Teixeira',laranjeiras:'Laranjeiras',serra:'Serra',montserrat:'Montserrat',linhares:'Linhares',eunapolis:'Eunápolis',vilavelha:'Vila Velha',tiangua:'Tianguá'};
+    const SIGLAS = {cariacica:'CC',saomateus:'SM',itabuna:'IT',moxuara:'MX',praiadacosta:'PC',barreiras:'BR',teixeira:'TF',laranjeiras:'LJ',serra:'SR',montserrat:'MT',linhares:'LH',eunapolis:'EN',vilavelha:'VV',tiangua:'TG'};
+    const SUBREDE = {cariacica:'T1',saomateus:'T3',itabuna:'T1',moxuara:'T1',praiadacosta:'T2',barreiras:'BR',teixeira:'T2',laranjeiras:'T2',serra:'T3',montserrat:'T3',linhares:'LH',eunapolis:'T2',vilavelha:'EXP',tiangua:'EXP'};
     const SUB_COR = {T1:[35,75,175],T2:[95,38,175],T3:[165,75,0]};
 
     const allVend = [];
@@ -12352,7 +12358,7 @@ function _renderFatDiario() {
         linhares:'#8b5cf6',barreiras:'#ec4899', teixeira:'#f97316',
         laranjeiras:'#14b8a6', praiadacosta:'#0ea5e9'
     };
-    var subLojasMap = { t1:['cariacica','itabuna','moxuara'], t2:['praiadacosta','barreiras','teixeira','laranjeiras'], t3:['saomateus','serra','montserrat','linhares'], ind:['eunapolis','vilavelha'] };
+    var subLojasMap = { t1:['cariacica','itabuna','moxuara'], t2:['praiadacosta','barreiras','teixeira','laranjeiras'], t3:['saomateus','serra','montserrat','linhares'], ind:['eunapolis','vilavelha','tiangua'] };
     var sf = window._fatDiaSubFilter || 'geral';
     var _vendLoja = (typeof _vendedorLojaKey === 'function') ? _vendedorLojaKey() : null;
     // filtro de loja específica (view loja do D360)
@@ -12750,7 +12756,7 @@ function _renderAgendRanking() {
         linhares:'#8b5cf6',barreiras:'#ec4899', teixeira:'#f97316',
         laranjeiras:'#14b8a6', praiadacosta:'#0ea5e9'
     };
-    var subLojasMap = { t1:['cariacica','itabuna','moxuara'], t2:['praiadacosta','barreiras','teixeira','laranjeiras'], t3:['saomateus','serra','montserrat','linhares'], ind:['eunapolis','vilavelha'] };
+    var subLojasMap = { t1:['cariacica','itabuna','moxuara'], t2:['praiadacosta','barreiras','teixeira','laranjeiras'], t3:['saomateus','serra','montserrat','linhares'], ind:['eunapolis','vilavelha','tiangua'] };
     var sf = window._agendSubFilter || 'geral';
     var _vendLoja = (typeof _vendedorLojaKey === 'function') ? _vendedorLojaKey() : null;
     var _lojaEspecifica = (sf.indexOf('_loja_') === 0) ? sf.replace('_loja_', '') : null;
@@ -12918,7 +12924,7 @@ function _renderAgendCartaoFin() {
     var _d   = _360D();
     var filt = window._agendSubFilter || 'geral';
     var _brl = function(v){ return 'R$ ' + Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); };
-    var subLojasMap = { t1:['cariacica','itabuna','moxuara'], t2:['praiadacosta','barreiras','teixeira','laranjeiras'], t3:['saomateus','serra','montserrat','linhares'], ind:['eunapolis','vilavelha'] };
+    var subLojasMap = { t1:['cariacica','itabuna','moxuara'], t2:['praiadacosta','barreiras','teixeira','laranjeiras'], t3:['saomateus','serra','montserrat','linhares'], ind:['eunapolis','vilavelha','tiangua'] };
 
     // APENAS lojas com agendamentos (canal 6) — não mistura com vendas gerais
     var lojas = Object.values(_d.lojas).filter(function(l){
@@ -13322,7 +13328,7 @@ function _renderHistAcessAbr26() {
         t1: ['cariacica','itabuna','moxuara'],
         t2: ['praiadacosta','barreiras','teixeira','laranjeiras'],
         t3: ['saomateus','serra','montserrat','linhares'],
-        ind: ['eunapolis','vilavelha']
+        ind: ['eunapolis','vilavelha','tiangua']
     };
     var _vendLojaAcess = (typeof _vendedorLojaKey === 'function') ? _vendedorLojaKey() : null;
     var lojasExibir = d.lojas;
@@ -13380,7 +13386,7 @@ function _renderHistAcessAbr26() {
     }
 
     /* ── Comparativo de subredes vs mês anterior ── */
-    var _subLojasAll = { t1:['cariacica','itabuna','moxuara'], t2:['praiadacosta','barreiras','teixeira','laranjeiras'], t3:['saomateus','serra','montserrat','linhares'], ind:['eunapolis','vilavelha'] };
+    var _subLojasAll = { t1:['cariacica','itabuna','moxuara'], t2:['praiadacosta','barreiras','teixeira','laranjeiras'], t3:['saomateus','serra','montserrat','linhares'], ind:['eunapolis','vilavelha','tiangua'] };
     function _acessSubComp(tKey) {
         if (!window._acessPrevData) return null;
         var lojasDaSub = _subLojasAll[tKey] || [];
@@ -14476,8 +14482,8 @@ const _METAS_SUBREDE_LOJAS = {
     t1:  ['cariacica','itabuna','moxuara'],
     t2:  ['praiadacosta','barreiras','teixeira','laranjeiras'],
     t3:  ['saomateus','serra','linhares','montserrat'],
-    ind: ['eunapolis','vilavelha'],
-    all: ['cariacica','itabuna','moxuara','praiadacosta','barreiras','teixeira','laranjeiras','saomateus','serra','linhares','montserrat','eunapolis','vilavelha','loja_teste'],
+    ind: ['eunapolis','vilavelha','tiangua'],
+    all: ['cariacica','itabuna','moxuara','praiadacosta','barreiras','teixeira','laranjeiras','saomateus','serra','linhares','montserrat','eunapolis','vilavelha','tiangua','loja_teste'],
     // lojas individuais (gerente / subgerente)
     cariacica:    ['cariacica'],
     itabuna:      ['itabuna'],
@@ -14492,6 +14498,7 @@ const _METAS_SUBREDE_LOJAS = {
     montserrat:   ['montserrat'],
     eunapolis:    ['eunapolis'],
     vilavelha:    ['vilavelha'],
+    tiangua:      ['tiangua'],
     // gerentes com múltiplas lojas
     'cariacica+moxuara':   ['cariacica','moxuara'],
     'itabuna+eunapolis':   ['itabuna','eunapolis'],
@@ -14500,7 +14507,7 @@ const _METAS_SUBREDE_NOME = {
     t1:'Sub-rede Titãs 1', t2:'Sub-rede Titãs 2', t3:'Sub-rede Titãs 3', ind:'Expansão', all:'Rede Completa',
     cariacica:'Cariacica', itabuna:'Itabuna', moxuara:'Moxuara', praiadacosta:'Praia da Costa',
     barreiras:'Barreiras', teixeira:'Teixeira de Freitas', laranjeiras:'Laranjeiras',
-    saomateus:'São Mateus', serra:'Serra', linhares:'Linhares', montserrat:'Montserrat', eunapolis:'Eunápolis',vilavelha:'Vila Velha',
+    saomateus:'São Mateus', serra:'Serra', linhares:'Linhares', montserrat:'Montserrat', eunapolis:'Eunápolis',vilavelha:'Vila Velha',tiangua:'Tianguá',
     'cariacica+moxuara': 'Cariacica & Moxuara',
     'itabuna+eunapolis': 'Itabuna & Eunápolis',
 };
@@ -14694,6 +14701,12 @@ const VEND_METAS_DB = {
         {k:'paloma',     meta:                                               0},   // Ago/26: 44.000
         {k:'beatriz',    meta:                                                0},   // sem meta lançada
         {k:'ana',        meta:  0},   // subgerente Teixeira (desde 18/12/2026)
+    ],
+    tiangua: [
+        {k:'carlos',     meta:  0},   // gerente Tianguá
+        {k:'eliza',      meta:  0},   // subgerente Tianguá
+        {k:'antonia',    meta:  0},
+        {k:'maxwell',    meta:  0},
     ],
     vilavelha: [
         {k:'ramos',      meta:  0},   // gerente Vila Velha (desde 18/12/2026)
@@ -16971,7 +16984,7 @@ const _FERIADOS_BR = new Set([
 const _LOJAS_SHOPPING = new Set(['moxuara','praiadacosta','serra','montserrat','vilavelha']);
 
 /* Lojas abertas no meio do mês: projeção, ritmo e dias úteis contam a partir da abertura */
-const _ABERTURA_LOJA = { vilavelha: '2026-12-18' };
+const _ABERTURA_LOJA = { vilavelha: '2026-12-18', tiangua: '2026-12-21' };
 function _aberturaDia(lojaKey) {
     const s = _ABERTURA_LOJA[lojaKey]; if (!s) return 1;
     const p = s.split('-').map(Number), n = new Date();
@@ -17054,7 +17067,7 @@ const _GESTORES_D360 = new Set([
     'maxwell cezar oliveira','wilghyner de padua soares de souza','gabriel barreto pereira',
     'gabriela mel dutra','jhennyfer eduarda rodrigues dos santos','jorge gustavo lima firmiano',
     'krystian lincoln dalfior goncalves','jhenifer goncalves de souza',
-    'luiz henrique viana da rocha','claudenio ramos dos santos junior','ana clara de souza oliveira'
+    'luiz henrique viana da rocha','claudenio ramos dos santos junior','ana clara de souza oliveira','carlos eduardo silva brito','eliza queiroz de souza'
 ]);
 const _nomeGestorNorm = s => (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
 
@@ -17727,7 +17740,7 @@ function _imprimirBfPdf() {
     };
     const SR=[
         {nm:'T1 — VAGO', ks:['cariacica','itabuna','moxuara'],            cl:C.t1},
-        {nm:'T2 — Adriel',   ks:['praiadacosta','barreiras','teixeira','laranjeiras','eunapolis','vilavelha'], cl:C.t2},
+        {nm:'T2 — Adriel',   ks:['praiadacosta','barreiras','teixeira','laranjeiras','eunapolis','vilavelha','tiangua'], cl:C.t2},
         {nm:'T3 — Arthur',   ks:['saomateus','serra','montserrat','linhares'], cl:C.t3},
     ];
     let y=14;
@@ -19296,7 +19309,7 @@ function render360(tipo, val) {
 
         /* Inclui TODOS os colaboradores da loja, mesmo sem vendas ainda */
         const _EQUIPE = {
-            saomateus:    ['Alice Christino Monteiro','Eliza Queiroz de Souza','Randeclay Mariano Gomes','Daniele Hupp Lyra','Leandro da Cruz Silva','Stefany Sperotto Barcelos','Crislany Oliveira Olegario','Carla Santos Luiz','Wilghyner de Padua Soares de Souza'],
+            saomateus:    ['Alice Christino Monteiro','Randeclay Mariano Gomes','Daniele Hupp Lyra','Leandro da Cruz Silva','Stefany Sperotto Barcelos','Crislany Oliveira Olegario','Carla Santos Luiz','Wilghyner de Padua Soares de Souza'],
             cariacica:    ['Roberta Felipe Malaquias','Liz Sophia Andrade Pereira','Nicolas Santos Borges','Wilghyner de Padua Soares de Souza','Glaupierre Oliveira da Silvaa','Mirelly Vieira Portugal'],
             itabuna:      ['Mikaelle Santos Virgens','Hericles Lisboa de Freitas','Andreza de Jesus Souza','Keifit Moreira dos Santos','Evelyn Batista Cruz do Espirito Santos','Arthur Cezar Pereira'],
             barreiras:    ['Victor Roberto de Oliveira Nascimento','Mateus da Silva Matos','Larisse Ribeiro Dos Santos','Isabela Chagas','Táine Oliveira dos Santos','Gustavo Viera Hansen'],
@@ -19307,6 +19320,7 @@ function render360(tipo, val) {
             linhares:     ['Rayca Mendes Morais','Natalia Rocha Leonel','Krystian Lincoln Dalfior Gonçalves','Thais Soares Vieira','Kauan Teixeira'],
             montserrat:   ['Joaquin Emiliano Rodrigo','Vinicius de Almeida Medeiros Vargas','Adriano Jeremias Cardoso Monteiro','Jhenifer Gonçalves de Souza','Vitor Santos Barreto','Arthur Renan Santana Lins'],
             praiadacosta: ['Filipe Mattos Queiroz','Nicolas Santos Borges','Thaymmon Teodoro Freitas'],
+            tiangua:      ['Carlos Eduardo Silva Brito','Eliza Queiroz de Souza','Antonia Ysaele da Costa Rosendo','Maxwell Freitas da Silva Junior'],
             vilavelha:    ['Claudenio Ramos dos Santos Junior','Alex Santos de Oliveira Junior'],
         };
         const _normNome = s => (s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').split(/\s+/)[0];
@@ -23253,7 +23267,7 @@ const _LOJA_MAP = {
     'sao-mateus':'saomateus', 'cariacica':'cariacica', 'itabuna':'itabuna',
     'barreiras':'barreiras',  'moxuara':'moxuara',     'teixeira-de-freitas':'teixeira',
     'laranjeiras':'laranjeiras','serra':'serra',        'linhares':'linhares',
-    'montserrat':'montserrat', 'praia-da-costa':'praiadacosta', 'eunapolis':'eunapolis', 'vila-velha':'vilavelha'
+    'montserrat':'montserrat', 'praia-da-costa':'praiadacosta', 'eunapolis':'eunapolis', 'vila-velha':'vilavelha', 'tiangua':'tiangua'
 };
 // Mapeamento: valor do login → chave em D360.subredes
 const _SUB_MAP = { titans1:'t1', titans2:'t2', titans3:'t3' };
@@ -24954,7 +24968,7 @@ const ACAD_SUBREDES = {
     T1: { nome:'Titãs 1', gestor:'VAGO TEMPORARIAMENTE', lojas:['Cariacica','Itabuna','Praia da Costa','Moxuara'] },
     T2: { nome:'Titãs 2', gestor:'Adriel',   lojas:['Barreiras','Teixeira de Freitas','Laranjeiras'] },
     T3: { nome:'Titãs 3', gestor:'Arthur',   lojas:['São Mateus','Linhares','Serra','Montserrat'] },
-    IND: { nome:'Expansão', gestor:'', lojas:['Eunápolis','Vila Velha'] }
+    IND: { nome:'Expansão', gestor:'', lojas:['Eunápolis','Vila Velha','Tianguá'] }
 };
 
 // Mapeia cargo Synergy → subrede Academy
@@ -24962,7 +24976,7 @@ const ACAD_LOJA_MAP = {
     'cariacica':'Cariacica','itabuna':'Itabuna','praiadacosta':'Praia da Costa','praia-da-costa':'Praia da Costa','moxuara':'Moxuara',
     'barreiras':'Barreiras','teixeira':'Teixeira de Freitas','teixeira-de-freitas':'Teixeira de Freitas','laranjeiras':'Laranjeiras',
     'saomateus':'São Mateus','sao-mateus':'São Mateus','linhares':'Linhares','serra':'Serra','montserrat':'Montserrat',
-    'eunapolis':'Eunápolis','eunápolis':'Eunápolis','vilavelha':'Vila Velha','vila-velha':'Vila Velha'
+    'eunapolis':'Eunápolis','eunápolis':'Eunápolis','vilavelha':'Vila Velha','vila-velha':'Vila Velha','tiangua':'Tianguá','tianguá':'Tianguá'
 };
 
 let acadResultados = [];
@@ -37441,6 +37455,7 @@ window._dirDirUpdateTimestamp = _dirDirUpdateTimestamp;
           <option value="Linhares" style="background:#10091e;">Linhares</option>
           <option value="Eunápolis" style="background:#10091e;">Eunápolis</option>
           <option value="Vila Velha" style="background:#10091e;">Vila Velha</option>
+          <option value="Tianguá" style="background:#10091e;">Tianguá</option>
         </select>
       </div>
       <button onclick="trmSalvarInscricao()" id="trm-btn-salvar" style="width:100%;background:linear-gradient(135deg,#C9A227,#a07c18);color:#0a0800;font-weight:900;font-size:.85rem;padding:.85rem;border-radius:.8rem;border:none;cursor:pointer;margin-top:.25rem;letter-spacing:.03em;">
@@ -38824,7 +38839,7 @@ const _PATRI_LOJA_LABELS = {
     cariacica:'Cariacica', itabuna:'Itabuna', moxuara:'Moxuara',
     praiadacosta:'Praia da Costa', barreiras:'Barreiras', teixeira:'Teixeira',
     laranjeiras:'Laranjeiras', saomateus:'São Mateus', serra:'Serra',
-    linhares:'Linhares', montserrat:'Montserrat', eunapolis:'Eunápolis',vilavelha:'Vila Velha',
+    linhares:'Linhares', montserrat:'Montserrat', eunapolis:'Eunápolis',vilavelha:'Vila Velha',tiangua:'Tianguá',
     loja_teste:'🧪 Loja Teste',
 };
 
@@ -39052,7 +39067,7 @@ const _PATRI_SUB_LOJAS = {
     t1:  ['cariacica','itabuna','moxuara'],
     t2:  ['praiadacosta','barreiras','teixeira','laranjeiras'],
     t3:  ['saomateus','serra','montserrat','linhares'],
-    ind: ['eunapolis','vilavelha'],
+    ind: ['eunapolis','vilavelha','tiangua'],
 };
 let _patriSubFilter = 'all';
 
@@ -39264,19 +39279,19 @@ const _RH_KEY  = 'AIzaSyDFrLshzqf8Ct9U1SkM9MSveDNPuy_2--8';
 const _RH_BASE = 'https://firestore.googleapis.com/v1/projects/titas-sinergy/databases/(default)/documents';
 const _RH_LOJAS = ['cariacica','itabuna','moxuara','praiadacosta','barreiras',
                    'teixeira','laranjeiras','saomateus','serra','montserrat',
-                   'linhares','eunapolis','vilavelha'];
+                   'linhares','eunapolis','vilavelha','tiangua'];
 const _RH_NM = {
     cariacica:'Cariacica', itabuna:'Itabuna', moxuara:'Moxuara',
     praiadacosta:'Praia da Costa', barreiras:'Barreiras', teixeira:'Teixeira',
     laranjeiras:'Laranjeiras', saomateus:'São Mateus', serra:'Serra',
-    montserrat:'Montserrat', linhares:'Linhares', eunapolis:'Eunápolis',vilavelha:'Vila Velha',
+    montserrat:'Montserrat', linhares:'Linhares', eunapolis:'Eunápolis',vilavelha:'Vila Velha',tiangua:'Tianguá',
 };
 const _RH_MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
 const _RH_SUBRED = {
     t1:['cariacica','itabuna','moxuara'],
     t2:['praiadacosta','barreiras','teixeira','laranjeiras'],
     t3:['saomateus','serra','montserrat','linhares'],
-    ind:['eunapolis','vilavelha'],
+    ind:['eunapolis','vilavelha','tiangua'],
 };
 
 // ── Estado ───────────────────────────────────────────────────────────────────

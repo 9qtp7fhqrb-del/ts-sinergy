@@ -73,6 +73,9 @@ STORE_MAP = {
     'ODRES EUNÁPOLIS':            'eunapolis',
     'VILA VELHA':                 'vilavelha',
     'ODRES VILA VELHA':           'vilavelha',
+    'TIANGUÁ':                    'tiangua',
+    'TIANGUA':                    'tiangua',
+    'ODRES TIANGUÁ':              'tiangua',
 }
 
 # Lojas de cada subrede (chaves do STORE_MAP)
@@ -80,7 +83,7 @@ SUBREDE_LOJAS = {
     't1': ['cariacica', 'itabuna', 'moxuara'],
     't2': ['praiadacosta', 'barreiras', 'teixeira', 'laranjeiras'],
     't3': ['saomateus', 'serra', 'montserrat', 'linhares'],
-    'ind': ['eunapolis', 'vilavelha'],
+    'ind': ['eunapolis', 'vilavelha', 'tiangua'],
 }
 
 # ── API ──────────────────────────────────────────────────────────────────────
@@ -390,7 +393,7 @@ def fetch_store_ids(token, retries=3, wait=10):
     fallback = {
         'cariacica': 388, 'itabuna': 391, 'moxuara': 390, 'praiadacosta': 392,
         'barreiras': 395, 'teixeira': 396, 'laranjeiras': 397, 'linhares': 398,
-        'serra': 399, 'saomateus': 400, 'montserrat': 393, 'eunapolis': 741, 'vilavelha': 811,
+        'serra': 399, 'saomateus': 400, 'montserrat': 393, 'eunapolis': 741, 'vilavelha': 811, 'tiangua': 739,
     }
     print(f"  IDs de lojas encontrados via fallback hardcoded: {fallback}")
     return fallback
@@ -1818,7 +1821,7 @@ def fetch_top_modelos_por_financeira(token, start, end, top_n=7, retries=3, wait
 
 STORE_KEYS_ORDER = [
     'cariacica','itabuna','moxuara','praiadacosta','barreiras',
-    'laranjeiras','teixeira','saomateus','serra','montserrat','linhares','eunapolis','vilavelha',
+    'laranjeiras','teixeira','saomateus','serra','montserrat','linhares','eunapolis','vilavelha','tiangua',
 ]
 
 # Mapeamento ERP loja-name → store_key (complementar ao STORE_MAP)
@@ -1837,6 +1840,7 @@ STORE_NAME_TO_KEY = {
     'ODRES EUNAPOLIS':          'eunapolis',
     'EUNAPOLIS':                'eunapolis',
     'VILA VELHA':               'vilavelha',
+    'TIANGUÁ':                  'tiangua',
 }
 
 def _normalize_model_key(nm):
