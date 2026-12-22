@@ -9313,9 +9313,17 @@ function renderAcademyLive() {
 /* ══════════════════════════════════════════════════
    ABA 360° — DADOS E RENDERIZAÇÃO
 ══════════════════════════════════════════════════ */
-/* Lojas fora dos totais/metas da rede (entraram no meio do mês) — esvaziar no próximo mês para incluir */
-const _FORA_REDE = ['vilavelha','tiangua'];
-function _lojasRede(o){ return Object.entries(o||{}).filter(function(e){ return _FORA_REDE.indexOf(e[0])<0; }).map(function(e){ return e[1]; }); }
+/* Lojas abertas no meio do mês: projeção, ritmo e dias úteis contam a partir da abertura.
+   No mês de abertura as VENDAS somam em tudo; só a META delas fica fora da meta da rede (automático). */
+const _ABERTURA_LOJA = { vilavelha: '2026-12-18', tiangua: '2026-12-21' };
+function _aberturaDia(lojaKey) {
+    const s = _ABERTURA_LOJA[lojaKey]; if (!s) return 1;
+    const p = s.split('-').map(Number), n = new Date();
+    return (n.getFullYear() === p[0] && n.getMonth() + 1 === p[1]) ? p[2] : 1;
+}
+function _metaForaRede(k){ return _aberturaDia(k) > 1; }
+function _lojasRede(o){ return Object.values(o||{}); }
+function _lojasMeta(o){ return Object.entries(o||{}).filter(function(e){ return !_metaForaRede(e[0]); }).map(function(e){ return e[1]; }); }
 const D360 = {
     periodo: '',          // preenchido automaticamente
     meta_rede: 3200000,
@@ -9950,7 +9958,7 @@ function _gerarPdfRanking(lojasData, mesLabel, diasDec, diasMes, ano, mesNum, pr
 
     const lojasList = Object.entries(lojasData).sort((a,b)=>(b[1].total||0)-(a[1].total||0));
     const totalRede = lojasList.reduce((s,[,v])=>s+(v.total||0),0);
-    const metaRede  = lojasList.reduce((s,[,v])=>s+(v.meta||0),0);
+    const metaRede  = lojasList.filter(([k])=>!_metaForaRede(k)).reduce((s,[,v])=>s+(v.meta||0),0);
     const pctRede   = metaRede>0?(totalRede/metaRede*100):0;
     const projRede  = diasDec>0?(totalRede/diasDec*diasMes):0;
     const prevTotal = prevLojas?Object.values(prevLojas).reduce((s,v)=>s+(v.total||0),0):0;
@@ -12592,9 +12600,9 @@ function _renderCautelarRanking() {
     }).join('') + '</div>';
 
     // Totalizador geral + forma de pagamento
-    var grandTotal = Object.entries(_dados).filter(function(e){return _FORA_REDE.indexOf(e[0])<0;}).reduce(function(s,e){return s+(e[1].total||0);},0);
-    var grandSalao = Object.entries(_dados).filter(function(e){return _FORA_REDE.indexOf(e[0])<0;}).reduce(function(s,e){return s+(e[1].salao||0);},0);
-    var grandFin   = Object.entries(_dados).filter(function(e){return _FORA_REDE.indexOf(e[0])<0;}).reduce(function(s,e){return s+(e[1].financeiras||0);},0);
+    var grandTotal = Object.values(_dados).reduce(function(s,l){return s+(l.total||0);},0);
+    var grandSalao = Object.values(_dados).reduce(function(s,l){return s+(l.salao||0);},0);
+    var grandFin   = Object.values(_dados).reduce(function(s,l){return s+(l.financeiras||0);},0);
     var grandMeta  = cM._total || 140000;
     var grandPct   = _pct(grandTotal, grandMeta);
     var salaoPct   = grandTotal > 0 ? Math.round(grandSalao/grandTotal*100) : 0;
@@ -12906,7 +12914,7 @@ function _renderAgendRanking() {
                 '<tbody>'+vendRows+'</tbody></table></div></div>';
     }).join('');
 
-    var metaTotalG = lojas.reduce(function(s,l){return s+(l.meta||0);},0) || 1;
+    var metaTotalG = lojas.reduce(function(s,l){return s+(_metaForaRede(l.k)?0:(l.meta||0));},0) || 1;
     var projPctG   = totalGeral > 0 ? Math.round(projGeral / metaTotalG * 100) : null;
     var projCor    = _corD(projPctG) || '#06b6d4';
 
@@ -13213,7 +13221,7 @@ function _buildAcessRankingAtual() {
 
     var totalGeral      = lojas.reduce(function(s,l){ return s+l.total; }, 0);
     var projGeral       = lojas.reduce(function(s,l){ return s+l.proj;  }, 0);
-    var metaGeral       = lojas.reduce(function(s,l){ return s+l.meta;  }, 0);
+    var metaGeral       = lojas.reduce(function(s,l){ return s+(_metaForaRede(l.k)?0:l.meta); }, 0);
     var projGeralPct    = metaGeral > 0 ? Math.round(projGeral / metaGeral * 100) : null;
     var totalVendedores = lojas.reduce(function(s,l){ return s+l.vendedores.length; }, 0);
 
@@ -13377,7 +13385,7 @@ function _renderHistAcessAbr26() {
 
     /* projeção da subrede filtrada */
     var projFiltrado  = lojasExibir.reduce(function(s,l){ return s+(l.proj||0); }, 0);
-    var metaFiltrado  = lojasExibir.reduce(function(s,l){ return s+(l.meta||0); }, 0);
+    var metaFiltrado  = lojasExibir.reduce(function(s,l){ return s+(_metaForaRede(l.k)?0:(l.meta||0)); }, 0);
     var projFiltPct   = metaFiltrado > 0 ? Math.round(projFiltrado / metaFiltrado * 100) : null;
     var corProjFilt   = projFiltPct !== null ? (projFiltPct >= 100 ? '#4ade80' : projFiltPct >= 75 ? '#f59e0b' : '#ef4444') : '#a78bfa';
 
@@ -16748,7 +16756,7 @@ function _renderDiagnosticoRede(el, dadosPorLoja) {
             fatAcess, metaAcess, pctA:metaAcess>0?Math.round(fatAcess/metaAcess*100):0 };
     });
     const redeD360fat  = Object.values(lojas).reduce((s,l)=>s+(l.total||0),0);
-    const redeD360meta = Object.values(lojas).reduce((s,l)=>s+(l.meta||0),0);
+    const redeD360meta = _lojasMeta(lojas).reduce((s,l)=>s+(l.meta||0),0);
     const redeD360pct  = redeD360meta>0?Math.round(redeD360fat/redeD360meta*100):0;
     const redeD360proj = dias>0?Math.round(redeD360fat/dias*diasM):0;
 
@@ -16990,13 +16998,6 @@ const _FERIADOS_BR = new Set([
 /* Lojas shopping (domingo a domingo) — demais são rua (seg a sab) */
 const _LOJAS_SHOPPING = new Set(['moxuara','praiadacosta','serra','montserrat','vilavelha']);
 
-/* Lojas abertas no meio do mês: projeção, ritmo e dias úteis contam a partir da abertura */
-const _ABERTURA_LOJA = { vilavelha: '2026-12-18', tiangua: '2026-12-21' };
-function _aberturaDia(lojaKey) {
-    const s = _ABERTURA_LOJA[lojaKey]; if (!s) return 1;
-    const p = s.split('-').map(Number), n = new Date();
-    return (n.getFullYear() === p[0] && n.getMonth() + 1 === p[1]) ? p[2] : 1;
-}
 function _projLojaMes(total, lojaKey) {
     const _d = _360D(); if (!_d.diasDecorridos) return 0;
     const ab = _aberturaDia(lojaKey);
@@ -17011,7 +17012,7 @@ function _metaDiariaSubrede(lojaKeys, lojasData, metaTotalSub) {
     const n = (lojaKeys||[]).length || 1;
     return (lojaKeys||[]).reduce((soma, lk) => {
         const lj = lojasData[lk]; if (!lj) return soma;
-        const ljMeta = lj.meta || (metaTotalSub / n);
+        const ljMeta = lj.meta || (_metaForaRede(lk) ? 0 : metaTotalSub / n);
         const falta  = Math.max(0, ljMeta - (lj.total||0));
         const dRest  = _diasUteisRestantes(lk);
         return soma + (dRest > 0 ? falta / dRest : 0);
@@ -17372,15 +17373,6 @@ async function _360LoadJsonHist() {
         if (!r.ok) return null;
         const raw = await r.json();
         window._360JsonHistorico = raw;
-        // Pré-povoa _360histChartCache com os dados do JSON
-        for (const [chave, snap] of Object.entries(raw)) {
-            if (window._360histChartCache[chave] != null) continue; // sobrescreve null com dado válido do JSON
-            const lojas = {};
-            for (const [k, v] of Object.entries(snap.lojas || {})) {
-                lojas[k] = { total: v.total || 0 };
-            }
-            window._360histChartCache[chave] = { lojas, periodo: snap.periodo || chave };
-        }
     } catch(e) {}
     return window._360JsonHistorico;
 }
@@ -18646,7 +18638,7 @@ function render360(tipo, val) {
     function lojaKeysDeScope() {
         const _df = user && ['melo','neto'].includes((user.name||'').toLowerCase().split(' ')[0]);
         const _filtK = keys => _df ? keys : keys.filter(k => !lojas[k]?.preAbertura);
-        if (tipo==='geral') return _filtK(Object.keys(lojas).filter(function(k){ return _FORA_REDE.indexOf(k)<0; }));
+        if (tipo==='geral') return _filtK(Object.keys(lojas));
         if (tipo==='sub')   return _filtK(subs[val].lojas);
         if (tipo==='loja')  return (_df || !lojas[val]?.preAbertura) ? [val] : [];
         return _filtK(Object.keys(lojas));
@@ -18852,7 +18844,7 @@ function render360(tipo, val) {
     const _fatBarPct  = Math.min(100, _fatPReal);
     const _fatNota    = `${_fatPReal}% da meta (${brl(meta)})` + (_d.diasDecorridos > 0 ? ` · méd. ${brl(Math.round(_fatDisplayTotal/_d.diasDecorridos))}/dia` : '');
     const _fatProjVal = _d.diasDecorridos ? Math.round(_fatDisplayTotal / _d.diasDecorridos * _d.diasMes) : 0;
-    const _fatMetaDiaria = _metaDiariaSubrede(lojaKeysDeScope(), lojas, meta);
+    const _fatMetaDiaria = _metaDiariaSubrede(lojaKeysDeScope().filter(function(k){ return tipo!=='geral' || !_metaForaRede(k); }), lojas, meta);
     // Salva dados para o popup
     window._fatCardDetalhe = { total: _fatDisplayTotal, meta, barPct: _fatBarPct, pReal: _fatPReal, nota: _fatNota, antLine: _antLine, margLine: _margLine, projVal: _fatProjVal, periodo: _d.periodo, tipo, val, ticketGeral: _ticketGeral, ticketCel: _ticketCel, ticketAcess: _ticketAcess, pedidos, pedCel: _pedCel, pedAcess: _pedAcess, numLojas: scope.length };
     const _fatCard = (() => {
@@ -19060,7 +19052,7 @@ function render360(tipo, val) {
     const _agendCard = (() => {
             const agFat   = scope.reduce((s,l)=>s+(l.agendFat||0),0);
             const agMeta  = (typeof METAS_AGEND !== 'undefined')
-                ? Object.entries(_d.lojas||{}).filter(([,l]) => scope.includes(l)).reduce((s,[k]) => s + (METAS_AGEND[k]||110000), 0)
+                ? Object.entries(_d.lojas||{}).filter(([k,l]) => scope.includes(l) && !(tipo==='geral' && _metaForaRede(k))).reduce((s,[k]) => s + (METAS_AGEND[k]||110000), 0)
                 : scope.length * (_d.agendMetaPorLoja || 90000);
             const agProj  = _d.diasDecorridos > 0 ? Math.round(agFat / _d.diasDecorridos * _d.diasMes) : 0;
             const agPctMeta = Math.min(100, Math.round(agFat / agMeta * 100));
@@ -20201,9 +20193,10 @@ function _360RenderComparativo(dadosA, dadosB, labelA, labelB) {
     const LOJAS_LABEL = {
         cariacica:'Cariacica', itabuna:'Itabuna', moxuara:'Moxuara', praiadacosta:'Praia da Costa',
         barreiras:'Barreiras', teixeira:'Teixeira', laranjeiras:'Laranjeiras',
-        saomateus:'São Mateus', serra:'Serra', montserrat:'Montserrat', linhares:'Linhares'
+        saomateus:'São Mateus', serra:'Serra', montserrat:'Montserrat', linhares:'Linhares',
+        eunapolis:'Eunápolis', vilavelha:'Vila Velha', tiangua:'Tianguá'
     };
-    const ORDER = ['cariacica','saomateus','moxuara','itabuna','barreiras','montserrat','linhares','serra','teixeira','laranjeiras','praiadacosta'];
+    const ORDER = ['cariacica','saomateus','moxuara','itabuna','barreiras','montserrat','linhares','serra','teixeira','laranjeiras','praiadacosta','eunapolis','vilavelha','tiangua'];
 
     // Totais rede
     const totA = Object.values(dadosA.lojas).reduce((s,l)=>s+(l.total||0),0);
@@ -32147,7 +32140,7 @@ async function _dirRotinaAnalisar(dateStr) {
   const diasRest     = diasMes - dias;
 
   const totalAcess = _lojasRede(D360.lojas).reduce((s, l) => s + ((l.acessorios?.total)||0), 0);
-  const metaAcessP = _lojasRede(D360.lojas).reduce((s, l) => s + ((l.metaAcess||0)*prop), 0);
+  const metaAcessP = _lojasMeta(D360.lojas).reduce((s, l) => s + ((l.metaAcess||0)*prop), 0);
   const pctAcess   = metaAcessP > 0 ? (totalAcess/metaAcessP)*100 : 0;
   const acessPorLoja = Object.entries(D360.lojas)
     .map(([k,l]) => ({ k, l, pct: (l.metaAcess||0)*prop > 0 ? ((l.acessorios?.total||0)/((l.metaAcess||1)*prop))*100 : 0 }))
@@ -32160,7 +32153,7 @@ async function _dirRotinaAnalisar(dateStr) {
     return { k, label: l.label, sigla: l.sigla, fat, metaP, pct };
   }).sort((a, b) => b.pct - a.pct);
   const totalAgend   = agendPorLoja.reduce((s, x) => s + x.fat, 0);
-  const metaTotAgend = agendMetaLoja * agendPorLoja.length * prop;
+  const metaTotAgend = agendMetaLoja * agendPorLoja.filter(x => !_metaForaRede(x.k)).length * prop;
   const pctAgendRede = metaTotAgend > 0 ? (totalAgend / metaTotAgend) * 100 : 0;
 
   const antLojas   = (D360.performance?.mesAnterior?.lojas)   || {};
