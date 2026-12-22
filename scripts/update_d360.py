@@ -2196,6 +2196,154 @@ def _check_connectivity(host='api.erp.odrestech.com.br', port=443, timeout=8):
     except (socket.timeout, socket.gaierror, OSError):
         return False
 
+def atualizar_defy(token, today, gravar=True):
+    """DEFY do mês corrente: vendas (relatório de itens), estoque inicial, entradas e estoque real (por IMEI).
+    Qualquer falha de leitura levanta exceção e mantém o documento anterior."""
+    import time
+    from datetime import datetime, timedelta
+
+    PREMIO_MIN, PREMIO_VALOR = 1199.99, 20
+    NOME, VARIACAO = 'SMARTPHONE MOTOROLA DEFY', 1003
+    inicio = today[:7] + '-01'
+    hdr = {'Authorization': f'Bearer {token}', 'Accept': 'application/json'}
+
+    def get(path):
+        for tentativa in range(3):
+            try:
+                r = requests.get(ERP_BASE + path, headers=hdr, timeout=90)
+                r.raise_for_status()
+                return r.json()
+            except requests.exceptions.RequestException:
+                if tentativa == 2:
+                    raise
+                time.sleep(5)
+
+    def loja(nome):
+        return STORE_MAP.get((nome or '').strip().upper())
+
+    # 1. Vendas do mês, item a item
+    itens, cur, fim = [], datetime.strptime(inicio, '%Y-%m-%d'), datetime.strptime(today, '%Y-%m-%d')
+    while cur <= fim:
+        ate = min(cur + timedelta(days=3), fim)
+        d = get(f'/reports/sales/product_sales?min={cur:%Y-%m-%d}&max={ate:%Y-%m-%d}')
+        itens += d.get('data', {}).get('detailed_items', [])
+        cur = ate + timedelta(days=1)
+    total_venda = {}
+    for i in itens:
+        total_venda[i['sale_id']] = total_venda.get(i['sale_id'], 0) + float(i.get('net_value') or 0)
+
+    dia_a_dia, lojas, vendedores, premiados, receita = {}, {}, {}, {}, 0.0
+    d = datetime.strptime(inicio, '%Y-%m-%d')
+    while d <= fim:
+        dia_a_dia[f'{d:%Y-%m-%d}'] = {'units': 0, 'sellers_raw': {}, 'premio_raw': {}, 'revenue': 0.0}
+        d += timedelta(days=1)
+    for i in itens:
+        if not (i.get('product_name') or '').upper().startswith(NOME):
+            continue
+        if (i.get('item_status') or '').lower() != 'sold':
+            continue
+        dia, sk = str(i.get('created_at'))[:10], loja(i.get('store_name'))
+        if dia not in dia_a_dia or not sk:
+            continue
+        qtd, valor = int(i.get('quantity') or 1), float(i.get('net_value') or 0)
+        chave = ((i.get('seller_name') or '?').strip(), sk)
+        e, k = dia_a_dia[dia], f'{chave[0]}___{sk}'
+        e['units'] += qtd
+        e['revenue'] += valor
+        e['sellers_raw'][k] = e['sellers_raw'].get(k, 0) + qtd
+        receita += valor
+        lojas.setdefault(sk, {'units': 0, 'sellers': []})['units'] += qtd
+        vendedores[chave] = vendedores.get(chave, 0) + qtd
+        if total_venda[i['sale_id']] >= PREMIO_MIN:
+            e['premio_raw'][k] = e['premio_raw'].get(k, 0) + qtd
+            premiados[chave] = premiados.get(chave, 0) + qtd
+    total = sum(l['units'] for l in lojas.values())
+    for sk, l in lojas.items():
+        l['sellers'] = [{'name': n, 'units': v} for (n, s), v in vendedores.items() if s == sk]
+
+    premio_lojas = {}
+    for (nome, sk), q in sorted(premiados.items(), key=lambda x: -x[1]):
+        p = premio_lojas.setdefault(sk, {'qualifyingUnits': 0, 'totalPrize': 0, 'sellers': []})
+        p['qualifyingUnits'] += q
+        p['totalPrize'] += q * PREMIO_VALOR
+        p['sellers'].append({'name': nome, 'qualifyingUnits': q, 'prize': q * PREMIO_VALOR})
+
+    # 2. Estoque: um registro por aparelho (IMEI) + saldo do ERP
+    aparelhos, pagina = [], 1
+    while pagina:
+        d = get(f'/stock_items?filter[product_variation_id_eq]={VARIACAO}&page={pagina}')
+        aparelhos += d['stock_items']
+        pagina = d['pagy'].get('next')
+    saldo = get(f'/stocks/all_stocks_store_available?filter[product_variation_id_eq]={VARIACAO}')['stocks']
+    if not aparelhos or not saldo:
+        raise RuntimeError('estoque DEFY vazio no ERP')
+
+    url = (f'https://firestore.googleapis.com/v1/projects/{FIREBASE_PROJ}'
+           f'/databases/(default)/documents/ts_d360/defy_{today[:4]}_{today[5:7]}')
+    inicial = None
+    anterior = requests.get(f'{url}?key={FIREBASE_KEY}', timeout=20)
+    if anterior.status_code == 200:
+        v = (anterior.json().get('fields', {}).get('estoque', {}).get('mapValue', {})
+             .get('fields', {}).get('inicial', {}).get('integerValue'))
+        inicial = int(v) if v is not None else None
+    elif anterior.status_code != 404:
+        anterior.raise_for_status()
+    if inicial is None:   # calculado uma vez no mês e depois mantido
+        inicial = sum(1 for a in aparelhos if a['created_at'][:10] < inicio and
+                      (a['status'] == 'available' or (a['status'] == 'sold' and a['updated_at'][:10] >= inicio)))
+
+    estoque_loja = {}
+    for a in aparelhos:
+        sk = loja(a.get('store_location'))
+        if a['status'] == 'available' and sk:
+            estoque_loja[sk] = estoque_loja.get(sk, 0) + 1
+
+    doc = {
+        'savedAt': int(time.time() * 1000), 'lastDate': today, 'mes': today[:7],
+        'totalUnits': total, 'totalRevenue': receita,
+        'ticketMedio': receita / total if total else 0.0,
+        'stores': lojas,
+        'sellers': [{'name': n, 'store': s, 'units': v}
+                    for (n, s), v in sorted(vendedores.items(), key=lambda x: -x[1])][:20],
+        'dia_a_dia': dia_a_dia,
+        'diaResumo': {d: e['units'] for d, e in dia_a_dia.items()},
+        'estoque': {
+            'inicial': inicial,
+            'entradas': sum(1 for a in aparelhos if a['created_at'][:10] >= inicio),
+            'atual': sum(1 for a in aparelhos if a['status'] == 'available'),
+            'saldoERP': sum(int(s['quantity']) for s in saldo),
+            'porLoja': estoque_loja,
+        },
+        'premio': {
+            'prizePerSale': PREMIO_VALOR, 'minPrice': PREMIO_MIN,
+            'totalQualifying': sum(premiados.values()),
+            'totalPrize': sum(premiados.values()) * PREMIO_VALOR,
+            'stores': premio_lojas,
+            'sellers': [{'name': n, 'store': s, 'qualifyingUnits': v, 'prize': v * PREMIO_VALOR}
+                        for (n, s), v in sorted(premiados.items(), key=lambda x: -x[1])],
+        },
+    }
+
+    def fs(v):
+        if isinstance(v, bool):  return {'booleanValue': v}
+        if isinstance(v, int):   return {'integerValue': str(v)}
+        if isinstance(v, float): return {'doubleValue': v}
+        if isinstance(v, list):  return {'arrayValue': {'values': [fs(i) for i in v]}}
+        if isinstance(v, dict):  return {'mapValue': {'fields': {k: fs(x) for k, x in v.items()}}}
+        return {'stringValue': str(v)}
+
+    e = doc['estoque']
+    print(f"  DEFY {today[:7]}: {total} vendidas | estoque inicial {e['inicial']}, entradas {e['entradas']}, "
+          f"atual {e['atual']} (saldo ERP {e['saldoERP']})")
+    if gravar:
+        mask = '&'.join(f'updateMask.fieldPaths={k}' for k in doc)
+        r = requests.patch(f'{url}?key={FIREBASE_KEY}&{mask}',
+                           json={'fields': {k: fs(v) for k, v in doc.items()}}, timeout=60)
+        r.raise_for_status()
+        print('  ✅ DEFY Firestore OK')
+    return doc
+
+
 def main():
     if not _check_connectivity():
         print("ERRO: ERP inacessível (DNS/rede) — abortando sem retries")
@@ -2856,255 +3004,12 @@ def main():
     _agend_fat_dia_fs = {sk: round(agend_hoje.get(sk, {}).get('total', 0), 2) for sk in STORE_KEYS_ORDER}
     save_d360_to_firestore(sales, acess, acess_dia, today_sellers_proc, fin, fin_acum, agend, top_fin_mes_bd_by_store, fin_bd_by_store, top_cautelar, cautelar_dia, html_preserved_totals=html_preserved_totals, agend_dia=_agend_fat_dia_fs)
 
-    # Apuração DEFY — Motorola DEFY (product_variation_id=1003) desde 01/10/2026
-    # Acumulação incremental: busca apenas o dia atual e soma ao histórico no Firestore.
-    # Se não houver histórico, faz backfill completo desde 01/10/2026.
-    print("\nApurando vendas DEFY...")
+    # Apuração DEFY do mês corrente (vendas + estoque)
+    print("\nApurando DEFY...")
     try:
-        import time as _tm_defy
-        from datetime import datetime as _dt_defy, timedelta as _td_defy
-        from concurrent.futures import ThreadPoolExecutor, as_completed as _as_completed
-
-        _PREMIO_MIN   = 1199.99
-        _PREMIO_VALOR = 20
-        _DEFY_INICIO  = '2026-10-01'
-
-        # --- helpers Firestore read ---
-        def _fs_val(v):
-            if not isinstance(v, dict): return v
-            if 'stringValue'  in v: return v['stringValue']
-            if 'integerValue' in v: return int(v['integerValue'])
-            if 'doubleValue'  in v: return float(v['doubleValue'])
-            if 'booleanValue' in v: return v['booleanValue']
-            if 'nullValue'    in v: return None
-            if 'arrayValue'   in v: return [_fs_val(i) for i in v['arrayValue'].get('values', [])]
-            if 'mapValue'     in v: return {k2: _fs_val(v2) for k2, v2 in v['mapValue'].get('fields', {}).items()}
-            return v
-
-        # 1. Ler estado atual do Firestore
-        _defy_get_url = (f'https://firestore.googleapis.com/v1/projects/{FIREBASE_PROJ}'
-                         f'/databases/(default)/documents/ts_d360/defy_out2026?key={FIREBASE_KEY}')
-        _defy_get_r   = requests.get(_defy_get_url, timeout=15)
-        _defy_current = {}
-        if _defy_get_r.status_code == 200:
-            _defy_current = {k: _fs_val(v) for k, v in _defy_get_r.json().get('fields', {}).items()}
-
-        # dia_a_dia: dict date_str -> {'units': N, 'sellers_raw': {key: N}, 'premio_raw': {key: N}}
-        _dia_a_dia = _defy_current.get('dia_a_dia') or {}
-        if not isinstance(_dia_a_dia, dict): _dia_a_dia = {}
-
-        # 2. Determinar período a buscar
-        # Força backfill completo se alguma entrada com vendas não tiver 'revenue' (campo novo).
-        _missing_revenue = any(
-            'revenue' not in _e for _e in _dia_a_dia.values() if _e.get('units', 0) > 0
-        )
-        _fetch_start = _DEFY_INICIO if (not _dia_a_dia or _missing_revenue) else today
-        if _missing_revenue:
-            print("  Backfill forçado: campo 'revenue' ausente em entradas existentes")
-        print(f"  Período a buscar: {_fetch_start} → {today}")
-
-        # 3. Coletar candidatos por faixa de preço
-        _candidates = []
-        _dp, _dpp = 1, 100
-        while True:
-            try:
-                _dr = requests.get(
-                    f'{ERP_BASE}/reports/sales?start_date={_fetch_start}&end_date={today}&per_page={_dpp}&page={_dp}',
-                    headers={'Authorization': f'Bearer {token}', 'Accept': 'application/json'}, timeout=30)
-                if _dr.status_code != 200:
-                    print(f"  DEFY pág {_dp}: HTTP {_dr.status_code} — pulando")
-                    break
-                _dd = _dr.json()
-            except Exception as _ep:
-                print(f"  DEFY pág {_dp}: erro {_ep} — interrompendo coleta")
-                break
-            for _s in _dd.get('sales', []):
-                _t = float(_s.get('total', 0) or 0)
-                if 700 <= _t <= 3000:
-                    _candidates.append(_s)
-            _dpagy = _dd.get('pagy', {})
-            if _dp >= _dpagy.get('last', 1):
-                break
-            _dp += 1
-        print(f"  Candidatos DEFY (R$700-3000): {len(_candidates)}")
-
-        # 4. Verificar sale_items em paralelo
-        def _check_defy(s):
-            for _attempt in range(2):
-                try:
-                    _r2 = requests.get(f'{ERP_BASE}/sales/{s["id"]}',
-                        headers={'Authorization': f'Bearer {token}', 'Accept': 'application/json'}, timeout=30)
-                    if _r2.status_code == 200:
-                        break
-                except requests.exceptions.RequestException:
-                    pass
-            else:
-                return None
-            _d2 = _r2.json()
-            _defy_items = [_it for _it in _d2.get('sale_items', []) if _it.get('product_variation_id') == 1003]
-            if not _defy_items:
-                return None
-            _sel  = _d2.get('seller') or {}
-            _sto  = _d2.get('store') or {}
-            _date = str(_d2.get('sold_at') or _d2.get('created_at') or s.get('date') or today)[:10]
-            # Quantidade de unidades DEFY na venda
-            _defy_qty = sum(int(_it.get('quantity') or _it.get('qty') or 1) for _it in _defy_items)
-            # Ticket médio = total da venda / qtd DEFY (venda é de R$700-3000, DEFY é o produto principal)
-            _sale_total = float(_d2.get('total', 0) or 0)
-            return {
-                'seller': _sel.get('name', '?') if isinstance(_sel, dict) else '?',
-                'store':  _sto.get('name', s.get('store_name', '?')) if isinstance(_sto, dict) else s.get('store_name', '?'),
-                'total':  _sale_total,
-                'date':   _date,
-                'qty':    _defy_qty,
-            }
-
-        _new_raw = []
-        with ThreadPoolExecutor(max_workers=8) as _ex:
-            _futs = {_ex.submit(_check_defy, c): c for c in _candidates}
-            for _f in _as_completed(_futs):
-                _res = _f.result()
-                if _res:
-                    _new_raw.append(_res)
-
-        # 5. Agrupar novas vendas por dia
-        _new_by_day = {}  # date -> list of sales
-        for _sale in _new_raw:
-            _d = _sale['date']
-            _new_by_day.setdefault(_d, []).append(_sale)
-
-        # 6. Atualizar dia_a_dia: substituir apenas os dias no período buscado
-        for _d, _day_sales in _new_by_day.items():
-            _day_sellers_raw  = {}  # "nome___loja" -> units
-            _day_premio_raw   = {}  # "nome___loja" -> qualifying
-            _day_revenue = 0.0
-            for _sale in _day_sales:
-                _raw = (_sale['store'] or '').strip().upper()
-                _sk  = STORE_MAP.get(_raw)
-                _day_revenue += float(_sale.get('total', 0) or 0)
-                if not _sk: continue
-                _nm  = (_sale['seller'] or '').strip()
-                _k   = f'{_nm}___{_sk}'
-                _qty = _sale.get('qty', 1)
-                _day_sellers_raw[_k]  = _day_sellers_raw.get(_k, 0) + _qty
-                if _sale.get('total', 0) >= _PREMIO_MIN:
-                    _day_premio_raw[_k] = _day_premio_raw.get(_k, 0) + _qty
-            _dia_a_dia[_d] = {
-                'units':       sum(_s.get('qty', 1) for _s in _day_sales),
-                'sellers_raw': _day_sellers_raw,
-                'premio_raw':  _day_premio_raw,
-                'revenue':     _day_revenue,
-            }
-
-        # Dias no período sem vendas DEFY → garantir que existam como zero
-        _fetch_dt   = _dt_defy.strptime(_fetch_start, '%Y-%m-%d')
-        _today_dt   = _dt_defy.strptime(today, '%Y-%m-%d')
-        _cur_dt     = _fetch_dt
-        while _cur_dt <= _today_dt:
-            _ds = _cur_dt.strftime('%Y-%m-%d')
-            if _ds not in _dia_a_dia:
-                _dia_a_dia[_ds] = {'units': 0, 'sellers_raw': {}, 'premio_raw': {}}
-            _cur_dt += _td_defy(days=1)
-
-        # 7. Agregar todos os dias → totais acumulados
-        _defy_stores      = {}
-        _defy_sellers_raw = {}  # (name, sk) -> units
-        _premio_raw       = {}  # (name, sk) -> qualifying
-        _total_revenue    = 0.0
-
-        for _d_entry in _dia_a_dia.values():
-            _total_revenue += float(_d_entry.get('revenue', 0) or 0)
-            for _k, _u in _d_entry.get('sellers_raw', {}).items():
-                _nm2, _sk2 = _k.rsplit('___', 1)
-                _key2 = (_nm2, _sk2)
-                _defy_sellers_raw[_key2] = _defy_sellers_raw.get(_key2, 0) + _u
-                _defy_stores.setdefault(_sk2, {'units': 0, 'sellers': []})
-                _defy_stores[_sk2]['units'] += _u
-            for _k, _q in _d_entry.get('premio_raw', {}).items():
-                _nm2, _sk2 = _k.rsplit('___', 1)
-                _premio_raw[(_nm2, _sk2)] = _premio_raw.get((_nm2, _sk2), 0) + _q
-
-        _defy_sellers = [{'name': k[0], 'store': k[1], 'units': v}
-                         for k, v in _defy_sellers_raw.items()]
-        _defy_sellers.sort(key=lambda x: -x['units'])
-        for _sk, _sv in _defy_stores.items():
-            _sv['sellers'] = [{'name': k[0], 'units': v}
-                              for k, v in _defy_sellers_raw.items() if k[1] == _sk]
-
-        _defy_total_calc = sum(s['units'] for s in _defy_stores.values())
-        # Nunca reduzir o total em relação ao Firestore (proteção contra falhas parciais de API)
-        _defy_total_stored = int(_defy_current.get('totalUnits') or 0)
-        _defy_total = max(_defy_total_calc, _defy_total_stored)
-        if _defy_total > _defy_total_calc:
-            print(f"  Guard: calculado={_defy_total_calc} < Firestore={_defy_total_stored} → mantendo {_defy_total}")
-        _ticket_medio = (_total_revenue / _defy_total_calc) if _defy_total_calc > 0 else 0.0
-
-        # 8. Prêmio acumulado
-        _premio_stores = {}
-        for (_nm2, _sk2), _q in _premio_raw.items():
-            if _sk2 not in _premio_stores:
-                _premio_stores[_sk2] = {'qualifyingUnits': 0, 'totalPrize': 0, 'sellers': []}
-            _premio_stores[_sk2]['qualifyingUnits'] += _q
-            _premio_stores[_sk2]['totalPrize']      += _q * _PREMIO_VALOR
-            _premio_stores[_sk2]['sellers'].append({'name': _nm2, 'qualifyingUnits': _q, 'prize': _q * _PREMIO_VALOR})
-        for _sk2 in _premio_stores:
-            _premio_stores[_sk2]['sellers'].sort(key=lambda x: -x['qualifyingUnits'])
-
-        _premio_sellers_list = [
-            {'name': k[0], 'store': k[1], 'qualifyingUnits': v, 'prize': v * _PREMIO_VALOR}
-            for k, v in _premio_raw.items()
-        ]
-        _premio_sellers_list.sort(key=lambda x: -x['qualifyingUnits'])
-        _premio_total_q     = sum(v for v in _premio_raw.values())
-        _premio_total_prize = _premio_total_q * _PREMIO_VALOR
-        print(f"  DEFY: {_defy_total} unidades acumuladas | prêmio: {_premio_total_q}×  → R${_premio_total_prize}")
-
-        # dia_a_dia simples para o JS (só units por dia, ordenado)
-        _dia_resumo = {_d: _e['units'] for _d, _e in sorted(_dia_a_dia.items())}
-
-        _defy_doc = {
-            'savedAt':      int(_tm_defy.time() * 1000),
-            'lastDate':     today,
-            'totalUnits':   _defy_total,
-            'totalRevenue': _total_revenue,
-            'ticketMedio':  _ticket_medio,
-            'stores':       _defy_stores,
-            'sellers':      _defy_sellers[:20],
-            'dia_a_dia':    _dia_a_dia,    # dados completos por dia (para acumulação)
-            'diaResumo':    _dia_resumo,   # units por dia (para o gráfico JS)
-            'premio': {
-                'prizePerSale':    _PREMIO_VALOR,
-                'minPrice':        _PREMIO_MIN,
-                'totalQualifying': _premio_total_q,
-                'totalPrize':      _premio_total_prize,
-                'stores':   _premio_stores,
-                'sellers':  _premio_sellers_list,
-            },
-        }
-        print(f"  DEFY: {_defy_total} unidades vendidas desde {_DEFY_INICIO}")
-        # Salva em ts_d360/defy_out2026
-
-        def _to_fs_defy(v):
-            if v is None:            return {'nullValue': None}
-            if isinstance(v, bool):  return {'booleanValue': v}
-            if isinstance(v, int):   return {'integerValue': str(v)}
-            if isinstance(v, float): return {'doubleValue': v}
-            if isinstance(v, list):  return {'arrayValue': {'values': [_to_fs_defy(i) for i in v]}}
-            if isinstance(v, dict):  return {'mapValue': {'fields': {k2: _to_fs_defy(v2) for k2, v2 in v.items()}}}
-            return {'stringValue': str(v)}
-
-        _defy_fields = {k: _to_fs_defy(v) for k, v in _defy_doc.items()}
-        _defy_mask = '&'.join(f'updateMask.fieldPaths={k}' for k in _defy_doc.keys())
-        _defy_url = (f'https://firestore.googleapis.com/v1/projects/{FIREBASE_PROJ}'
-                     f'/databases/(default)/documents/ts_d360/defy_out2026'
-                     f'?key={FIREBASE_KEY}&{_defy_mask}')
-        _dr = requests.patch(_defy_url, json={'fields': _defy_fields}, timeout=60)
-        if _dr.status_code in (200, 201):
-            print(f'  ✅ DEFY Firestore OK')
-        else:
-            print(f'  AVISO DEFY Firestore: {_dr.status_code}: {_dr.text[:200]}')
-    except Exception as _e_defy:
-        print(f"  AVISO: erro na apuração DEFY: {_e_defy}")
+        atualizar_defy(token, today)
+    except Exception as e:
+        print(f"  AVISO: erro na apuração DEFY: {e}")
 
 if __name__ == '__main__':
     main()

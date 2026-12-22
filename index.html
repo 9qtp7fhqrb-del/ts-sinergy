@@ -3722,7 +3722,7 @@
               <span style="font-size:2rem;">🏍️</span>
               <div>
                 <div style="font-size:1.1rem;font-weight:800;color:#93c5fd;letter-spacing:.04em;">MOTOROLA DEFY</div>
-                <div style="font-size:.7rem;color:#64748b;margin-top:.1rem;">Apuração de Vendas · Outubro 2026 · Meta: 100 unidades</div>
+                <div style="font-size:.7rem;color:#64748b;margin-top:.1rem;" id="_defy-sub">Apuração de Vendas · Meta: 100 unidades</div>
               </div>
             </div>
             <div id="_defy-body"></div>
@@ -3761,25 +3761,40 @@
 
           let _defyCached = null; // dados carregados — evita re-fetch ao voltar
 
-          window._defyAbrir = async function() {
+          /* Mês corrente no horário de Brasília */
+          function _defyMes() {
+            const d = new Date(Date.now() - 3*3600*1000), y = d.getUTCFullYear(), m = d.getUTCMonth();
+            const nomes = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+            const mm = String(m+1).padStart(2,'0');
+            return { id:'defy_'+y+'_'+mm, label:nomes[m]+' '+y, mm:mm, dias:new Date(Date.UTC(y, m+1, 0)).getUTCDate() };
+          }
+
+          window._defyAbrir = async function(usarCache) {
             const modalBg = document.getElementById('_defy-modal-bg');
             modalBg.style.display = 'flex';
             const body = document.getElementById('_defy-body');
             body.innerHTML = '<div style="text-align:center;padding:3rem;color:#93c5fd;font-size:.9rem;">⏳ Buscando dados...</div>';
             try {
-              const defyDoc = await window._acadDB.collection('ts_d360').doc('defy_out2026').get();
-              if (!defyDoc.exists) throw new Error('Dados DEFY ainda não disponíveis. Aguarde a próxima atualização automática (até 30 min).');
-              const raw = defyDoc.data();
+              const mes = _defyMes();
+              let raw = usarCache === true ? _defyCached : null;
+              if (!raw) {
+                const defyDoc = await window._acadDB.collection('ts_d360').doc(mes.id).get();
+                if (!defyDoc.exists) throw new Error('Dados DEFY de ' + mes.label + ' ainda não disponíveis. Aguarde a próxima atualização automática (até 30 min).');
+                raw = defyDoc.data();
+              }
               _defyCached = raw;
+              document.getElementById('_defy-sub').textContent = 'Apuração de Vendas · ' + mes.label + ' · Meta: 100 unidades';
+              const est = raw.estoque || {};
+              const estLoja = est.porLoja || {};
               const stores = raw.stores || {};
               const allSellers = (raw.sellers || []).slice();
               let totalUnits = raw.totalUnits || 0;
-              const GOAL = 100, ESTOQUE_INICIAL = 200, daysInMonth = 31;
+              const GOAL = 100, daysInMonth = mes.dias;
               const todayKey = new Date(Date.now() - 3*3600*1000).toISOString().slice(0,10);
               const vendidasHoje = (raw.diaResumo || {})[todayKey] || 0;
               const daysElapsed = new Date(Date.now() - 3*3600*1000).getUTCDate();
               const daysRemaining = daysInMonth - daysElapsed;
-              const estoqueAtual = Math.max(0, ESTOQUE_INICIAL - totalUnits);
+              const estoqueAtual = est.atual || 0;
               const dailyRate = daysElapsed > 0 ? totalUnits / daysElapsed : 0;
               const projection = Math.round(dailyRate * daysInMonth);
               const faltam = Math.max(0, GOAL - totalUnits);
@@ -3807,9 +3822,22 @@
                       ${vendidasHoje>0?`<div style="font-size:.52rem;color:#4ade80;margin-top:.3rem;letter-spacing:.06em;">VER LOJAS ▸</div>`:''}
                     </div>`;
               h += `<div class="_defy-card"><div style="font-size:1.65rem;font-weight:900;color:${faltam===0?'#4ade80':'#f87171'};line-height:1;">${faltam}</div><div style="font-size:.58rem;color:#64748b;margin-top:.2rem;">FALTAM</div></div>`;
-              h += `<div class="_defy-card"><div style="font-size:1.65rem;font-weight:900;color:#a78bfa;line-height:1;">${estoqueAtual}</div><div style="font-size:.58rem;color:#64748b;margin-top:.2rem;">ESTOQUE</div></div>`;
+              h += `<div class="_defy-card"><div style="font-size:1.65rem;font-weight:900;color:#a78bfa;line-height:1;">${estoqueAtual}</div><div style="font-size:.58rem;color:#64748b;margin-top:.2rem;">ESTOQUE REAL</div></div>`;
               h += `<div class="_defy-card"><div style="font-size:1.65rem;font-weight:900;color:${metaDiariaC};line-height:1;">${necessDia}</div><div style="font-size:.58rem;color:#64748b;margin-top:.2rem;">META/DIA</div></div>`;
               h += `<div class="_defy-card"><div style="font-size:1.35rem;font-weight:900;color:${tmC};line-height:1;">${tmFmt}</div><div style="font-size:.58rem;color:#64748b;margin-top:.2rem;">TICKET MÉD.</div></div>`;
+              h += `</div>`;
+              // Movimento do estoque no mês
+              const ajuste = estoqueAtual - ((est.inicial||0) + (est.entradas||0) - totalUnits);
+              const passo = (rotulo, valor, cor) => `<div style="flex:1;min-width:88px;text-align:center;"><div style="font-size:1.05rem;font-weight:900;color:${cor};">${valor}</div><div style="font-size:.55rem;color:#64748b;margin-top:.15rem;">${rotulo}</div></div>`;
+              h += `<div style="background:rgba(167,139,250,.06);border:1px solid rgba(167,139,250,.2);border-radius:.65rem;padding:.7rem .5rem;margin-bottom:1.1rem;">`;
+              h += `<div style="display:flex;flex-wrap:wrap;gap:.4rem;">`;
+              h += passo('ESTOQUE EM 01/' + mes.mm, est.inicial || 0, '#cbd5e1');
+              h += passo('ENTRADAS', '+' + (est.entradas || 0), '#4ade80');
+              h += passo('VENDAS', '−' + totalUnits, '#93c5fd');
+              if (ajuste) h += passo('TROCAS/AJUSTES', (ajuste > 0 ? '+' : '−') + Math.abs(ajuste), '#fbbf24');
+              h += passo('ESTOQUE REAL', estoqueAtual, '#a78bfa');
+              h += `</div>`;
+              if ((est.saldoERP || 0) !== estoqueAtual) h += `<div style="font-size:.58rem;color:#64748b;text-align:center;margin-top:.45rem;">Estoque real = aparelhos com IMEI disponível. Saldo no ERP: ${est.saldoERP}.</div>`;
               h += `</div>`;
               // Progresso + ritmo
               h += `<div style="margin-bottom:1.5rem;">`;
@@ -3837,7 +3865,7 @@
                 h += `<div style="display:flex;align-items:flex-end;gap:3px;height:52px;">`;
                 accPts.forEach(({d, v}) => {
                   const barH = Math.max(3, Math.round((v / GOAL) * 52));
-                  const isToday = d === new Date().toISOString().slice(0,10);
+                  const isToday = d === todayKey;
                   const col = isToday ? '#93c5fd' : 'rgba(148,163,184,.35)';
                   const day = parseInt(d.slice(8));
                   h += `<div title="Dia ${day}: ${v} unid acumuladas" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;">`;
@@ -3848,12 +3876,14 @@
                 h += `</div>`;
                 h += `</div>`;
               }
+              // Lojas com DEFY no mês (estoque ou venda) dividem a meta
+              const ativas = _DORDER.filter(lk => estLoja[lk] || stores[lk]);
               // Por subrede
               h += `<div style="margin-bottom:1.5rem;">`;
               h += `<div style="font-size:.7rem;font-weight:700;color:#94a3b8;letter-spacing:.07em;margin-bottom:.65rem;">POR SUBREDE</div>`;
               for (const sn of _DSN) {
                 const snU = sn.lojas.reduce((a,lk)=>a+(stores[lk]?.units||0),0);
-                const snGoal = Math.round(GOAL * sn.lojas.length / 12);
+                const snGoal = Math.round(GOAL * sn.lojas.filter(lk=>ativas.includes(lk)).length / Math.max(1, ativas.length));
                 const snExp = Math.round((snGoal / daysInMonth) * daysElapsed);
                 const snPct = Math.min(100, snGoal>0 ? Math.round((snU/snGoal)*100) : 0);
                 const snOk = snU >= snExp;
@@ -3869,7 +3899,7 @@
               h += `<div style="margin-bottom:1.5rem;">`;
               h += `<div style="font-size:.7rem;font-weight:700;color:#94a3b8;letter-spacing:.07em;margin-bottom:.65rem;">POR LOJA</div>`;
               h += `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.5rem;">`;
-              const lGoal = Math.round(GOAL/12);
+              const lGoal = Math.round(GOAL / Math.max(1, ativas.length));
               const lExp = Math.round((lGoal/daysInMonth)*daysElapsed);
               for (const lk of _DORDER) {
                 const lu = stores[lk]?.units || 0;
@@ -3880,6 +3910,7 @@
                 h += `<span style="font-size:.72rem;font-weight:600;color:#cbd5e1;">${_DLB[lk]}</span>`;
                 h += `<span style="font-size:1.05rem;font-weight:900;color:${lC};">${lu}</span>`;
                 h += `</div>`;
+                h += `<div style="font-size:.62rem;color:#a78bfa;margin-top:.2rem;">estoque: ${estLoja[lk] || 0}</div>`;
                 if (top) {
                   h += `<div style="font-size:.62rem;color:#64748b;margin-top:.2rem;">🏆 ${top.name.split(' ')[0]} (${top.units})</div>`;
                 } else {
@@ -4178,7 +4209,7 @@
             h += `<button onclick="_defyVoltarPrincipal()" style="display:flex;align-items:center;gap:.35rem;padding:.35rem .8rem;border-radius:.5rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#94a3b8;font-size:.72rem;font-weight:600;cursor:pointer;flex-shrink:0;" onmouseover="this.style.background='rgba(255,255,255,.1)'" onmouseout="this.style.background='rgba(255,255,255,.05)'">← Voltar</button>`;
             h += `<div style="flex:1;">`;
             h += `<div style="font-size:1rem;font-weight:800;color:#e2e8f0;">${storeName}</div>`;
-            h += `<div style="font-size:.68rem;color:#64748b;margin-top:.1rem;">🏍️ DEFY — Outubro 2026</div>`;
+            h += `<div style="font-size:.68rem;color:#64748b;margin-top:.1rem;">🏍️ DEFY — ${_defyMes().label} · estoque: ${((_defyCached.estoque||{}).porLoja||{})[lk] || 0}</div>`;
             h += `</div>`;
             h += `<div style="text-align:right;"><div style="font-size:2rem;font-weight:900;color:${totalLoja>0?'#93c5fd':'#374151'};line-height:1;">${totalLoja}</div><div style="font-size:.62rem;color:#64748b;">unid</div></div>`;
             h += `</div>`;
@@ -4227,92 +4258,7 @@
           };
 
           window._defyVoltarPrincipal = function() {
-            // Re-abre o popup principal re-usando os dados em cache (sem novo fetch)
-            if (!_defyCached) { _defyAbrir(); return; }
-            const raw = _defyCached;
-            const stores = raw.stores || {};
-            const allSellers = (raw.sellers || []).slice();
-            const totalUnits = raw.totalUnits || 0;
-            const GOAL = 100, ESTOQUE = 200, daysInMonth = 31;
-            const daysElapsed = new Date().getDate();
-            const daysRemaining = daysInMonth - daysElapsed;
-            const dailyRate = daysElapsed > 0 ? totalUnits / daysElapsed : 0;
-            const projection = Math.round(dailyRate * daysInMonth);
-            const faltam = Math.max(0, GOAL - totalUnits);
-            const necessDia = (faltam / Math.max(1, daysRemaining)).toFixed(1);
-            const expectedByNow = Math.round((GOAL / daysInMonth) * daysElapsed);
-            const pct = Math.min(100, Math.round((totalUnits / GOAL) * 100));
-            const onTrack = totalUnits >= expectedByNow;
-            allSellers.sort((a,b) => b.units - a.units);
-            const bc = pct >= 100 ? '#4ade80' : onTrack ? '#3b82f6' : '#f87171';
-            const rC = parseFloat(necessDia) > dailyRate * 1.2 ? '#f87171' : '#4ade80';
-            const lGoal = Math.round(GOAL/12);
-            const lExp = Math.round((lGoal/daysInMonth)*daysElapsed);
-            const medals = ['🥇','🥈','🥉'];
-            let h = '';
-            h += `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;margin-bottom:1.1rem;">`;
-            h += `<div class="_defy-card"><div style="font-size:1.65rem;font-weight:900;color:#93c5fd;line-height:1;">${totalUnits}</div><div style="font-size:.58rem;color:#64748b;margin-top:.2rem;">VENDIDAS</div></div>`;
-            h += `<div class="_defy-card"><div style="font-size:1.65rem;font-weight:900;color:${faltam===0?'#4ade80':'#f87171'};line-height:1;">${faltam}</div><div style="font-size:.58rem;color:#64748b;margin-top:.2rem;">FALTAM</div></div>`;
-            h += `<div class="_defy-card"><div style="font-size:1.65rem;font-weight:900;color:#a78bfa;line-height:1;">${ESTOQUE}</div><div style="font-size:.58rem;color:#64748b;margin-top:.2rem;">ESTOQUE</div></div>`;
-            h += `<div class="_defy-card"><div style="font-size:1.65rem;font-weight:900;color:#a78bfa;line-height:1;">${daysRemaining}</div><div style="font-size:.58rem;color:#64748b;margin-top:.2rem;">DIAS REST.</div></div>`;
-            h += `</div>`;
-            h += `<div style="margin-bottom:1.5rem;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.4rem;"><span style="font-size:.7rem;font-weight:700;color:#94a3b8;letter-spacing:.07em;">META: ${GOAL} UNIDADES</span><span style="font-size:.8rem;font-weight:700;color:${bc};">${totalUnits} / ${GOAL} (${pct}%)</span></div><div class="_defy-bar-bg"><div class="_defy-bar-fill" id="_defy-bar-main" style="width:0%;background:linear-gradient(90deg,${bc},${bc}99);"></div></div><div style="display:flex;gap:.9rem;margin-top:.5rem;flex-wrap:wrap;"><span style="font-size:.63rem;color:#475569;">Ritmo atual: <b style="color:#93c5fd;">${dailyRate.toFixed(1)}/dia</b></span><span style="font-size:.63rem;color:#475569;">Necessário: <b style="color:${rC};">${necessDia}/dia</b></span><span style="font-size:.63rem;color:#475569;">Projeção: <b style="color:${onTrack?'#4ade80':'#f87171'};">${projection} unid</b></span></div></div>`;
-            // Gráfico de acumulação diária
-            const diaRes2 = raw.diaResumo || {};
-            const dias2   = Object.keys(diaRes2).sort();
-            if (dias2.length > 0) {
-              let acc2 = 0;
-              const accPts2 = dias2.map(d => { acc2 += (diaRes2[d]||0); return {d, v: acc2}; });
-              const todayStr2 = new Date().toISOString().slice(0,10);
-              h += `<div style="margin-bottom:1.5rem;"><div style="font-size:.7rem;font-weight:700;color:#94a3b8;letter-spacing:.07em;margin-bottom:.6rem;">ACUMULADO DIÁRIO</div><div style="display:flex;align-items:flex-end;gap:3px;height:52px;">`;
-              accPts2.forEach(({d, v}) => {
-                const bH = Math.max(3, Math.round((v / GOAL) * 52));
-                const col2 = d === todayStr2 ? '#93c5fd' : 'rgba(148,163,184,.35)';
-                const day2 = parseInt(d.slice(8));
-                h += `<div title="Dia ${day2}: ${v} unid" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;"><div style="width:100%;height:${bH}px;background:${col2};border-radius:2px 2px 0 0;"></div><div style="font-size:.48rem;color:#475569;">${day2}</div></div>`;
-              });
-              h += `</div></div>`;
-            }
-            h += `<div style="margin-bottom:1.5rem;"><div style="font-size:.7rem;font-weight:700;color:#94a3b8;letter-spacing:.07em;margin-bottom:.65rem;">POR SUBREDE</div>`;
-            for (const sn of _DSN) {
-              const snU = sn.lojas.reduce((a,lk)=>a+(stores[lk]?.units||0),0);
-              const snGoal = Math.round(GOAL * sn.lojas.length / 12);
-              const snExp = Math.round((snGoal / daysInMonth) * daysElapsed);
-              const snPct = Math.min(100, snGoal>0 ? Math.round((snU/snGoal)*100) : 0);
-              const snC = snU >= snExp ? '#4ade80' : '#f87171';
-              h += `<div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem;"><div style="min-width:130px;font-size:.75rem;font-weight:600;color:#cbd5e1;">${sn.name}</div><div style="flex:1;"><div class="_defy-bar-bg"><div class="_defy-bar-fill" style="width:${snPct}%;background:linear-gradient(90deg,${snC},${snC}99);"></div></div></div><div style="min-width:90px;text-align:right;font-size:.75rem;font-weight:700;color:${snC};">${snU} <span style="color:#475569;font-weight:400;">/ ${snGoal}</span></div></div>`;
-            }
-            h += `</div>`;
-            h += `<div style="margin-bottom:1.5rem;"><div style="font-size:.7rem;font-weight:700;color:#94a3b8;letter-spacing:.07em;margin-bottom:.65rem;">POR LOJA <span style="font-size:.6rem;color:#475569;font-weight:400;">(clique para ver ranking)</span></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.5rem;">`;
-            for (const lk of _DORDER) {
-              const lu = stores[lk]?.units || 0;
-              const lC = lu===0 ? '#374151' : lu>=lExp ? '#4ade80' : '#fbbf24';
-              const top = (stores[lk]?.sellers||[]).sort((a,b)=>b.units-a.units)[0];
-              h += `<button onclick="_defyVerLoja('${lk}')" style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:.65rem;padding:.65rem .75rem;width:100%;text-align:left;cursor:pointer;transition:background .15s,border-color .15s;" onmouseover="this.style.background='rgba(59,130,246,.08)';this.style.borderColor='rgba(59,130,246,.3)'" onmouseout="this.style.background='rgba(255,255,255,.03)';this.style.borderColor='rgba(255,255,255,.07)'">`;
-              h += `<div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:.72rem;font-weight:600;color:#cbd5e1;">${_DLB[lk]}</span><span style="font-size:1.05rem;font-weight:900;color:${lC};">${lu}</span></div>`;
-              h += top ? `<div style="font-size:.62rem;color:#64748b;margin-top:.2rem;">🏆 ${top.name.split(' ')[0]} (${top.units})</div>` : `<div style="font-size:.62rem;color:#374151;margin-top:.2rem;">sem vendas</div>`;
-              h += `</button>`;
-            }
-            h += `</div></div>`;
-            h += `<div><div style="font-size:.7rem;font-weight:700;color:#94a3b8;letter-spacing:.07em;margin-bottom:.65rem;">TOP VENDEDORES</div>`;
-            if (allSellers.length > 0) {
-              h += `<div style="display:flex;flex-direction:column;gap:.3rem;">`;
-              for (let i=0;i<Math.min(allSellers.length,10);i++) {
-                const s = allSellers[i];
-                h += `<div style="display:flex;align-items:center;gap:.65rem;padding:.45rem .75rem;background:rgba(255,255,255,.025);border-radius:.5rem;border:1px solid rgba(255,255,255,.05);"><span style="font-size:.9rem;min-width:1.5rem;">${medals[i]||`${i+1}.`}</span><span style="flex:1;font-size:.75rem;font-weight:600;color:#e2e8f0;">${s.name}</span><span style="font-size:.68rem;color:#64748b;">${_DLB[s.store]}</span><span style="font-size:.8rem;font-weight:800;color:#93c5fd;margin-left:.5rem;">${s.units}</span></div>`;
-              }
-              h += `</div>`;
-            } else {
-              h += `<div style="text-align:center;padding:1.25rem;color:#475569;font-size:.8rem;">Nenhuma venda registrada até o momento.</div>`;
-            }
-            h += `</div>`;
-            h += _defyPremioHtml(raw);
-            const body = document.getElementById('_defy-body');
-            body.innerHTML = h;
-            requestAnimationFrame(()=>requestAnimationFrame(()=>{
-              const bar = document.getElementById('_defy-bar-main');
-              if (bar) bar.style.width = pct + '%';
-            }));
+            _defyAbrir(true);   // re-renderiza com os dados em cache
           };
         })();
         </script>
