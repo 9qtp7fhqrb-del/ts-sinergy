@@ -9327,8 +9327,8 @@ const D360 = {
     // O sistema deriva automaticamente: margem por loja → subrede → rede
     // COMO ATUALIZAR: edite apenas margem_lojas com os valores do ERP por loja
     // ─────────────────────────────────────────────────────────────────────────────
-    margem_dia: 0.00,              // rede hoje · zerado automaticamente à meia-noite
-    margem_dia_subredes: { t1: 0.00, t2: 0.00, t3: 0.00, ind: 0.00 },
+    margem_dia: 39.00,              // rede hoje · zerado automaticamente à meia-noite
+    margem_dia_subredes: { t1: 0.00, t2: 0.00, t3: 0.00, ind: 39.00 },
     margem_dia_lojas: {
         cariacica:48.64, itabuna:42.38, moxuara:46.19, praiadacosta:56.42,
         barreiras:47.80, teixeira:50.14, laranjeiras:47.39, saomateus:49.36,
@@ -9350,10 +9350,10 @@ const D360 = {
         linhares:    49.26,
         eunapolis:   49.19,
         vilavelha:   45.01,
-        tiangua:   55.90,
+        tiangua:   53.03,
     },
     margem_subredes: {  // fallback quando margem_lojas estiver incompleta
-        t1: 45.96, t2: 47.83, t3: 49.72, ind: 48.56
+        t1: 45.96, t2: 47.83, t3: 49.72, ind: 48.53
     },
     // margem_mes: derivada automaticamente pelo _calcMargemPonderada (não editar)
     margem_mes: 48.00,
@@ -9535,11 +9535,11 @@ const D360 = {
                 {n:'Nycolly Calazans Paulo',i:'NC',p:22,t:25029.99,ds:8,ult:'22/12'},
                 {n:'stefany santiago rocha',i:'SS',p:26,t:24249.65,ds:14,ult:'22/12'},
                 {n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',p:1,t:1900.0}]},
-        tiangua:     { label:'Tianguá',            sigla:'TG', sub:'ind', meta:0, total:3420.0, ped:26, cancel:0, agend:1, agendCount:1, agendFat:1750.0, fat_dia:0, agend_fat_dia:0, acess_dia:0, dia_a_dia:{"22":3420.0,"23":3420.0}, acess_dia_top:[], cautelar_dia:{total:0,top:[]}, top_dia:[], fin_dia:0, fin_mes:1750.0, top_fin_mes:[{n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:1750.0,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:1750.0}]}], fin_bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:1750.0}], top_fin:[], metaAcess:0,
+        tiangua:     { label:'Tianguá',            sigla:'TG', sub:'ind', meta:0, total:4120.0, ped:27, cancel:0, agend:1, agendCount:1, agendFat:1750.0, fat_dia:700.0, agend_fat_dia:0, acess_dia:0, dia_a_dia:{"22":3420.0,"23":4120.0}, acess_dia_top:[], cautelar_dia:{total:0,top:[]}, top_dia:[{n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:700.0,p:1}], fin_dia:0, fin_mes:1750.0, top_fin_mes:[{n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:1750.0,bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:1750.0}]}], fin_bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:1750.0}], top_fin:[], metaAcess:0,
             agendamentos:{total:1750.0, fin:1750.0, fin_bd:[{nm:'PayJoy',t:0},{nm:'OdresCred',t:1750.0}], top:[{n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',t:1750.0,p:1}]},
             acessorios:{total:2020.0, top:[], dias:[]},
             cautelar:{protecao:{total:0},garantia:{total:0}},
-            top:[{n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',p:5,t:1960.0,ds:2,ult:'23/12'},
+            top:[{n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',p:6,t:2660.0,ds:2,ult:'23/12'},
                 {n:'Carlos Eduardo Silva Brito',i:'CE',p:9,t:835.0,ds:2,ult:'23/12'},
                 {n:'Antonia Ysaele da Costa Rosendo',i:'AY',p:10,t:475.0,ds:2,ult:'23/12'},
                 {n:'ELIZA QUEIROZ DE SOUZA',i:'EQ',p:2,t:150.0}]},
