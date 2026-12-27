@@ -9327,12 +9327,12 @@ const D360 = {
     // O sistema deriva automaticamente: margem por loja → subrede → rede
     // COMO ATUALIZAR: edite apenas margem_lojas com os valores do ERP por loja
     // ─────────────────────────────────────────────────────────────────────────────
-    margem_dia: 48.26,              // rede hoje · zerado automaticamente à meia-noite
-    margem_dia_subredes: { t1: 49.13, t2: 48.50, t3: 51.34, ind: 42.54 },
+    margem_dia: 48.08,              // rede hoje · zerado automaticamente à meia-noite
+    margem_dia_subredes: { t1: 49.13, t2: 48.50, t3: 50.28, ind: 42.54 },
     margem_dia_lojas: {
         cariacica:48.55, itabuna:54.03, moxuara:50.84, praiadacosta:60.99,
         barreiras:48.50, teixeira:42.85, laranjeiras:42.71, saomateus:53.42,
-        serra:51.07, montserrat:49.50, linhares:57.13, eunapolis:35.63, vilavelha:46.45,
+        serra:49.58, montserrat:49.50, linhares:57.13, eunapolis:35.63, vilavelha:46.45,
     },
     margem_lojas: {
         // ── FONTE PRIMÁRIA — atualizar aqui com o Relatório Gerencial por Loja ──
@@ -9345,7 +9345,7 @@ const D360 = {
         teixeira:    48.67,
         laranjeiras: 46.31,
         saomateus:   49.33,
-        serra:       49.58,
+        serra:       49.52,
         montserrat:  51.16,
         linhares:    48.58,
         eunapolis:   48.68,
@@ -9353,10 +9353,10 @@ const D360 = {
         tiangua:   46.41,
     },
     margem_subredes: {  // fallback quando margem_lojas estiver incompleta
-        t1: 46.07, t2: 47.75, t3: 49.65, ind: 47.91
+        t1: 46.07, t2: 47.75, t3: 49.63, ind: 47.91
     },
     // margem_mes: derivada automaticamente pelo _calcMargemPonderada (não editar)
-    margem_mes: 47.93,
+    margem_mes: 47.92,
 
     // ── Margem Black Friday (27-28/nov) ─────────────────────────────────────
     // Atualizado pelo update_d360.py exclusivamente nos dias 27 e 28
@@ -9488,15 +9488,15 @@ const D360 = {
                 {n:'LÍDIA DA PENHA DIOGO',i:'LD',p:48,t:51933.71,ds:41,ult:'25/12'},
                 {n:'MAXWELL FREITAS DA SILVA JUNIOR',i:'MF',p:36,t:50834.0,ds:17,ult:'14/12'},
                 {n:'jhennyfer eduarda rodrigues dos santos',i:'JE',p:16,t:12309.99,ds:6,ult:'23/12'}]},
-        serra:       { label:'Serra',              sigla:'SR', sub:'t3', meta:350000,  total:328513.97, ped:290,  cancel:0, agend:71, agendCount:71, agendFat:132529.99,  fat_dia:13640.0, agend_fat_dia:4140.0, acess_dia:590.0, dia_a_dia:{"1":14520.0,"2":18490.0,"4":49818.99,"5":82078.99,"6":87208.98,"9":123693.98,"10":129128.98,"11":136188.98,"14":192983.97,"16":209068.97,"17":219688.97,"18":223138.97,"19":252931.47,"20":262391.47,"21":267771.47,"22":280421.47,"23":300708.97,"24":314873.97,"25":314873.97,"26":328513.97}, acess_dia_top:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:320.0,p:4}, {n:'LUIZ HENRIQUE VIANA DA ROCHA',i:'LH',t:200.0,p:5}, {n:'Gabriel Moura Dos Reis',i:'GM',t:70.0,p:4}], cautelar_dia:{total:0,top:[]}, top_dia:[{n:'Gabriel Moura Dos Reis',i:'GM',t:7070.0,p:4}, {n:'Carlos Augusto Silva Falcão',i:'CA',t:5170.0,p:4}, {n:'LUIZ HENRIQUE VIANA DA ROCHA',i:'LH',t:1400.0,p:5}], fin_dia:4140.0, fin_mes:179119.0, top_fin_mes:[{n:'Gabriel Moura Dos Reis',i:'GM',t:98960.0,bd:[{nm:'PayJoy',t:5900.0},{nm:'OdresCred',t:93060.0}]},{n:'Carlos Augusto Silva Falcão',i:'CA',t:80159.0,bd:[{nm:'PayJoy',t:5950.0},{nm:'OdresCred',t:74209.0}]}], fin_bd:[{nm:'PayJoy',t:11850.0},{nm:'OdresCred',t:167269.0}], top_fin:[{n:'Gabriel Moura Dos Reis',i:'GM',t:4140.0}], metaAcess:41000, bf_meta:60000, bf_total:77788.99, bf_total_d27:21300.00, bf_total_d28:56488.99, bf_top:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:50069.99,p:29}, {n:'Gabriel Moura Dos Reis',i:'GM',t:13679.0,p:8}, {n:'LUIZ GUSTAVO',i:'LG',t:14040.0,p:2}], bf_acess_top:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:5019.99,p:29}, {n:'Gabriel Moura Dos Reis',i:'GM',t:1535.56,p:8}, {n:'LUIZ GUSTAVO',i:'LG',t:40.0,p:1}], bf_cautelar_top:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:540.0}], bf_top_d27:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:19360.0,p:4}, {n:'Gabriel Moura Dos Reis',i:'GM',t:1900.0,p:2}, {n:'LUIZ GUSTAVO',i:'LG',t:40.0,p:2}], bf_acess_top_d27:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:1700.0,p:4}, {n:'Gabriel Moura Dos Reis',i:'GM',t:275.56,p:2}, {n:'LUIZ GUSTAVO',i:'LG',t:40.0}], bf_cautelar_top_d27:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:240.0}], bf_top_d28:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:30709.99,p:16}, {n:'Gabriel Moura Dos Reis',i:'GM',t:11779.0,p:6}, {n:'LUIZ GUSTAVO',i:'LG',t:14000.0,p:1}], bf_acess_top_d28:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:3319.99,p:16}, {n:'Gabriel Moura Dos Reis',i:'GM',t:1260.0,p:6}], bf_cautelar_top_d28:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:300.0}],
+        serra:       { label:'Serra',              sigla:'SR', sub:'t3', meta:350000,  total:329903.97, ped:291,  cancel:0, agend:71, agendCount:71, agendFat:132529.99,  fat_dia:15030.0, agend_fat_dia:4140.0, acess_dia:630.0, dia_a_dia:{"1":14520.0,"2":18490.0,"4":49818.99,"5":82078.99,"6":87208.98,"9":123693.98,"10":129128.98,"11":136188.98,"14":192983.97,"16":209068.97,"17":219688.97,"18":223138.97,"19":252931.47,"20":262391.47,"21":267771.47,"22":280421.47,"23":300708.97,"24":314873.97,"25":314873.97,"26":329903.97}, acess_dia_top:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:360.0,p:5}, {n:'LUIZ HENRIQUE VIANA DA ROCHA',i:'LH',t:200.0,p:5}, {n:'Gabriel Moura Dos Reis',i:'GM',t:70.0,p:4}], cautelar_dia:{total:0,top:[]}, top_dia:[{n:'Gabriel Moura Dos Reis',i:'GM',t:7070.0,p:4}, {n:'Carlos Augusto Silva Falcão',i:'CA',t:6560.0,p:5}, {n:'LUIZ HENRIQUE VIANA DA ROCHA',i:'LH',t:1400.0,p:5}], fin_dia:4140.0, fin_mes:179119.0, top_fin_mes:[{n:'Gabriel Moura Dos Reis',i:'GM',t:98960.0,bd:[{nm:'PayJoy',t:5900.0},{nm:'OdresCred',t:93060.0}]},{n:'Carlos Augusto Silva Falcão',i:'CA',t:80159.0,bd:[{nm:'PayJoy',t:5950.0},{nm:'OdresCred',t:74209.0}]}], fin_bd:[{nm:'PayJoy',t:11850.0},{nm:'OdresCred',t:167269.0}], top_fin:[{n:'Gabriel Moura Dos Reis',i:'GM',t:4140.0}], metaAcess:41000, bf_meta:60000, bf_total:77788.99, bf_total_d27:21300.00, bf_total_d28:56488.99, bf_top:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:50069.99,p:29}, {n:'Gabriel Moura Dos Reis',i:'GM',t:13679.0,p:8}, {n:'LUIZ GUSTAVO',i:'LG',t:14040.0,p:2}], bf_acess_top:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:5019.99,p:29}, {n:'Gabriel Moura Dos Reis',i:'GM',t:1535.56,p:8}, {n:'LUIZ GUSTAVO',i:'LG',t:40.0,p:1}], bf_cautelar_top:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:540.0}], bf_top_d27:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:19360.0,p:4}, {n:'Gabriel Moura Dos Reis',i:'GM',t:1900.0,p:2}, {n:'LUIZ GUSTAVO',i:'LG',t:40.0,p:2}], bf_acess_top_d27:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:1700.0,p:4}, {n:'Gabriel Moura Dos Reis',i:'GM',t:275.56,p:2}, {n:'LUIZ GUSTAVO',i:'LG',t:40.0}], bf_cautelar_top_d27:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:240.0}], bf_top_d28:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:30709.99,p:16}, {n:'Gabriel Moura Dos Reis',i:'GM',t:11779.0,p:6}, {n:'LUIZ GUSTAVO',i:'LG',t:14000.0,p:1}], bf_acess_top_d28:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:3319.99,p:16}, {n:'Gabriel Moura Dos Reis',i:'GM',t:1260.0,p:6}], bf_cautelar_top_d28:[{n:'Carlos Augusto Silva Falcão',i:'CA',t:300.0}],
             agendamentos:{total:132529.99, fin:124525.0, fin_bd:[{nm:'PayJoy',t:10350.0},{nm:'OdresCred',t:114175.0}], top:[{n:'Gabriel Moura Dos Reis',i:'GM',t:82214.99,p:43}, {n:'Carlos Augusto Silva Falcão',i:'CA',t:48445.0,p:26}, {n:'LUIZ GUSTAVO',i:'LG',t:1870.0,p:2}]},
-            acessorios:{total:33499.77, top:[
+            acessorios:{total:33539.77, top:[
                 {n:'Marcela da Silva Lopes',i:'ML',t:1850,ds:12,ult:'12/06'},
                 {n:'Karen Scavelo Souza',i:'KS',t:1320,ds:12,ult:'12/06'},
                 {n:'Luiz Henrique Viana da Rocha',i:'LH',t:710,ds:12,ult:'12/06'}
             ], dias:[{d:'01/06',ac:190,cel:0},{d:'06/06',ac:1870,cel:34506.50},{d:'07/06',ac:770,cel:8399},{d:'08/06',ac:550,cel:6299}]},
             cautelar:{protecao:{total:330.0},garantia:{total:1845.0}},
-            top:[{n:'Carlos Augusto Silva Falcão',i:'CA',p:133,t:167409.0,ds:44,ult:'27/12'},
+            top:[{n:'Carlos Augusto Silva Falcão',i:'CA',p:134,t:168799.0,ds:44,ult:'27/12'},
                 {n:'Gabriel Moura Dos Reis',i:'GM',p:98,t:147884.98,ds:48,ult:'27/12'},
                 {n:'LUIZ HENRIQUE VIANA DA ROCHA',i:'LH',p:37,t:6240.0,ds:12,ult:'27/12'},
                 {n:'LUIZ GUSTAVO',i:'LG',p:20,t:4079.99,ds:13,ult:'20/12'},
