@@ -14504,5 +14504,180 @@
         "nome": "Titãs 3"
       }
     }
+  },
+  "2026_12": {
+    "diasDecorridos": 31,
+    "diasMes": 31,
+    "meta_rede": 2990000,
+    "periodo": "Dez 2026",
+    "savedAt": 1798798813718,
+    "lojas": {
+      "cariacica": {
+        "label": "Cariacica",
+        "sigla": "CC",
+        "sub": "t1",
+        "meta": 480000.0,
+        "total": 0.0,
+        "ped": 0,
+        "cancel": 0,
+        "agend": 0.0,
+        "agendCount": 0,
+        "top": []
+      },
+      "itabuna": {
+        "label": "Itabuna",
+        "sigla": "IT",
+        "sub": "t1",
+        "meta": 270000.0,
+        "total": 0.0,
+        "ped": 0,
+        "cancel": 0,
+        "agend": 0.0,
+        "agendCount": 0,
+        "top": []
+      },
+      "moxuara": {
+        "label": "Moxuara",
+        "sigla": "MX",
+        "sub": "t1",
+        "meta": 280000.0,
+        "total": 0.0,
+        "ped": 0,
+        "cancel": 0,
+        "agend": 0.0,
+        "agendCount": 0,
+        "top": []
+      },
+      "barreiras": {
+        "label": "Barreiras",
+        "sigla": "BR",
+        "sub": "t2",
+        "meta": 260000.0,
+        "total": 0.0,
+        "ped": 0,
+        "cancel": 0,
+        "agend": 0.0,
+        "agendCount": 0,
+        "top": []
+      },
+      "teixeira": {
+        "label": "Teixeira de Freitas",
+        "sigla": "TF",
+        "sub": "t2",
+        "meta": 210000.0,
+        "total": 0.0,
+        "ped": 0,
+        "cancel": 0,
+        "agend": 0.0,
+        "agendCount": 0,
+        "top": []
+      },
+      "laranjeiras": {
+        "label": "Laranjeiras",
+        "sigla": "LJ",
+        "sub": "t2",
+        "meta": 220000.0,
+        "total": 0.0,
+        "ped": 0,
+        "cancel": 0,
+        "agend": 0.0,
+        "agendCount": 0,
+        "top": []
+      },
+      "praiadacosta": {
+        "label": "Praia da Costa",
+        "sigla": "PC",
+        "sub": "t2",
+        "meta": 100000.0,
+        "total": 0.0,
+        "ped": 0,
+        "cancel": 0,
+        "agend": 0.0,
+        "agendCount": 0,
+        "top": []
+      },
+      "saomateus": {
+        "label": "São Mateus",
+        "sigla": "SM",
+        "sub": "t3",
+        "meta": 400000.0,
+        "total": 0.0,
+        "ped": 0,
+        "cancel": 0,
+        "agend": 0.0,
+        "agendCount": 0,
+        "top": []
+      },
+      "serra": {
+        "label": "Serra",
+        "sigla": "SR",
+        "sub": "t3",
+        "meta": 350000.0,
+        "total": 0.0,
+        "ped": 0,
+        "cancel": 0,
+        "agend": 0.0,
+        "agendCount": 0,
+        "top": []
+      },
+      "montserrat": {
+        "label": "Montserrat",
+        "sigla": "MT",
+        "sub": "t3",
+        "meta": 210000.0,
+        "total": 19358.99,
+        "ped": 0,
+        "cancel": 0,
+        "agend": 0.0,
+        "agendCount": 0,
+        "top": []
+      },
+      "linhares": {
+        "label": "Linhares",
+        "sigla": "LH",
+        "sub": "t3",
+        "meta": 210000.0,
+        "total": 0.0,
+        "ped": 0,
+        "cancel": 0,
+        "agend": 0.0,
+        "agendCount": 0,
+        "top": []
+      }
+    },
+    "subredes": {
+      "t1": {
+        "gestor": "Talysson",
+        "lojas": [
+          "cariacica",
+          "itabuna",
+          "moxuara"
+        ],
+        "meta": 1030000,
+        "nome": "Titãs 1"
+      },
+      "t2": {
+        "gestor": "Adriel",
+        "lojas": [
+          "praiadacosta",
+          "barreiras",
+          "teixeira",
+          "laranjeiras"
+        ],
+        "meta": 790000,
+        "nome": "Titãs 2"
+      },
+      "t3": {
+        "gestor": "Arthur",
+        "lojas": [
+          "saomateus",
+          "serra",
+          "montserrat",
+          "linhares"
+        ],
+        "meta": 1170000,
+        "nome": "Titãs 3"
+      }
+    }
   }
 }
